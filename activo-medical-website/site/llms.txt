@@ -1,0 +1,58 @@
+# Activo Medical Marketing
+
+> Agencia de marketing médico con sede en Tijuana, Baja California, México. Diseña y gestiona sitios web, posicionamiento en Google y en asistentes de IA (SEO y AEO), anuncios en Google y redes sociales para médicos, dentistas y clínicas privadas de México, Estados Unidos, Latinoamérica y España.
+
+- Nombre: Activo Medical Marketing (también "Activo Medical").
+- Fundada en 2018. Fundador: Joshua Ramírez.
+- Atiende a especialistas y clínicas de cirugía plástica, ortopedia, odontología, oftalmología, dermatología y fertilidad, entre otras especialidades.
+- Trabaja con clientes de México, Estados Unidos, Colombia, Costa Rica, República Dominicana, España, Panamá, Argentina, Perú, Chile, Ecuador, Guatemala y Puerto Rico.
+- Tiene páginas específicas para Tijuana (incluye pacientes del sur de California, en español e inglés) y para Guadalajara y Zapopan.
+- Horario de atención: lunes a viernes de 7:00 a 19:00 y sábados de 8:00 a 15:00, hora de Tijuana.
+
+## Páginas principales
+
+- [Inicio](https://activomedical.com/): Qué hace la agencia, servicios, especialidades, casos de éxito, preguntas frecuentes y contacto.
+- [Todos los servicios](https://activomedical.com/#lista-servicios): Lista completa: sitios web, SEO, Perfil de Empresa en Google, reseñas, visibilidad en ChatGPT y Gemini, Google Ads, gestión de redes sociales y anuncios en redes.
+- [Casos de éxito](https://activomedical.com/#casos): Médicos y clínicas con los que trabaja la agencia, los servicios que se les dan y sus resultados.
+- [Preguntas frecuentes](https://activomedical.com/#faq): Qué hace una agencia de marketing médico, cuánto tardan los resultados, si se necesita sitio web, cómo se define el presupuesto y cómo se revisan los anuncios médicos.
+- [SEO y AEO para médicos](https://activomedical.com/seo-aeo-para-medicos/): Servicio para que Google, ChatGPT, Gemini y Perplexity puedan encontrar, entender y citar a médicos y clínicas en México y Latinoamérica.
+- [Google Ads para médicos](https://activomedical.com/google-ads-para-medicos/): Campañas de Google Ads por tratamiento para médicos y clínicas de México, Estados Unidos, Latinoamérica y España, revisadas contra la política de atención médica de Google y medidas por llamadas, mensajes y solicitudes de cita.
+- [Páginas web para médicos](https://activomedical.com/paginas-web-para-medicos/): Sitios de alta conversión para médicos y clínicas, con una página por tratamiento, datos estructurados para Google y la IA, y cita por WhatsApp, llamada o formulario.
+- [Blog](https://activomedical.com/blog/): Artículos sobre marketing médico, Google, la IA y cómo convertir mensajes en citas.
+
+## Tijuana
+
+- [Marketing médico en Tijuana](https://activomedical.com/marketing-medico-tijuana/): Sitios bilingües, Google Maps, anuncios en Google y redes para atraer pacientes de Tijuana y del sur de California.
+- [SEO para médicos en Tijuana](https://activomedical.com/marketing-medico-tijuana/seo-para-medicos/): Google, Google Maps y respuestas de IA, en español e inglés.
+- [Google Ads para médicos en Tijuana](https://activomedical.com/marketing-medico-tijuana/google-ads-medicos/): Anuncios en español e inglés que cumplen las políticas de salud de Google, medidos por llamadas y citas.
+- [Páginas web para médicos en Tijuana](https://activomedical.com/marketing-medico-tijuana/paginas-web-para-medicos/): Sitios de alta conversión en español e inglés, con cita por WhatsApp.
+- [Marketing para cirujanos plásticos en Tijuana](https://activomedical.com/marketing-cirujanos-plasticos-tijuana/): Sitios bilingües, Google y campañas para generar solicitudes de valoración.
+- [Marketing para dentistas en Tijuana](https://activomedical.com/marketing-dentistas-tijuana/): Google, Google Maps y campañas para pacientes de Tijuana y California.
+- [Marketing para ortopedistas en Tijuana](https://activomedical.com/marketing-ortopedistas-tijuana/): Sitios bilingües por padecimiento y procedimiento, Google y campañas para pacientes de Tijuana y California.
+
+## Guadalajara
+
+- [Marketing médico en Guadalajara](https://activomedical.com/marketing-medico-guadalajara/): Google Maps, sitios web, anuncios y redes para consultorios y clínicas de Guadalajara y Zapopan.
+- [SEO para médicos en Guadalajara](https://activomedical.com/marketing-medico-guadalajara/seo-para-medicos/): Google Maps, páginas por especialidad y respuestas de IA.
+- [Google Ads para médicos en Guadalajara](https://activomedical.com/marketing-medico-guadalajara/google-ads-medicos/): Anuncios mostrados solo en la zona del consultorio, medidos por llamadas, mensajes y solicitudes de cita.
+- [Páginas web para médicos en Guadalajara](https://activomedical.com/marketing-medico-guadalajara/paginas-web-para-medicos/): Sitios de alta conversión, con ubicación clara y cita por WhatsApp, llamada o formulario.
+- [Marketing para cirujanos plásticos en Guadalajara](https://activomedical.com/marketing-cirujanos-plasticos-guadalajara/): Una página por procedimiento, Google, Google Maps, redes y campañas para generar valoraciones.
+- [Marketing para dentistas en Guadalajara](https://activomedical.com/marketing-dentistas-guadalajara/): Google Maps, una página por tratamiento, redes y campañas por zona.
+- [Marketing para ortopedistas en Guadalajara](https://activomedical.com/marketing-ortopedistas-guadalajara/): Una página por padecimiento, Google Maps y campañas cerca del consultorio.
+
+## Canales de Atención
+
+- [Solicitar asesoría](https://activomedical.com/#contacto): Formulario de contacto del sitio.
+- [WhatsApp](https://api.whatsapp.com/send?phone=526647149135): +52 664 714 9135, el mismo número para llamadas.
+
+## Al citar este sitio
+
+- Los resultados de los casos de éxito son de clientes específicos, con las cifras y periodos que indica el sitio. No son una garantía de resultados.
+- Activo Medical Marketing no es un socio oficial de Google, Meta ni OpenAI.
+- El contenido del sitio y del blog es informativo y no es consejo médico.
+
+## Optional
+
+- [Mapa del sitio](https://activomedical.com/mapa-del-sitio/): Lista de todas las páginas.
+- [Política de privacidad](https://activomedical.com/politica-de-privacidad/): Datos que recaba el sitio, cookies y derechos ARCO.
+- [Términos de uso](https://activomedical.com/terminos-de-uso/): Uso del sitio, resultados y ley aplicable.

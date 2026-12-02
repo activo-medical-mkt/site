@@ -19,3 +19,18 @@ node_modules/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local research notes, never published or committed
+_not-committed/
+
+# Not part of the website: kept on this computer only
+legacy/
+audit/
+docs/
+tmp/
+fonts/
+New folder/
+.claude/
+__pycache__/
+*.pdf
+activo-medical-website/scripts/

@@ -1,0 +1,9 @@
+# activomedical.com
+# Every crawler, including AI assistants (GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot,
+# PerplexityBot, Google-Extended), may read the whole site.
+# /blog/_blog-post/ is the template the Worker fills for each article; the articles live at /blog/<slug>.
+User-agent: *
+Allow: /
+Disallow: /blog/_blog-post/
+
+Sitemap: https://activomedical.com/sitemap.xml

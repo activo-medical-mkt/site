@@ -1,3 +1,5 @@
+import { handleLead } from "./leads.js";
+
 const DEFAULT_CMS_API = "https://app.seermantic.com/api/posts";
 const DEFAULT_PROJECT_ID = "65bb6d01";
 const FALLBACK_IMAGE = "https://activomedical.com/Assets/Images/medico-usando-tableta-digital-og-1200x630.webp";
@@ -732,6 +734,8 @@ export default {
     try {
       const url = new URL(request.url);
       const path = url.pathname;
+      if (path === "/api/leads/contact") return await handleLead(request, env, url, "contact");
+      if (path === "/api/leads/whatsapp") return await handleLead(request, env, url, "whatsapp");
       const assets = env.ASSETS;
 
       if (!assets || typeof assets.fetch !== "function") {
