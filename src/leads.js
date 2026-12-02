@@ -15,7 +15,9 @@ const sendJson = (url, body) => fetch(url, {
   method: "POST",
   headers: { "content-type": "application/json", accept: "application/json" },
   body: JSON.stringify(body),
-  redirect: "error",
+  // Workers reject redirect: "error" without a compatibility flag. With
+  // "manual" a redirect comes back as a 3xx, which response.ok treats as a failure.
+  redirect: "manual",
   signal: AbortSignal.timeout(8000),
 });
 
