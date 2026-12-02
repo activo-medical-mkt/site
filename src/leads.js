@@ -91,22 +91,33 @@ export async function handleLead(request, env, url, channel) {
       (channel === "contact" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
     return reply(400, "input");
   }
-  if (!env.TURNSTILE_SECRET_KEY) return reply(503, "verification_unavailable");
+  // A pasted secret can carry a trailing newline or spaces.
+  const secret = String(env.TURNSTILE_SECRET_KEY || "").trim();
+  if (!secret) {
+    console.error("leads: TURNSTILE_SECRET_KEY is not set");
+    return reply(503, "verification_unavailable");
+  }
 
   let verification;
   try {
     const remoteip = request.headers.get("cf-connecting-ip");
     const response = await sendJson(SITEVERIFY, {
-      secret: env.TURNSTILE_SECRET_KEY,
+      secret,
       response: token,
       ...(remoteip && { remoteip }),
     });
-    if (!response.ok) return reply(503, "verification_unavailable");
+    if (!response.ok) {
+      console.error("leads: siteverify HTTP " + response.status);
+      return reply(503, "verification_unavailable");
+    }
     verification = await response.json();
-  } catch {
+  } catch (error) {
+    console.error("leads: siteverify failed: " + (error && error.message));
     return reply(503, "verification_unavailable");
   }
-  if (verification?.["error-codes"]?.some?.((code) =>
+  const errorCodes = Array.isArray(verification?.["error-codes"]) ? verification["error-codes"] : [];
+  if (errorCodes.length) console.error("leads: siteverify error-codes " + errorCodes.join(","));
+  if (errorCodes.some((code) =>
     ["internal-error", "missing-input-secret", "invalid-input-secret"].includes(code)
   )) return reply(503, "verification_unavailable");
   if (verification?.success !== true || verification.hostname !== url.hostname ||
