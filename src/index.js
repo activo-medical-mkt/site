@@ -2,26 +2,25 @@ import { handleLead } from "./leads.js";
 
 const DEFAULT_CMS_API = "https://app.seermantic.com/api/posts";
 const DEFAULT_PROJECT_ID = "65bb6d01";
-const FALLBACK_IMAGE = "https://activomedical.com/Assets/Images/medico-usando-tableta-digital-og-1200x630.webp";
+const FALLBACK_IMAGE = "https://activomedical.com/images/fotos/equipo-quirurgico-en-quirofano-og-1200x630.webp";
 const SITE_ORIGIN = "https://activomedical.com";
 
 /**
- * Image files were renamed to descriptive names. Old URLs (indexed, shared,
- * hotlinked) keep working with a permanent redirect.
+ * The old site kept images under /Assets/. The new site uses /images/.
+ * Old URLs that were indexed or shared redirect to their new equivalent.
+ * (The email-signature files still live under /Assets/ in the new site.)
  */
 const LEGACY_ASSETS = {
-  "/Assets/profile.webp": "/Assets/joshua-ramirez-especialista-marketing-medico.webp",
-  "/Assets/WhatsApp.svg.webp": "/Assets/icono-whatsapp.webp",
-  "/Assets/WhatsApp.svg.png": "/Assets/icono-whatsapp.webp",
-  "/Assets/Images/agencia de marketing para profesionales de la salud.jpg": "/Assets/Images/medico-usando-tableta-digital-og-1200x630.webp",
-  "/Assets/Images/agencia de marketing para profesionales de la salud.webp": "/Assets/Images/medico-usando-tableta-digital.webp",
-  "/Assets/Images/google-ads-interface-6078ab3859a0f-scaled.webp": "/Assets/Images/google-ads-crear-campana.webp",
-  "/Assets/Portfolio/GDL-desktop.webp": "/Assets/Portfolio/sitio-web-medico-traumatologo-guadalajara-escritorio.webp",
-  "/Assets/Portfolio/GDL-mobile.webp": "/Assets/Portfolio/sitio-web-medico-traumatologo-guadalajara-movil.webp",
-  "/Assets/Portfolio/tijuana-desktop.webp": "/Assets/Portfolio/sitio-web-medico-traumatologo-tijuana-escritorio.webp",
-  "/Assets/Portfolio/tijuana-mobile.webp": "/Assets/Portfolio/sitio-web-medico-traumatologo-tijuana-movil.webp",
-  "/Assets/Portfolio/grandviewhealthparters-desktop.webp": "/Assets/Portfolio/sitio-web-clinica-quiropractica-chicago-escritorio.webp",
-  "/Assets/Portfolio/grandviewhealthparters-mobile.webp": "/Assets/Portfolio/sitio-web-clinica-quiropractica-chicago-movil.webp"
+  "/Assets/profile.webp": "/images/fotos/joshua-ramirez-especialista-marketing-medico.webp",
+  "/Assets/joshua-ramirez-especialista-marketing-medico.webp": "/images/fotos/joshua-ramirez-especialista-marketing-medico.webp",
+  "/Assets/Images/agencia de marketing para profesionales de la salud.jpg": "/images/fotos/equipo-quirurgico-en-quirofano-og-1200x630.webp",
+  "/Assets/Images/agencia de marketing para profesionales de la salud.webp": "/images/fotos/medico-usando-tableta-digital.webp",
+  "/Assets/Images/medico-usando-tableta-digital-og-1200x630.webp": "/images/fotos/equipo-quirurgico-en-quirofano-og-1200x630.webp",
+  "/Assets/Images/medico-usando-tableta-digital.webp": "/images/fotos/medico-usando-tableta-digital.webp",
+  "/Assets/Images/google-ads-interface-6078ab3859a0f-scaled.webp": "/images/fotos/google-ads-crear-campana.webp",
+  "/Assets/Images/google-ads-crear-campana.webp": "/images/fotos/google-ads-crear-campana.webp",
+  "/Assets/Images/doctora-sonriendo-en-consultorio-800.webp": "/images/fotos/doctora-sonriendo-en-consultorio-800.webp",
+  "/Assets/Logos/activo-logo-white.svg": "/images/marca/activo-medical-marketing-white.svg"
 };
 
 
@@ -389,7 +388,7 @@ function articleSchema(post, canonical) {
       "@id": `${SITE_ORIGIN}/#organization`,
       name: "Activo Medical Marketing",
       url: `${SITE_ORIGIN}/`,
-      logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/Assets/Logos/activo-logo-white.svg` }
+      logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/images/marca/activo-icono-512.png` }
     }
   };
 }
@@ -767,7 +766,7 @@ export default {
 
       // Blog listing
       if (path === "/blog" || path === "/blog/") {
-        const index = withUtf8Html(await assets.fetch(url.origin + "/blog/blog/index.html"));
+        const index = withUtf8Html(await assets.fetch(url.origin + "/blog/"));
         return renderBlogIndex(index, env);
       }
 

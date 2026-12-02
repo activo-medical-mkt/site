@@ -1,3 +1,15 @@
-# Static assets rarely change; let browsers keep them for 30 days.
+# Images, fonts and video rarely change; let browsers keep them for 30 days.
+/images/*
+  Cache-Control: public, max-age=2592000
+/fonts/*
+  Cache-Control: public, max-age=2592000
+/video/*
+  Cache-Control: public, max-age=2592000
+# Email signatures hotlink these files.
 /Assets/*
   Cache-Control: public, max-age=2592000
+# CSS and JS keep their names between deploys, so revalidate after a day.
+/css/*
+  Cache-Control: public, max-age=86400
+/js/*
+  Cache-Control: public, max-age=86400

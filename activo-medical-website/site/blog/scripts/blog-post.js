@@ -189,7 +189,7 @@
         var ogType = document.getElementById('post-og-type');
         if (ogType) ogType.setAttribute('content', 'article');
 
-        var socialImage = String(post.social_image || post.hero_image || '').trim() || 'https://activomedical.com/Assets/Images/medico-usando-tableta-digital-og-1200x630.webp';
+        var socialImage = String(post.social_image || post.hero_image || '').trim() || 'https://activomedical.com/images/fotos/equipo-quirurgico-en-quirofano-og-1200x630.webp';
 
         var ogImage = document.getElementById('post-og-image');
         if (ogImage) ogImage.setAttribute('content', socialImage);
@@ -249,7 +249,7 @@
                 url: 'https://activomedical.com/',
                 logo: {
                     '@type': 'ImageObject',
-                    url: 'https://activomedical.com/Assets/Logos/activo-logo-white.svg',
+                    url: 'https://activomedical.com/images/marca/activo-icono-512.png',
                     width: 130,
                     height: 38
                 }
