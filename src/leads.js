@@ -11,9 +11,9 @@ const reply = (status, error) => Response.json(error ? { error } : { ok: true },
   headers: { "cache-control": "no-store" },
 });
 const trimmed = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
-const sendJson = (url, body) => fetch(url, {
+const sendJson = (url, body, extraHeaders = {}) => fetch(url, {
   method: "POST",
-  headers: { "content-type": "application/json", accept: "application/json" },
+  headers: { "content-type": "application/json", accept: "application/json", ...extraHeaders },
   body: JSON.stringify(body),
   // Workers reject redirect: "error" without a compatibility flag. With
   // "manual" a redirect comes back as a 3xx, which response.ok treats as a failure.
@@ -49,6 +49,19 @@ function pageUrl(value, origin) {
   }
 }
 
+async function logDelivery(target, response) {
+  const text = await response.text().catch(() => "");
+  console.error(`leads: ${target} HTTP ${response.status} ${text.slice(0, 300)}`);
+}
+
+// Formspree can restrict a form to the site's domain; send the same Origin
+// and Referer a browser on activomedical.com would.
+async function sendFormspree(body, origin, pageUri) {
+  const response = await sendJson(FORMSPREE_FORM, body, { origin, referer: pageUri });
+  if (!response.ok) await logDelivery("formspree", response);
+  return response.ok;
+}
+
 async function forwardContact(values, pageUri, pageName, request) {
   const fields = [...HUBSPOT_REQUIRED, ...HUBSPOT_OPTIONAL]
     .filter((name) => values[name])
@@ -56,6 +69,7 @@ async function forwardContact(values, pageUri, pageName, request) {
   const hutk = request.headers.get("cookie")?.match(/(?:^|;\s*)hubspotutk=([a-f0-9]{32})(?:;|$)/i)?.[1];
   const context = { pageUri, pageName, ...(hutk && { hutk }) };
   const response = await sendJson(HUBSPOT_FORM, { fields, context });
+  if (!response.ok) await logDelivery("hubspot", response.clone());
   if (response.ok || response.status !== 400) return response.ok;
 
   // Keep the existing retry for optional fields that don't match HubSpot's configured options.
@@ -132,7 +146,7 @@ export async function handleLead(request, env, url, channel) {
       ? await forwardContact({
         firstname: name, phone, email, especialidad: specialty, principal_reto: trimmed(fields.principal_reto, 506),
       }, pageUri, trimmed(payload.pageName, 250), request)
-      : (await sendJson(FORMSPREE_FORM, {
+      : await sendFormspree({
         Nombre: name,
         Telefono: phone,
         Pais: trimmed(fields.country, 80),
@@ -142,9 +156,10 @@ export async function handleLead(request, env, url, channel) {
         Pagina: pageUri,
         Fecha: trimmed(fields.date, 80),
         _subject: `Nuevo contacto por WhatsApp: ${name.replace(/[\r\n]+/g, " ")}`,
-      })).ok;
+      }, url.origin, pageUri);
     return forwarded ? reply(200) : reply(502, "delivery");
-  } catch {
+  } catch (error) {
+    console.error(`leads: ${channel} delivery failed: ` + (error && error.message));
     return reply(502, "delivery");
   }
 }
