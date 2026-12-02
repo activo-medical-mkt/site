@@ -908,7 +908,9 @@ if (siteMotion.matches && 'IntersectionObserver' in window && 'animate' in Eleme
       observer.unobserve(target);
       target.classList.remove('is-reveal-pending');
       target.animate([
-        { opacity: 0, transform: 'translateY(3rem) scale(.98)' },
+        // No scale: scaling makes the browser re-raster the whole block when it settles, which cost
+        // a repaint per entrance; a move plus a fade stays on the GPU.
+        { opacity: 0, transform: 'translateY(3rem)' },
         { opacity: 1, transform: 'none' },
       ], { duration: 1100, delay: Math.min(order, 5) * 140, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
     });
@@ -1187,6 +1189,12 @@ if (locationsMap && 'IntersectionObserver' in window) {
     setUpMap(locationsMap);
   }, { rootMargin: '400px' });
   mapObserver.observe(locationsMap);
+
+  // The pins' pulse is an SVG animation, which the browser repaints on every frame (it cannot hand
+  // it to the GPU). It only runs while the map is on screen (CSS: .locations-map.is-on-screen).
+  new IntersectionObserver((entries) => {
+    locationsMap.classList.toggle('is-on-screen', entries[entries.length - 1].isIntersecting);
+  }).observe(locationsMap);
 }
 
 async function setUpMap(figure) {
