@@ -370,7 +370,7 @@ html { scroll-padding-top: calc(var(--header-h, 4.75rem) + .75rem); }
   cursor: pointer;
 }
 
-.nav-places-tab img { width: 20px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px #221a631a; }
+.nav-places-tab img { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px #221a631a; }
 .nav-places-tab:hover { border-color: #c9c2ef; background: var(--ice); }
 .nav-places-tab[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
 .nav-places-tab:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
@@ -3054,9 +3054,11 @@ html:has(.lead-dialog[open]) { overflow: hidden; }
 .phone-country:focus-visible { outline: 2px solid var(--indigo); outline-offset: -2px; }
 .phone-country[aria-expanded="true"]::after { margin-top: .2rem; transform: rotate(225deg); }
 
+/* Flags come in different shapes (US 1.9:1, Mexico 1.74:1…): one 20x14 box for all, cropped, never stretched. */
 .phone-country img, .phone-country-options img {
   width: 20px;
-  height: auto;
+  height: 14px;
+  object-fit: cover;
   flex-shrink: 0;
   border-radius: 2px;
   box-shadow: 0 0 0 1px #221a631a;
@@ -3758,7 +3760,7 @@ html.show--preferences #cc-floating-btn {
 }
 
 .wa-cc:focus-within { border-radius: 8px 0 0 8px; background: #3a2fb30f; }
-.wa-cc-flag { display: block; width: 20px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px #221a631f; }
+.wa-cc-flag { display: block; width: 20px; height: 14px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px #221a631f; }
 .wa-cc svg { color: var(--muted); }
 .wa-cc-select { position: absolute; inset: 0; width: 100%; border: 0; opacity: 0; font-size: 16px; cursor: pointer; }
 
