@@ -324,7 +324,9 @@ function injectOgTags(htmlRes, post, slug, relatedPosts) {
     .on("#post-title-tag",       { element(el) { el.setInnerContent(pageTitle); } })
     .on("#post-meta-desc",       attr("content", desc))
     .on("#post-canonical",       attr("href", canonical))
-    .on("#post-hreflang-en",     attr("href", canonical))
+    // The bare shell says noindex; a real post is indexable.
+    .on("#post-robots",          attr("content", "index,follow,max-image-preview:large"))
+    .on("#post-hreflang-en",    attr("href", canonical))
     .on("#post-hreflang-default",attr("href", canonical))
     .on("#post-og-title",        attr("content", pageTitle))
     .on("#post-og-desc",         attr("content", desc))

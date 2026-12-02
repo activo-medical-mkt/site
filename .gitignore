@@ -24,12 +24,12 @@ Thumbs.db
 _not-committed/
 
 # Not part of the website: kept on this computer only
-legacy/
-audit/
-docs/
-tmp/
-fonts/
-New folder/
+/legacy/
+/audit/
+/docs/
+/tmp/
+/fonts/
+/New folder/
 .claude/
 __pycache__/
 *.pdf

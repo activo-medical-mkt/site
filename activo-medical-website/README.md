@@ -115,10 +115,10 @@ Se corren desde esta carpeta (`activo-medical-website/`). Cada uno reproduce exa
 
 ## Antes de publicar en activomedical.com
 
-- [ ] Integrar las dos plantillas del blog con las rutas del Worker existente y mantener su proxy de CMS y renderizado inicial. El servidor de Python es para la vista local.
-- [ ] Quitar `<meta name="robots" content="noindex, nofollow">` del homepage y de las páginas de ciudad.
+- [x] Integrar las dos plantillas del blog con las rutas del Worker existente y mantener su proxy de CMS y renderizado inicial. El servidor de Python es para la vista local.
+- [x] Quitar `<meta name="robots" content="noindex, nofollow">` del homepage y de las páginas de ciudad (2026-12-02).
 - [ ] Páginas de ciudad: resolver los pendientes de `_not-committed/planes-paginas-ciudad/` (cifras de casos, inglés, condados de EE. UU., clientes en Guadalajara) y migrar también sus subpáginas de SEO, Google Ads y páginas web, que siguen con el diseño anterior.
 - [ ] Publicar el Worker junto con el rediseño y publicar los cambios del workspace en GTM. Probar que el Worker rechaza tokens faltantes o inválidos. Verificar el primer paso y un error de validación desde hero y contacto, una entrega aprobada a HubSpot y otra a Formspree. Comprobar en GTM que los errores y el paso 1 se registran como eventos y que cada entrega activa su propio evento de lead.
 - [ ] Revisar con HubSpot y Formspree las entradas directas que sigan activas para que los destinos también queden protegidos.
 - [ ] Revisar las reglas de marca de los logos de plataformas (Google, OpenAI, Meta, TikTok). Las librerías liberan el SVG, pero los logos siguen siendo marcas registradas. El detalle y los enlaces están en `_not-committed/plataformas/LEEME.md`.
-- [ ] El `build.js` de la raíz del repo publica `legacy/site/`. Para lanzar el rediseño, queda pendiente cambiar la fuente del build al `site/` de esta carpeta y validar las rutas que usa el Worker.
+- [x] `build.js` publica el `site/` de esta carpeta (2026-12-02). Las rutas del Worker (blog, sitemap, llms.txt, posts) están probadas.
