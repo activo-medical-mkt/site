@@ -65,6 +65,41 @@ function parsePost(data) {
 const KV_PREFIX = "post:";
 
 /**
+ * KV free tier allows 1,000 list operations a day but 100,000 reads, so the
+ * set of stored posts lives in one key (slug -> updated_at). Pages and the
+ * cron read it; only the hourly reconcile (or a missing index) lists.
+ * The key sits outside KV_PREFIX, so listing posts never returns it.
+ */
+const INDEX_KEY = "index:posts";
+
+async function listPostIndex(kv) {
+  const index = new Map();
+  let cursor;
+  do {
+    const page = await kv.list({ prefix: KV_PREFIX, cursor });
+    page.keys.forEach((k) => index.set(k.name.slice(KV_PREFIX.length), (k.metadata && k.metadata.updated_at) || ""));
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return index;
+}
+
+/** slug -> updated_at for every post in KV: one read, or a list if the index is missing. */
+async function readPostIndex(kv) {
+  const stored = await kv.get(INDEX_KEY, "json").catch(() => null);
+  if (stored && typeof stored === "object" && !Array.isArray(stored)) return new Map(Object.entries(stored));
+  return listPostIndex(kv);
+}
+
+/** Sorted by slug, so the same set of posts always serializes the same way. */
+function serializePostIndex(index) {
+  return JSON.stringify(Object.fromEntries([...index].sort(([a], [b]) => a.localeCompare(b))));
+}
+
+function writePostIndex(kv, index) {
+  return kv.put(INDEX_KEY, serializePostIndex(index));
+}
+
+/**
  * KV first. The CMS pushes changes through /api/revalidate (webhook) and the
  * 5-minute sync catches anything missed, so page views don't depend on the CMS,
  * whose Bot Fight Mode challenges requests that originate from Googlebot. The
@@ -95,14 +130,16 @@ function storePost(kv, slug, data) {
 }
 
 /** Re-fetch one post from the CMS (no caches) and update or remove its KV copy. */
-async function syncPost(slug, env) {
+async function syncPost(slug, env, index) {
   const live = await fetchLivePost(slug, env, { fresh: true });
   if (live.notFound) {
     await env.POSTS_CACHE.delete(KV_PREFIX + slug);
+    if (index) index.delete(slug);
     return "deleted";
   }
   if (live.error) throw new Error(String(live.error).slice(0, 160));
   await storePost(env.POSTS_CACHE, slug, live.data);
+  if (index) index.set(slug, String((live.data && live.data.updated_at) || ""));
   return "stored";
 }
 
@@ -111,7 +148,7 @@ async function syncPost(slug, env) {
  * updated_at differs from the KV copy are fetched and written, which keeps a
  * 5-minute schedule well inside the KV free tier.
  */
-async function syncAllPosts(env) {
+async function syncAllPosts(env, { reconcile = false } = {}) {
   const kv = env.POSTS_CACHE;
   const token = String(env.CMS_PUBLIC_TOKEN || "").trim();
   if (!kv || !token) return;
@@ -129,33 +166,37 @@ async function syncAllPosts(env) {
     if (posts.length < 50 || listed.size >= (data.total || Infinity)) break;
   }
 
-  const known = new Map(); // slug -> updated_at stored with the KV copy
-  let cursor;
-  do {
-    const page = await kv.list({ prefix: KV_PREFIX, cursor });
-    page.keys.forEach((k) => known.set(k.name.slice(KV_PREFIX.length), (k.metadata && k.metadata.updated_at) || ""));
-    cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  // slug -> updated_at of the KV copies. The hourly run lists the real keys
+  // (catching posts stored on a page-view miss); the others read the index.
+  const before = await kv.get(INDEX_KEY, "text").catch(() => null);
+  let known = null;
+  if (!reconcile && before) {
+    try { known = new Map(Object.entries(JSON.parse(before))); } catch (_) {}
+  }
+  if (!known) known = await listPostIndex(kv);
 
   let stored = 0, deleted = 0, failed = 0;
   for (const [slug, updatedAt] of listed) {
     // Without updated_at we can't detect edits; only fill missing posts (webhooks cover edits).
     if (known.has(slug) && (!updatedAt || known.get(slug) === updatedAt)) continue;
     try {
-      await syncPost(slug, env);
+      await syncPost(slug, env, known);
       stored++;
     } catch (e) {
       failed++;
       console.error("syncAllPosts " + slug + ": " + e.message);
     }
   }
-  for (const slug of known.keys()) {
+  for (const slug of [...known.keys()]) {
     if (!listed.has(slug)) {
       await kv.delete(KV_PREFIX + slug);
+      known.delete(slug);
       deleted++;
     }
   }
-  console.log(`syncAllPosts: ${listed.size} published, ${stored} stored, ${deleted} deleted, ${failed} failed`);
+  // Write only when it changed: KV writes are capped at 1,000 a day too.
+  if (serializePostIndex(known) !== before) await writePostIndex(kv, known);
+  console.log(`syncAllPosts: ${listed.size} published, ${stored} stored, ${deleted} deleted, ${failed} failed${reconcile ? " (reconcile)" : ""}`);
 }
 
 /**
@@ -169,24 +210,18 @@ async function handleSitemap(request, env) {
   let xml = await base.text();
 
   const entries = [];
-  let cursor;
-  do {
-    const page = await env.POSTS_CACHE.list({ prefix: KV_PREFIX, cursor });
-    for (const key of page.keys) {
-      const slug = key.name.slice(KV_PREFIX.length);
-      if (!/^[a-z0-9-]+$/i.test(slug)) continue;
-      const updated = String((key.metadata && key.metadata.updated_at) || "").slice(0, 10);
-      entries.push(
-        "  <url>\n" +
-        `    <loc>${SITE_ORIGIN}/blog/${slug}</loc>\n` +
-        (/^\d{4}-\d{2}-\d{2}$/.test(updated) ? `    <lastmod>${updated}</lastmod>\n` : "") +
-        "    <changefreq>monthly</changefreq>\n" +
-        "    <priority>0.7</priority>\n" +
-        "  </url>\n"
-      );
-    }
-    cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  for (const [slug, updatedAt] of await readPostIndex(env.POSTS_CACHE)) {
+    if (!/^[a-z0-9-]+$/i.test(slug)) continue;
+    const updated = String(updatedAt || "").slice(0, 10);
+    entries.push(
+      "  <url>\n" +
+      `    <loc>${SITE_ORIGIN}/blog/${slug}</loc>\n` +
+      (/^\d{4}-\d{2}-\d{2}$/.test(updated) ? `    <lastmod>${updated}</lastmod>\n` : "") +
+      "    <changefreq>monthly</changefreq>\n" +
+      "    <priority>0.7</priority>\n" +
+      "  </url>\n"
+    );
+  }
 
   xml = xml.replace("</urlset>", entries.join("") + "</urlset>");
   return new Response(xml, {
@@ -234,14 +269,17 @@ async function handleRevalidate(request, env) {
 
   const results = {};
   let failed = false;
+  const index = slugs.length ? await readPostIndex(env.POSTS_CACHE) : null;
   for (const slug of slugs) {
     try {
-      results[slug] = await syncPost(slug, env);
+      results[slug] = await syncPost(slug, env, index);
     } catch (e) {
       results[slug] = "error: " + e.message;
       failed = true;
     }
   }
+  if (index) await writePostIndex(env.POSTS_CACHE, index);
+  POST_INDEX = { at: 0, posts: null };
   return json({ ok: !failed, results }, failed ? 502 : 200);
 }
 
@@ -466,13 +504,7 @@ async function getAllPosts(env) {
   const kv = env.POSTS_CACHE;
   if (!kv) return [];
   if (POST_INDEX.posts && Date.now() - POST_INDEX.at < 60000) return POST_INDEX.posts;
-  const names = [];
-  let cursor;
-  do {
-    const page = await kv.list({ prefix: KV_PREFIX, cursor });
-    page.keys.forEach((k) => names.push(k.name));
-    cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  const names = [...(await readPostIndex(kv)).keys()].map((slug) => KV_PREFIX + slug);
   const posts = (await Promise.all(names.map((n) => kv.get(n, "json").catch(() => null))))
     .map((d) => (d ? parsePost(d) : null))
     .filter((p) => p && !p.error && p.raw && p.raw.slug)
@@ -640,13 +672,7 @@ async function handleLlmsTxt(request, env) {
 async function listPostsFromKv(env, url) {
   const kv = env.POSTS_CACHE;
   if (!kv) return null;
-  const names = [];
-  let cursor;
-  do {
-    const page = await kv.list({ prefix: KV_PREFIX, cursor });
-    page.keys.forEach((k) => names.push(k.name));
-    cursor = page.list_complete ? null : page.cursor;
-  } while (cursor);
+  const names = [...(await readPostIndex(kv)).keys()].map((slug) => KV_PREFIX + slug);
 
   const category = (url.searchParams.get("category") || "").trim().toLowerCase();
   const search = (url.searchParams.get("search") || "").trim().toLowerCase();
@@ -728,7 +754,9 @@ function withUtf8Html(res) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(syncAllPosts(env).catch((e) => console.error("syncAllPosts failed: " + e.message)));
+    // Once an hour, rebuild the index from a real list of the keys.
+    const reconcile = new Date(event.scheduledTime).getUTCMinutes() < 5;
+    ctx.waitUntil(syncAllPosts(env, { reconcile }).catch((e) => console.error("syncAllPosts failed: " + e.message)));
   },
 
   async fetch(request, env, ctx) {
