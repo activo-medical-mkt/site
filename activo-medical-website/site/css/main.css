@@ -1497,6 +1497,15 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   .hero { min-height: 0; padding-block: 3.5rem 3.65rem; }
   /* Home: the H1 sits closer to the header. */
   .hero:has(.hero-rotator) { padding-top: 1.75rem; }
+  /* Every other page matches the home's 1.75rem under the header. With a breadcrumb (city hubs, specialties,
+     services) the breadcrumb takes that spot and the H1 follows right under it. "html" beats service-hero.css and
+     blog.css, which load later. */
+  html :is(.blog-hero, .legal) { padding-top: 1.75rem; }
+  html :is(.hero:has(.breadcrumb), .service-hero, .legal:has(.breadcrumb)) { padding-top: 1.25rem; }
+  html :is(.hero, .service-hero, .legal) .breadcrumb { margin-bottom: .75rem; }
+  /* Blog post: back link and category tag sit above the H1, so tighter steps between them. */
+  html .post-hero { padding-top: 1.25rem; }
+  html .post-hero-inner { gap: .65rem; }
   .hero-lead { margin-top: 1.35rem; }
   .hero-form { max-width: 28rem; margin-top: 1.55rem; }
 }
