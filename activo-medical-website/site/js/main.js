@@ -1602,7 +1602,7 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
 // WhatsApp widget. The Worker verifies the submission and delivers it through Formspree before
 // the browser offers to open the WhatsApp conversation with the details already filled in.
 (() => {
-  const WA_NUMBER = '526647149135';
+  const WA_NUMBER = '526644159650';
   const path = location.pathname;
 
   // What the visitor was reading becomes the "Motivo" of the email and the WhatsApp message.
