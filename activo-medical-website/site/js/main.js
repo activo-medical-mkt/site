@@ -22,8 +22,16 @@ markStuck();
 
 menu.addEventListener('click', () => {
   const expanded = menu.getAttribute('aria-expanded') === 'true';
+  // The phone menu fills the screen below the header row.
+  if (!expanded) document.documentElement.style.setProperty('--nav-top', `${Math.round(headerRow.getBoundingClientRect().bottom)}px`);
   menu.setAttribute('aria-expanded', String(!expanded));
 });
+// Closing the menu brings it back to its main screen.
+new MutationObserver(() => {
+  if (menu.getAttribute('aria-expanded') !== 'true') {
+    navigation.querySelectorAll('.nav-group-toggle[aria-expanded="true"]').forEach((toggle) => toggle.setAttribute('aria-expanded', 'false'));
+  }
+}).observe(menu, { attributes: true, attributeFilter: ['aria-expanded'] });
 
 document.querySelector('.masthead').addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
@@ -67,6 +75,17 @@ document.querySelectorAll('.nav-group').forEach((group) => {
   const toggle = group.querySelector('.nav-group-toggle');
   const setOpen = (open) => toggle.setAttribute('aria-expanded', String(open));
   toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  // Phone menu: each mega menu is its own screen, with a button back to the main one.
+  const mega = group.querySelector('.nav-mega');
+  if (mega) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'nav-back';
+    back.textContent = toggle.textContent.trim();
+    back.setAttribute('aria-label', `Volver al menú (${back.textContent})`);
+    back.addEventListener('click', () => { setOpen(false); toggle.focus({ preventScroll: true }); });
+    mega.prepend(back);
+  }
   // A link to a section of this same page leaves the page in place, so close the menu here too.
   group.addEventListener('click', (event) => { if (event.target.closest('a, [data-lead-practice]')) setOpen(false); });
   group.addEventListener('focusout', (event) => { if (!group.contains(event.relatedTarget)) setOpen(false); });
@@ -499,6 +518,20 @@ const leadError = leadDialog.querySelector('.lead-error');
 const challenge = leadDialog.querySelector('.lead-challenge');
 const challengeValue = leadDialog.querySelector('#reto-value');
 const challengeList = leadDialog.querySelector('.lead-select-options');
+
+// iPhone Safari doesn't shrink the page when the keyboard opens, so the bottom sheet would sit
+// behind it. Size and lift the sheet to the visible area instead (CSS reads --vv-h / --vv-bottom).
+if (window.visualViewport) {
+  const viewport = window.visualViewport;
+  const fitSheet = () => {
+    if (!leadDialog.open) return;
+    leadDialog.style.setProperty('--vv-h', `${viewport.height}px`);
+    leadDialog.style.setProperty('--vv-bottom', `${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`);
+  };
+  viewport.addEventListener('resize', fitSheet);
+  viewport.addEventListener('scroll', fitSheet);
+  new MutationObserver(fitSheet).observe(leadDialog, { attributes: true, attributeFilter: ['open'] });
+}
 const challengeOptions = [...challengeList.querySelectorAll('[role="option"]')];
 const otherBox = leadDialog.querySelector('.lead-other');
 const otherText = otherBox.querySelector('textarea');
@@ -669,9 +702,9 @@ function openLeadDialog(practice, { from = null, prefill = null, onDone = null, 
 
 document.querySelectorAll('[data-lead-practice]').forEach((button) => {
   // The menu card hides with its menu, so focus returns to the button that opened that menu.
-  const inMenu = button.closest('.nav-mega');
+  const inMenu = button.closest('.nav-mega, .nav-ctas');
   button.addEventListener('click', () => openLeadDialog(button.dataset.leadPractice, {
-    from: inMenu ? (desktopNav.matches ? inMenu.previousElementSibling : menu) : button,
+    from: inMenu ? (desktopNav.matches && inMenu.matches('.nav-mega') ? inMenu.previousElementSibling : menu) : button,
     origin: inMenu ? 'menu' : 'hero',
   }));
 });
@@ -1679,7 +1712,11 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
     if (link.hasAttribute('data-wa-open') && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
     event.preventDefault();
     event.stopPropagation();
-    openPanel(link.dataset.waOpen || 'page_link', link);
+    // A link in the phone menu closes the menu (this stops the menu's own click handler), and
+    // focus goes back to the hamburger when the form closes, since the link is hidden then.
+    const inMenu = navigation.contains(link) && menu.getAttribute('aria-expanded') === 'true';
+    if (inMenu) menu.setAttribute('aria-expanded', 'false');
+    openPanel(link.dataset.waOpen || 'page_link', inMenu ? menu : link);
   }, true);
 
   const whatsappUrl = (name, phone) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent([

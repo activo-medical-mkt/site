@@ -267,11 +267,11 @@
     })();
   </script>
   <link rel="preload" href="../../fonts/ActivoSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../css/main.css?v=49">
+  <link rel="stylesheet" href="../../css/main.css?v=66">
   <!-- Cookie notice: same library and setup as drasofiarincon.com (see js/cookie-consent.js).
        Its stylesheet loads without blocking; the brand overrides in main.css use "html #cc-main" so they still win. -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css" media="print" onload="this.media='all'">
-  <script src="../../js/main.js?v=34" defer></script>
+  <script src="../../js/main.js?v=37" defer></script>
   <script src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js" defer></script>
   <script src="../../js/cookie-consent.js?v=3" defer></script>
   <!-- /shared:head -->
@@ -283,7 +283,7 @@
     <a class="announcement" href="../../#hero-practice" aria-haspopup="dialog" aria-controls="wa-panel" data-wa-open="announcement_bar"><strong>Auditoría gratuita</strong> para médicos y clínicas</a>
     <div class="container header-inner">
       <a class="brand" href="../../" aria-label="Activo Medical Marketing, inicio">
-        <img src="../../images/marca/activo-medical-marketing.svg" alt="" width="142" height="52">
+        <img src="../../images/marca/activo-medical-marketing.svg?v=2" alt="" width="142" height="52">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="preview-nav" aria-label="Menú principal">
         <span></span><span></span><span></span>
@@ -483,6 +483,10 @@
         <!-- /nav:ubicaciones -->
         <a href="#casos">Casos de éxito</a>
         <a href="../../blog/">Blog</a>
+        <div class="nav-ctas">
+          <a class="nav-cta" href="#contacto" aria-haspopup="dialog" aria-controls="wa-panel" data-wa-open="mobile_menu">Contáctanos</a>
+          <button class="nav-cta nav-cta--ghost" type="button" aria-haspopup="dialog" data-lead-practice="">Auditoría sin costo</button>
+        </div>
       </nav>
       <a class="header-cta" href="#contacto" aria-haspopup="dialog" aria-controls="wa-panel" data-wa-open="header_cta">Solicitar asesoría</a>
     </div>
@@ -1068,9 +1072,11 @@
         <span>Cuéntanos tu reto</span>
         <textarea name="reto_otro" rows="2" maxlength="500" placeholder="Por ejemplo: quiero abrir una segunda sucursal"></textarea>
       </label>
-      <button class="lead-submit" type="submit">Enviar solicitud</button>
-      <p class="lead-legal">Al enviar aceptas nuestra <a href="../../politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</p>
-      <p class="lead-error" role="alert"></p>
+      <div class="lead-actions">
+        <button class="lead-submit" type="submit">Enviar solicitud</button>
+        <p class="lead-legal">Al enviar aceptas nuestra <a href="../../politica-de-privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</p>
+        <p class="lead-error" role="alert"></p>
+      </div>
     </form>
     <div class="lead-done" hidden>
       <h2 tabindex="-1">Listo, <span class="lead-name"></span>.</h2>
@@ -1098,7 +1104,7 @@
       <div class="footer-layout">
         <div class="footer-brand">
           <a href="../../" aria-label="Activo Medical Marketing, inicio">
-            <img src="../../images/marca/activo-medical-marketing-white.svg" alt="" width="142" height="52" loading="lazy">
+            <img src="../../images/marca/activo-medical-marketing-white.svg?v=2" alt="" width="142" height="52" loading="lazy">
           </a>
           <p>SEO y marketing para médicos, dentistas y clínicas en Tijuana.</p>
         </div>
