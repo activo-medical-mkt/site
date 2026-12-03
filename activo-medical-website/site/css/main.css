@@ -447,7 +447,7 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
    text, and only whole icons are drawn. */
 .hero--icons {
   position: relative;
-  isolation: isolate;
+  z-index: 10; /* its own layer for the icons, but above the logo strip and cards so the specialties list opens over them (header is 50) */
 }
 .hero--icons::before {
   content: "";
@@ -619,6 +619,29 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
 }
 
 .hero-form input::placeholder { color: var(--muted); opacity: 1; }
+
+/* Typed placeholder (main.js): sits over the empty field, same font and padding, with a blinking caret at the end. */
+.hero-form.has-typing input:not(:focus)::placeholder { color: transparent; }
+.hero-typing {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  padding: .3rem 1rem;
+  overflow: hidden;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hero-typing[hidden] { display: none; }
+.hero-typing-caret {
+  width: 2px;
+  height: 1.2em;
+  margin-left: 1px;
+  border-radius: 1px;
+  background: var(--indigo);
+}
+.hero-typing.is-done .hero-typing-caret { animation: caret-blink 1.06s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
 
 .hero-form button {
   padding: .5rem 1.35rem;

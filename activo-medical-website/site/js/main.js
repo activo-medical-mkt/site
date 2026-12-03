@@ -281,11 +281,37 @@ function setUpPracticePicker(input, listbox, onChange = () => {}, onPick = () =>
     setActive(-1);
     listbox.hidden = false;
     input.setAttribute('aria-expanded', 'true');
+    fitList();
   };
+
+  // Phones: the keyboard covers the bottom half, so on focus the page slides the field up under the header and the
+  // list takes only the room left between the field and the keyboard (visualViewport), scrolling inside itself.
+  const phone = window.matchMedia('(max-width: 767px)');
+  const fitList = () => {
+    if (listbox.hidden || !phone.matches) { listbox.style.maxHeight = ''; return; }
+    const view = window.visualViewport;
+    const bottom = view ? view.offsetTop + view.height : window.innerHeight;
+    listbox.style.maxHeight = `${Math.max(150, bottom - listbox.getBoundingClientRect().top - 12)}px`;
+  };
+  const liftField = () => {
+    if (!phone.matches || input.closest('dialog')) return;
+    const header = document.querySelector('.masthead');
+    const headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    // Measure the whole search box (its border sits above the input), with clear room under the header.
+    const box = input.closest('.hero-form, .practice-field') || input;
+    const gap = box.getBoundingClientRect().top - headerBottom - 20;
+    if (Math.abs(gap) > 8) window.scrollBy({ top: gap, behavior: 'smooth' });
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fitList);
+    window.visualViewport.addEventListener('scroll', fitList);
+  }
+  window.addEventListener('scroll', fitList, { passive: true });
 
   const closeList = () => {
     setActive(-1);
     listbox.hidden = true;
+    listbox.style.maxHeight = '';
     input.setAttribute('aria-expanded', 'false');
   };
 
@@ -297,7 +323,11 @@ function setUpPracticePicker(input, listbox, onChange = () => {}, onPick = () =>
     onPick(item.name);
   };
 
-  input.addEventListener('focus', openList);
+  input.addEventListener('focus', () => {
+    openList();
+    liftField();
+    setTimeout(liftField, 350); // again once the keyboard is up (iOS scrolls the page itself as it opens)
+  });
   input.addEventListener('click', () => { if (listbox.hidden) openList(); });
   input.addEventListener('blur', closeList);
   input.addEventListener('input', () => {
@@ -334,6 +364,39 @@ function setUpPracticePicker(input, listbox, onChange = () => {}, onPick = () =>
 
 if (form) {
   const heroPractice = setUpPracticePicker(input, listbox, () => { status.textContent = ''; });
+
+  // Placeholder types itself in, letter by letter, then a caret keeps blinking after it. It's a layer over the empty
+  // field (the real placeholder stays for screen readers, made transparent); it hides on focus or once there's text.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const text = input.placeholder;
+    const typing = document.createElement('span');
+    typing.className = 'hero-typing';
+    typing.setAttribute('aria-hidden', 'true');
+    const typed = document.createElement('span');
+    const caret = document.createElement('span');
+    caret.className = 'hero-typing-caret';
+    typing.append(typed, caret);
+    form.append(typing);
+    form.classList.add('has-typing');
+    const place = () => {
+      typing.style.left = `${input.offsetLeft}px`;
+      typing.style.top = `${input.offsetTop}px`;
+      typing.style.width = `${input.offsetWidth}px`;
+      typing.style.height = `${input.offsetHeight}px`;
+    };
+    const sync = () => { typing.hidden = document.activeElement === input || input.value !== ''; };
+    place();
+    sync();
+    new ResizeObserver(place).observe(form);
+    ['focus', 'blur', 'input'].forEach((type) => input.addEventListener(type, sync));
+    let shown = 0;
+    const step = () => {
+      typed.textContent = text.slice(0, ++shown);
+      if (shown < text.length) setTimeout(step, 45 + Math.random() * 45);
+      else typing.classList.add('is-done');
+    };
+    setTimeout(step, 1100); // after the form has risen into place
+  }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
