@@ -530,8 +530,8 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   transform-origin: 50% 50% -.3em;
   backface-visibility: hidden;
 }
-.hero-word.is-leaving { animation: word-out .9s cubic-bezier(.55, 0, .45, 1) forwards; }
-.hero-word.is-entering { animation: word-in .9s cubic-bezier(.55, 0, .45, 1) forwards; }
+.hero-word.is-leaving { animation: word-out .6s cubic-bezier(.55, 0, .45, 1) forwards; }
+.hero-word.is-entering { animation: word-in .6s cubic-bezier(.55, 0, .45, 1) forwards; }
 @keyframes word-out { to { opacity: 0; transform: translateY(-.45em) rotateX(80deg); } }
 @keyframes word-in { from { opacity: 0; transform: translateY(.45em) rotateX(-80deg); } }
 
