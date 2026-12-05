@@ -1109,7 +1109,7 @@ if (rotator && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     current = next;
   };
 
-  setTimeout(() => setInterval(flip, 3400), 1200);
+  setTimeout(() => setInterval(flip, 4200), 1200);
 }
 
 const searchVideo = document.getElementById('patient-search-video');
@@ -1782,7 +1782,11 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
     // focus goes back to the hamburger when the form closes, since the link is hidden then.
     const inMenu = navigation.contains(link) && menu.getAttribute('aria-expanded') === 'true';
     if (inMenu) menu.setAttribute('aria-expanded', 'false');
-    openPanel(link.dataset.waOpen || 'page_link', inMenu ? menu : link);
+    // A card in a desktop dropdown ("Auditoría gratuita") closes the dropdown, and focus goes back
+    // to its toggle when the form closes.
+    const openToggle = !inMenu && link.closest('.nav-group')?.querySelector('.nav-group-toggle[aria-expanded="true"]');
+    if (openToggle) openToggle.setAttribute('aria-expanded', 'false');
+    openPanel(link.dataset.waOpen || 'page_link', inMenu ? menu : openToggle || link);
   }, true);
 
   const whatsappUrl = (name, phone) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent([
