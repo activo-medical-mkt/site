@@ -19,6 +19,39 @@
   font-display: swap;
 }
 
+/* Fallback tuned to Activo Sans (wider than Arial, taller line box) so that if the text paints
+   before the web font arrives, the swap barely moves anything. Numbers from the font files:
+   size-adjust = Activo Sans width / Arial width; overrides = 1090 / 320 per 972 units, divided by size-adjust. */
+@font-face {
+  font-family: "Activo Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica");
+  font-weight: 400;
+  size-adjust: 109.1%;
+  ascent-override: 102.8%;
+  descent-override: 30.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Activo Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Bold");
+  font-weight: 600;
+  size-adjust: 105.4%;
+  ascent-override: 106.4%;
+  descent-override: 31.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Activo Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Bold");
+  font-weight: 700;
+  size-adjust: 107%;
+  ascent-override: 104.8%;
+  descent-override: 30.8%;
+  line-gap-override: 0%;
+}
+
 /* "Medical Marketing" in the logo SVGs is Mannin 600 converted to outlines (Ubuntu Font
    Licence 1.0, design-source/fuentes/Mannin-LICENCE_UFL.txt); the page no longer loads the font itself. */
 
@@ -46,7 +79,7 @@ body {
   margin: 0;
   background: var(--ice);
   color: var(--ink);
-  font: max(15px, 1rem)/1.5 "Activo Sans", "Segoe UI", sans-serif;
+  font: max(15px, 1rem)/1.5 "Activo Sans", "Activo Sans Fallback", "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -507,8 +540,9 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
 @media (max-width: 47.99rem) {
   #hero-title,
   #legal-title { font-size: clamp(2.25rem, 11vw, 2.875rem); }
-  /* Home: "Marketing médico" is ~8.7em wide and must stay on one line. */
-  #hero-title:has(.hero-rotator) { font-size: min(2.875rem, calc((100vw - 2rem) / 8.9)); }
+  /* Home and the Tijuana/Guadalajara hubs: "Marketing médico" is ~8.7em wide and must stay on one line. */
+  #hero-title:has(.hero-rotator),
+  #hero-title.hero-title--fit { font-size: min(2.875rem, calc((100vw - 2rem) / 8.9)); }
   .hero h1 .hero-rotator {
     display: grid;
     margin-inline: auto;
@@ -531,17 +565,35 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   position: relative;
   z-index: 5;
   display: flex;
-  gap: .5rem;
   max-width: max(480px, 38rem);
   margin: 1.9rem auto 0;
-  padding: .45rem;
-  border: 1px solid #3a2fb329;
-  border-radius: 1.25rem;
-  background: #fff;
-  box-shadow: 0 14px 35px #221a6314;
+  /* Glass pill (same recipe as semrush.com's hero search): a barely-there tint, a light blur,
+     one soft shadow and a 1px white rim drawn by ::before, around a white pill field and a pill button. */
+  gap: .75rem;
+  padding: .75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(91deg, #0505050a 11%, #ffffff0a 89%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 12px #0000000d;
 }
 
-.hero-form:focus-within { border-color: var(--indigo); }
+/* The rim: white at the ends, 40% in the middle. The mask keeps only the 1px padding ring. */
+.hero-form::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #fff -2%, #ffffff66 50%, #fff 102%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  pointer-events: none;
+}
+
+.hero-form:focus-within input { box-shadow: 0 0 0 2px var(--indigo); }
 
 /* Site motion ("precisión tranquila"): calm moves that settle with an expo ease-out, no
    bounces. Only transform and opacity animate (compositor-only, no layout or CLS). An H1
@@ -604,18 +656,20 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
 
 .hero-form input,
 .hero-form button {
-  min-height: 3.25rem;
+  min-height: 3.5rem;
   border: 0;
-  border-radius: .85rem;
+  border-radius: 999px;
   font: inherit;
 }
 
 .hero-form input {
   flex: 1;
   min-width: 0;
-  padding: .3rem 1rem;
-  background: transparent;
+  padding: .3rem 1.4rem;
+  background: #fff;
   color: var(--ink);
+  outline: none;
+  transition: box-shadow .2s ease;
 }
 
 .hero-form input::placeholder { color: var(--muted); opacity: 1; }
@@ -626,7 +680,7 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   position: absolute;
   display: flex;
   align-items: center;
-  padding: .3rem 1rem;
+  padding: .3rem 1.4rem;
   overflow: hidden;
   color: var(--muted);
   white-space: nowrap;
@@ -644,7 +698,7 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
 @keyframes caret-blink { 50% { opacity: 0; } }
 
 .hero-form button {
-  padding: .5rem 1.35rem;
+  padding: .5rem 1.75rem;
   background: var(--indigo);
   color: #fff;
   font-weight: 700;
@@ -1130,7 +1184,7 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
 .measurement-steps strong { display: block; font-weight: 700; }
 .measurement-steps p { margin: .25rem 0 0; color: var(--muted); font-size: max(13px, .9rem); }
 
-@container (max-width: 21rem) {
+@container (max-width: 30rem) {
   .measurement-steps { grid-template-columns: minmax(0, 1fr); }
   .measurement-steps li { padding: 0 0 0 1.35rem; }
   .measurement-steps li::before { top: .43rem; }
@@ -1165,7 +1219,7 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   transition: opacity .45s ease calc(var(--reveal-at) + .1s), transform .45s ease calc(var(--reveal-at) + .1s);
 }
 
-@container (max-width: 21rem) {
+@container (max-width: 30rem) {
   .measurement.will-reveal .measurement-steps li::after { transform: scaleY(0); transform-origin: center top; }
 }
 
@@ -1506,12 +1560,14 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   /* Blog post: back link and category tag sit above the H1, so tighter steps between them. */
   html .post-hero { padding-top: 1.25rem; }
   html .post-hero-inner { gap: .65rem; }
-  .hero-lead { margin-top: 1.35rem; }
+  /* Smaller intro on phones so the search box (and its typing effect) clears the cookie notice. */
+  .hero-lead { margin-top: 1.1rem; font-size: 15px; line-height: 1.42; }
   .hero-form { max-width: 28rem; margin-top: 1.55rem; }
 }
 
 @media (max-width: 480px) {
-  .hero-form { flex-direction: column; }
+  /* Stacked on phones: the outer card keeps rounded corners instead of a full pill. */
+  .hero-form { flex-direction: column; border-radius: 2.1rem; }
   .hero-form input { width: 100%; }
 }
 
@@ -2069,7 +2125,7 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   border-radius: .68rem;
   background: #e4d9ff;
   color: var(--ink);
-  font: 1.4rem/1 "Activo Sans", sans-serif;
+  font: 1.4rem/1 "Activo Sans", "Activo Sans Fallback", sans-serif;
 }
 
 .case-arrow:hover { background: #fff; }
@@ -2458,7 +2514,7 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
 
 .map-pins text {
   fill: var(--ink);
-  font: 600 calc(14px * var(--u)) "Activo Sans", "Segoe UI", sans-serif;
+  font: 600 calc(14px * var(--u)) "Activo Sans", "Activo Sans Fallback", "Segoe UI", sans-serif;
   paint-order: stroke;
   stroke: #fff;
   stroke-width: calc(3.5px * var(--u));
@@ -2541,7 +2597,10 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   align-items: center;
   justify-content: center;
   gap: .45rem;
-  margin-top: .5rem;
+  margin: 0;
+  /* Phones: the caption sits under the map, so it continues the map's background. */
+  padding: .2rem 0 .85rem;
+  background: #f4f2fd;
   color: var(--muted);
   font-size: max(13px, .8125rem);
 }
@@ -2590,6 +2649,8 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
     left: max(1.5rem, (100% - 82rem) / 2);
     bottom: clamp(1rem, 2vw, 1.5rem);
     margin: 0;
+    padding: 0;
+    background: none;
   }
 
   .map-controls { right: max(1.5rem, (100% - 82rem) / 2); bottom: clamp(1rem, 2vw, 1.5rem); }
@@ -3085,7 +3146,7 @@ html:has(dialog[open]) :is(.platform-track, .map-pin-pulse, .wa-fab) { animation
 .lead-practice-options {
   top: calc(100% + .4rem);
   right: 2.5rem; /* the h2's padding-right, clear of the close button */
-  font: 400 max(15px, .9375rem)/1.4 "Activo Sans", "Segoe UI", sans-serif;
+  font: 400 max(15px, .9375rem)/1.4 "Activo Sans", "Activo Sans Fallback", "Segoe UI", sans-serif;
   border-radius: .75rem;
 }
 
@@ -3483,6 +3544,21 @@ html:has(.lead-dialog[open]) { overflow: hidden; }
 
 /* A service with its own page: the heading is the link (the + still opens the row). */
 .accordion summary .service-title-link { color: inherit; text-decoration: none; }
+/* Small chevron after a title that opens its own page (titles without a page stay plain).
+   It hangs off the last word (the span) so it never wraps onto a line by itself. */
+.accordion summary .service-title-link span { white-space: nowrap; }
+.accordion summary .service-title-link span::after {
+  display: inline-block;
+  width: .32em;
+  height: .32em;
+  margin-inline-start: .38em;
+  border: solid var(--indigo);
+  border-width: 2px 2px 0 0;
+  content: "";
+  transform: translateY(-.14em) rotate(45deg);
+  transition: translate .2s ease;
+}
+.accordion summary .service-title-link:hover span::after { translate: .12em 0; }
 .accordion summary .service-title-link:hover {
   color: var(--indigo);
   text-decoration: underline;
@@ -3571,7 +3647,7 @@ html:has(.lead-dialog[open]) { overflow: hidden; }
 /* Cookie notice (CookieConsent v3, set up in js/cookie-consent.js). "html #cc-main" beats the
    library's own stylesheet, which loads after this one. */
 html #cc-main {
-  --cc-font-family: "Activo Sans", "Segoe UI", sans-serif;
+  --cc-font-family: "Activo Sans", "Activo Sans Fallback", "Segoe UI", sans-serif;
   --cc-bg: #fff;
   --cc-primary-color: var(--ink);
   --cc-secondary-color: var(--muted);
@@ -3597,8 +3673,8 @@ html #cc-main {
   --cc-cookie-category-block-bg: #fff;
   --cc-cookie-category-block-border: var(--line);
   --cc-section-category-border: var(--line);
-  --cc-modal-border-radius: .75rem;
-  --cc-btn-border-radius: .68rem;
+  --cc-modal-border-radius: 1.5rem;
+  --cc-btn-border-radius: 999px;
   --cc-overlay-bg: #17123f9e;
 }
 
@@ -3609,6 +3685,32 @@ html #cc-main .pm {
 }
 
 html #cc-main .cm { z-index: 2147483640; }
+
+/* Same glass as the hero search bar (one soft shadow, 1px white rim that fades in the middle),
+   with a whiter body so the text stays readable over any section.
+   Browsers without backdrop-filter keep the solid white card. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html #cc-main .cm {
+    background: linear-gradient(91deg, #ffffffc7 11%, #ffffffd9 89%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-color: transparent;
+    box-shadow: 0 4px 20px #0000001a;
+  }
+
+  html #cc-main .cm::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #fff -2%, #ffffff66 50%, #fff 102%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+    pointer-events: none;
+  }
+}
 html #cc-main .pm-wrapper,
 html #cc-main .pm { z-index: 2147483642; }
 
@@ -3643,13 +3745,15 @@ html #cc-main .cc-close-x {
   cursor: pointer;
 }
 
+/* js/cookie-consent.js moves the X so it's centered on the "Tu privacidad" line at every size; these tops are the no-JS fallback. */
+
 html #cc-main .cc-close-x:hover { background: #3a2fb314; }
 html #cc-main .cc-close-x:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
 
 /* Notice sizes:
    - 1024px and up: one row, text left and buttons right, at most 880px wide.
    - 481 to 1023px: a 440px card at the bottom center, buttons side by side.
-   - 480px and below (phones): full width minus 12px on each side, buttons stacked. */
+   - 480px and below (phones): full width minus 12px on each side, compact, buttons side by side. */
 html #cc-main .cm--box {
   position: fixed;
   top: auto;
@@ -3663,6 +3767,20 @@ html #cc-main .cm--box {
 }
 
 html #cc-main .cm--box .cm__texts { padding-right: 2.25rem; }
+
+/* Phones: same text, tighter card with the buttons side by side, so the hero search box
+   and its typing effect stay visible above the notice (about 190px tall instead of 324px). */
+@media (max-width: 480px) {
+  /* !important: the library's phone rules pad the title and text again (and add a divider line above the
+     buttons) with !important. Text runs the card's full width; only the title leaves room for the close button. */
+  html #cc-main .cm--box .cm__texts { padding: .85rem 1.1rem .55rem !important; }
+  html #cc-main .cm--box .cm__title { font-size: .92rem; padding: 0 2rem 0 0 !important; margin: 0 0 .5rem !important; }
+  html #cc-main .cm--box .cm__desc { font-size: .78rem; line-height: 1.42; padding: 0 !important; margin: 0; max-height: none; }
+  html #cc-main .cm--box .cm__btns { padding: .7rem 1.1rem .9rem !important; border-top: 0 !important; }
+  html #cc-main .cm--box .cm__btn-group { display: flex; flex-direction: row !important; gap: .5rem; }
+  html #cc-main .cm--box .cm__btn { flex: 1 1 0 !important; margin: 0 !important; min-height: 2.6rem; padding: .55rem .5rem; }
+  html #cc-main .cc-close-x { top: .26rem; right: .45rem; }
+}
 
 /* !important here because the library forces full width and stacked buttons up to 640px with !important. */
 @media (min-width: 481px) {

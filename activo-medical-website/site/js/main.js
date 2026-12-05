@@ -1024,9 +1024,12 @@ if (siteMotion.matches && 'IntersectionObserver' in window && 'animate' in Eleme
   };
 
   const groups = [...document.querySelectorAll(REVEAL_GROUPS)].filter((group) => !group.closest(REVEAL_SKIP));
+  // A group that scrolls sideways (the specialties row on phones) enters as one block: its off-screen
+  // cards would otherwise rise in one by one while being swiped, which made the row jump.
+  const scrollsSideways = (group) => /auto|scroll/.test(getComputedStyle(group).overflowX);
   const found = new Set([
     ...[...document.querySelectorAll(REVEAL_BLOCKS)].filter((el) => !el.closest(REVEAL_SKIP)),
-    ...groups.flatMap((group) => [...group.children]),
+    ...groups.flatMap((group) => (scrollsSideways(group) ? [group] : [...group.children])),
   ]);
   // A block inside another block (or inside a card) moves with it, never twice.
   const hasMovingAncestor = (el) => {

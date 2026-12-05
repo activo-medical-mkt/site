@@ -471,14 +471,16 @@
       window.addEventListener('load', function () { setTimeout(load, 5500); });
     })();
   </script>
+  <link rel="preload" href="fonts/ActivoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ActivoSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/ActivoSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css?v=70">
+  <link rel="stylesheet" href="css/main.css?v=92">
   <!-- Cookie notice: same library and setup as drasofiarincon.com (see js/cookie-consent.js).
        Its stylesheet loads without blocking; the brand overrides in main.css use "html #cc-main" so they still win. -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css" media="print" onload="this.media='all'">
-  <script src="js/main.js?v=41" defer></script>
+  <script src="js/main.js?v=42" defer></script>
   <script src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js" defer></script>
-  <script src="js/cookie-consent.js?v=3" defer></script>
+  <script src="js/cookie-consent.js?v=4" defer></script>
   <!-- /shared:head -->
 </head>
 <body data-home-motion>
@@ -817,15 +819,15 @@
         <div class="services-grid">
           <div class="services-list accordion" data-home-stagger>
             <details name="servicios-activo" data-service="paginas-web-para-medicos" data-alt="Código de un sitio web en la pantalla de una laptop" open>
-              <summary><h3><a class="service-title-link" href="paginas-web-para-medicos/">Sitios web para médicos</a></h3><span class="service-toggle" aria-hidden="true"></span></summary>
+              <summary><h3><a class="service-title-link" href="paginas-web-para-medicos/">Sitios web para <span>médicos</span></a></h3><span class="service-toggle" aria-hidden="true"></span></summary>
               <p class="service-description">Diseñamos sitios web para médicos y clínicas que convierten visitas en citas. Organizamos tus especialidades, tratamientos y preguntas frecuentes para que tus pacientes sepan qué esperar de la consulta y puedan pedir una cita desde el sitio o por WhatsApp.</p>
             </details>
             <details name="servicios-activo" data-service="seo-y-aeo-para-medicos" data-alt="Persona haciendo una búsqueda en su celular">
-              <summary><h3><a class="service-title-link" href="seo-aeo-para-medicos/">Posicionamiento en Google e IA</a></h3><span class="service-toggle" aria-hidden="true"></span></summary>
+              <summary><h3><a class="service-title-link" href="seo-aeo-para-medicos/">Visibilidad en Google <span>e IA</span></a></h3><span class="service-toggle" aria-hidden="true"></span></summary>
               <p class="service-description">Con SEO médico trabajamos las páginas de tu especialidad y tu perfil de Google Maps para que te encuentren en búsquedas locales. Con AEO estructuramos respuestas a preguntas sobre tus tratamientos para que herramientas como ChatGPT y Gemini puedan entenderlas y citarlas.</p>
             </details>
             <details name="servicios-activo" data-service="google-ads-para-medicos" data-alt="Ilustración de resultados de búsqueda con anuncios al inicio">
-              <summary><h3><a class="service-title-link" href="google-ads-para-medicos/">Anuncios en Google</a></h3><span class="service-toggle" aria-hidden="true"></span></summary>
+              <summary><h3><a class="service-title-link" href="google-ads-para-medicos/">Anuncios en <span>Google</span></a></h3><span class="service-toggle" aria-hidden="true"></span></summary>
               <p class="service-description">Creamos campañas de Google Ads para llegar a quienes buscan un especialista o están considerando un tratamiento que ofreces. Adaptamos los anuncios a tu ubicación y especialidad, y revisamos cuántas llamadas y solicitudes de cita genera cada campaña para ajustar tu inversión.</p>
             </details>
             <details name="servicios-activo" data-service="anuncios-en-redes-sociales-para-medicos" data-alt="Panel de resultados de campañas de anuncios en una laptop">

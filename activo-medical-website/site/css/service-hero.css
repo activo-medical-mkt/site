@@ -283,13 +283,15 @@
   margin-inline-start: .32em;
   border: solid currentColor;
   border-width: 1.5px 1.5px 0 0;
-  opacity: 0;
+  /* Always shown (phones have no hover) so the title reads as a link; it turns indigo and nudges right on hover. */
+  color: var(--indigo);
   content: "";
   transform: translateY(-.12em) rotate(45deg);
+  transition: translate .2s ease;
 }
 
 .related-title-link:is(:hover, :focus-visible) { color: var(--indigo); }
-.related-title-link:is(:hover, :focus-visible) span::after { opacity: 1; }
+.related-title-link:is(:hover, :focus-visible) span::after { translate: .12em 0; }
 
 .related-services-stack {
   margin: 0;
@@ -361,6 +363,18 @@
   .related-service:focus-within { z-index: 1; }
 }
 
+/* Phones and tablets: the same stack, pinned just under the sticky nav row (--header-h, measured by main.js).
+   Only on screens tall enough for the tallest card (about 560px) plus the header. */
+@media (max-width: 959px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .related-service {
+    position: sticky;
+    top: calc(var(--header-h, 4.75rem) + .75rem + var(--stack-offset, 0px));
+    background-color: #fff;
+  }
+
+  .related-service:focus-within { z-index: 1; }
+}
+
 .portfolio-section {
   padding-block: clamp(3rem, 6vw, 6rem) clamp(3.5rem, 7vw, 7rem);
 }
@@ -390,7 +404,7 @@
   background: #fff;
   color: var(--ink);
   cursor: pointer;
-  font: 600 max(19px, 1.45rem)/1 "Activo Sans", sans-serif;
+  font: 600 max(19px, 1.45rem)/1 "Activo Sans", "Activo Sans Fallback", sans-serif;
   text-decoration: none;
 }
 

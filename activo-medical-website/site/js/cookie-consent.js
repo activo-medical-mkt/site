@@ -108,6 +108,22 @@
           CookieConsent.hide();
         });
         param.modal.appendChild(close);
+
+        // Keep the X centered on the "Tu privacidad" line at every size: each layout pads the title
+        // differently, so measure it instead of hard-coding a top per breakpoint.
+        var title = param.modal.querySelector('.cm__title');
+        if (title) {
+          var align = function () {
+            var t = title.getBoundingClientRect();
+            var m = param.modal.getBoundingClientRect();
+            if (!t.height) return;
+            close.style.top = Math.round(t.top - m.top - param.modal.clientTop + t.height / 2 - close.offsetHeight / 2) + 'px';
+          };
+          align();
+          if (window.ResizeObserver) new ResizeObserver(align).observe(param.modal);
+          window.addEventListener('resize', align);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+        }
       }
     });
 
