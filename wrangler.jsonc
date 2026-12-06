@@ -12,7 +12,7 @@
   "assets": {
     "directory": "public",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/blog", "/blog/", "/sitemap.xml", "/llms.txt", "/marketing-*", "/seo-aeo-para-medicos*", "/api/leads/*"]
+    "run_worker_first": ["/", "/blog", "/blog/", "/sitemap.xml", "/llms.txt", "/marketing-*", "/seo-aeo-para-medicos*", "/api/leads/*", "/zohoverify/verifyforzoho.html"]
   },
   "kv_namespaces": [
     {

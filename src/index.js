@@ -771,6 +771,12 @@ export default {
         return new Response("Assets binding is missing", { status: 500 });
       }
 
+      // Zoho requests the .html URL. Static assets serve the file at the extensionless path.
+      if (path === "/zohoverify/verifyforzoho.html") {
+        url.pathname = "/zohoverify/verifyforzoho";
+        return assets.fetch(new Request(url, request));
+      }
+
       if (path === "/sitemap.xml") {
         return handleSitemap(request, env);
       }

@@ -8,6 +8,10 @@
 # Email signatures hotlink these files.
 /Assets/*
   Cache-Control: public, max-age=2592000
+/Assets/firma-email/*
+  X-Robots-Tag: noindex
+/zohoverify/*
+  X-Robots-Tag: noindex
 # CSS and JS keep their names between deploys, so revalidate after a day.
 /css/*
   Cache-Control: public, max-age=86400
