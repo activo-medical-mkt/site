@@ -1,4 +1,5 @@
 import { handleLead } from "./leads.js";
+import { LOCAL_POSTS, getLocalPost } from "./local-posts.js";
 
 const DEFAULT_CMS_API = "https://app.seermantic.com/api/posts";
 const DEFAULT_PROJECT_ID = "65bb6d01";
@@ -106,6 +107,8 @@ function writePostIndex(kv, index) {
  * live CMS is only asked on a KV miss (e.g. a post published seconds ago).
  */
 async function fetchPost(slug, env, ctx) {
+  const local = getLocalPost(slug);
+  if (local) return parsePost(local);
   const kv = env.POSTS_CACHE;
   if (kv) {
     try {
@@ -206,11 +209,13 @@ async function syncAllPosts(env, { reconcile = false } = {}) {
  */
 async function handleSitemap(request, env) {
   const base = await env.ASSETS.fetch(new URL("/sitemap.xml", request.url));
-  if (!base.ok || !env.POSTS_CACHE) return base;
+  if (!base.ok) return base;
   let xml = await base.text();
 
+  const index = env.POSTS_CACHE ? await readPostIndex(env.POSTS_CACHE) : new Map();
+  LOCAL_POSTS.forEach((p) => index.set(p.slug, p.updated_at || p.published_at || ""));
   const entries = [];
-  for (const [slug, updatedAt] of await readPostIndex(env.POSTS_CACHE)) {
+  for (const [slug, updatedAt] of index) {
     if (!/^[a-z0-9-]+$/i.test(slug)) continue;
     const updated = String(updatedAt || "").slice(0, 10);
     entries.push(
@@ -502,13 +507,14 @@ let POST_INDEX = { at: 0, posts: null };
 /** All published posts from KV (newest first), cached briefly per isolate. */
 async function getAllPosts(env) {
   const kv = env.POSTS_CACHE;
-  if (!kv) return [];
+  if (!kv) return [...LOCAL_POSTS];
   if (POST_INDEX.posts && Date.now() - POST_INDEX.at < 60000) return POST_INDEX.posts;
-  const names = [...(await readPostIndex(kv)).keys()].map((slug) => KV_PREFIX + slug);
+  const names = [...(await readPostIndex(kv)).keys()].filter((slug) => !getLocalPost(slug)).map((slug) => KV_PREFIX + slug);
   const posts = (await Promise.all(names.map((n) => kv.get(n, "json").catch(() => null))))
     .map((d) => (d ? parsePost(d) : null))
     .filter((p) => p && !p.error && p.raw && p.raw.slug)
-    .map((p) => p.raw);
+    .map((p) => p.raw)
+    .concat(LOCAL_POSTS);
   posts.sort((a, b) => String(b.published_at || "").localeCompare(String(a.published_at || "")));
   POST_INDEX = { at: Date.now(), posts };
   return posts;
@@ -653,7 +659,7 @@ async function renderHome(htmlRes, env) {
 /** llms.txt = static file + one line per published post. */
 async function handleLlmsTxt(request, env) {
   const base = await env.ASSETS.fetch(new URL("/llms.txt", request.url));
-  if (!base.ok || !env.POSTS_CACHE) return base;
+  if (!base.ok) return base;
   const posts = await getAllPosts(env).catch(() => []);
   if (!posts.length) return base;
   let txt = await base.text();
@@ -671,13 +677,13 @@ async function handleLlmsTxt(request, env) {
  */
 async function listPostsFromKv(env, url) {
   const kv = env.POSTS_CACHE;
-  if (!kv) return null;
-  const names = [...(await readPostIndex(kv)).keys()].map((slug) => KV_PREFIX + slug);
+  const names = kv ? [...(await readPostIndex(kv)).keys()].filter((slug) => !getLocalPost(slug)).map((slug) => KV_PREFIX + slug) : [];
 
   const category = (url.searchParams.get("category") || "").trim().toLowerCase();
   const search = (url.searchParams.get("search") || "").trim().toLowerCase();
   const posts = [];
-  for (const raw of await Promise.all(names.map((n) => kv.get(n, "json")))) {
+  const raws = (await Promise.all(names.map((n) => kv.get(n, "json").catch(() => null)))).concat(LOCAL_POSTS);
+  for (const raw of raws) {
     if (!raw || !raw.slug) continue;
     if (category && String(raw.category || "").toLowerCase() !== category) continue;
     if (search && !`${raw.title} ${raw.excerpt} ${raw.body_html}`.toLowerCase().includes(search)) continue;
@@ -701,6 +707,18 @@ async function listPostsFromKv(env, url) {
 }
 
 async function handleCmsProxy(request, env, url) {
+  // Repo posts: the single post is answered here, and lists come from KV
+  // (kept in sync with the CMS) merged with the repo posts, so pagination
+  // and totals include both.
+  const localSuffix = url.pathname.replace(/^\/api\/cms\/posts\/?/, "").replace(/\/+$/, "");
+  if (localSuffix && getLocalPost(localSuffix)) {
+    return json(getLocalPost(localSuffix), 200);
+  }
+  if (!localSuffix) {
+    const merged = await listPostsFromKv(env, url).catch(() => null);
+    if (merged && (env.POSTS_CACHE || merged.total)) return json(merged, 200);
+  }
+
   const token = String(env.CMS_PUBLIC_TOKEN || "").trim();
   if (!token) {
     return json({ error: "CMS proxy token missing" }, 500);
