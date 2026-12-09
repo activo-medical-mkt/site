@@ -55,9 +55,18 @@ async function logDelivery(target, response) {
 }
 
 // Formspree can restrict a form to the site's domain; send the same Origin
-// and Referer a browser on activomedical.com would.
-async function sendFormspree(body, origin, pageUri) {
-  const response = await sendJson(FORMSPREE_FORM, body, { origin, referer: pageUri });
+// and Referer a browser on activomedical.com would. Formshield (its spam
+// filter) flags requests with no User-Agent, which is what a Worker fetch
+// sends by default, so pass on the visitor's own browser headers.
+const VISITOR_HEADERS = ["user-agent", "accept-language"];
+
+async function sendFormspree(body, origin, pageUri, request) {
+  const visitor = {};
+  for (const name of VISITOR_HEADERS) {
+    const value = request.headers.get(name);
+    if (value) visitor[name] = value.slice(0, 512);
+  }
+  const response = await sendJson(FORMSPREE_FORM, body, { ...visitor, origin, referer: pageUri });
   if (!response.ok) await logDelivery("formspree", response);
   return response.ok;
 }
@@ -156,7 +165,7 @@ export async function handleLead(request, env, url, channel) {
         Pagina: pageUri,
         Fecha: trimmed(fields.date, 80),
         _subject: `Nuevo contacto por WhatsApp: ${name.replace(/[\r\n]+/g, " ")}`,
-      }, url.origin, pageUri);
+      }, url.origin, pageUri, request);
     return forwarded ? reply(200) : reply(502, "delivery");
   } catch (error) {
     console.error(`leads: ${channel} delivery failed: ` + (error && error.message));
