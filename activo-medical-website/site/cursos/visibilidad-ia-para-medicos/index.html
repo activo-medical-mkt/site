@@ -79,6 +79,7 @@
       --muted: #53526e;
       --line: #221a6329;
       --gutter: clamp(1.15rem, 5vw, 5rem);
+      --ease-settle: cubic-bezier(.16, 1, .3, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -563,6 +564,30 @@
     .faq-item summary::after { content: "+"; flex: 0 0 auto; color: var(--indigo); font-size: 1.5rem; font-weight: 400; line-height: 1; transition: transform .25s ease; }
     .faq-item[open] summary::after { transform: rotate(45deg); }
     .faq-item p { margin: 0; padding: 0 1.25rem 1.2rem; color: var(--muted); }
+
+    /* Motion & scroll entrances (matching main site) */
+    .is-reveal-pending { opacity: 0; }
+    @media print { .is-reveal-pending { opacity: 1 !important; } }
+
+    @keyframes home-rise { from { transform: translateY(1.75rem); } }
+    @keyframes home-rise-soft { from { opacity: .15; transform: translateY(1.75rem); } }
+    @keyframes home-fade-rise { from { opacity: 0; transform: translateY(2rem); } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .course-format { animation: home-fade-rise 1s var(--ease-settle) .05s backwards; }
+      .hero h1 { animation: home-rise 1.05s var(--ease-settle) 0s backwards; }
+      .hero-topics { animation: home-rise-soft 1.1s var(--ease-settle) .18s backwards; }
+      .hero-syllabus-link { animation: home-fade-rise 1.1s var(--ease-settle) .32s backwards; }
+      .booking { animation: home-fade-rise 1.15s var(--ease-settle) .24s backwards; }
+
+      .cta, .reserve-cta, .session {
+        transition: translate .25s var(--ease-settle), background-color .2s ease, border-color .2s ease, box-shadow .25s ease;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .cta:hover, .reserve-cta:hover { translate: 0 -2px; }
+        .session:hover { translate: 0 -4px; box-shadow: 0 12px 26px #221a6312; }
+      }
+    }
 
     @media (max-width: 52rem) {
       .cases-track { grid-auto-columns: calc((100% - 1rem) / 2); }
@@ -1188,6 +1213,33 @@
       addEventListener('resize', () => { centerChat(); update(); });
       centerChat();
       update();
+    }
+
+    // Scroll entrances (matching main site's GPU-only Web Animations reveal; skips pinned .ai-question)
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+        'IntersectionObserver' in window && 'animate' in Element.prototype) {
+      const entrances = new IntersectionObserver((entries, observer) => {
+        const entering = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+        entering.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+        entering.forEach((target, order) => {
+          observer.unobserve(target);
+          target.classList.remove('is-reveal-pending');
+          target.animate([
+            { opacity: 0, transform: 'translateY(3rem)' },
+            { opacity: 1, transform: 'none' },
+          ], { duration: 1100, delay: Math.min(order, 5) * 140, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
+        });
+      }, { rootMargin: '0px 0px -15% 0px' });
+
+      const revealTargets = [
+        ...document.querySelectorAll('.health-stat, .syllabus h2, .syllabus > p, .about-window, .cases-intro, .cases-track, .faq h2'),
+        ...document.querySelectorAll('.sessions > *, .faq-list > *'),
+      ];
+      const fold = innerHeight * .92;
+      revealTargets.filter((el) => el.getBoundingClientRect().top > fold).forEach((el) => {
+        el.classList.add('is-reveal-pending');
+        entrances.observe(el);
+      });
     }
   </script>
 </body>

@@ -94,6 +94,7 @@
       --lavender: #efebfc;
       --muted: #5b5973;
       --line: #e6e4f0;
+      --ease-settle: cubic-bezier(.16, 1, .3, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -481,6 +482,24 @@
     }
     .back-to-cal:hover { text-decoration: underline; text-underline-offset: .2em; }
 
+    /* Motion & step transitions (matching main site) */
+    @keyframes home-fade-rise { from { opacity: 0; transform: translateY(1.75rem); } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .rail .stepper { animation: home-fade-rise .85s var(--ease-settle) .04s backwards; }
+      .rail .stage-head { animation: home-fade-rise .95s var(--ease-settle) .12s backwards; }
+      .rail .course-brief { animation: home-fade-rise 1s var(--ease-settle) .22s backwards; }
+      .stage-inner { animation: home-fade-rise 1s var(--ease-settle) .18s backwards; }
+
+      .btn-primary, .btn-outline, .pay-card {
+        transition: translate .25s var(--ease-settle), background-color .2s ease, border-color .2s ease, box-shadow .25s ease;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .btn-primary:hover { translate: 0 -2px; }
+        .pay-card:hover { translate: 0 -3px; box-shadow: 0 10px 26px #221a6312; }
+      }
+    }
+
     @media (max-width: 64rem) {
       .split-shell { grid-template-columns: 1fr; }
       .rail { padding: 1.35rem 1.25rem 1.6rem; }
@@ -635,6 +654,15 @@
     }
     updateWaLink('');
 
+    const prefersMotion = () => window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'animate' in Element.prototype;
+    const animateStage = (el) => {
+      if (!prefersMotion() || !el) return;
+      el.animate([
+        { opacity: 0, transform: 'translateY(1.5rem)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 750, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'backwards' });
+    };
+
     function showPaymentStep(slotLabel) {
       if (slotLabel) {
         slotTextEl.textContent = `${slotLabel} · 90 min por Google Meet`;
@@ -648,6 +676,8 @@
       step2.classList.add('is-done');
       step2.querySelector('.step-dot').textContent = '✓';
       step3.classList.add('is-active');
+      animateStage(headPay);
+      animateStage(paymentStage);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -660,6 +690,8 @@
       step2.classList.remove('is-done');
       step2.classList.add('is-active');
       step2.querySelector('.step-dot').textContent = '2';
+      animateStage(headCal);
+      animateStage(calendarStage);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
