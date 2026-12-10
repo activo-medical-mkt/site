@@ -756,6 +756,7 @@
 
     const mpPayLink = document.getElementById('mp-pay-link');
     mpPayLink.addEventListener('click', () => {
+      try { localStorage.setItem('activo_mp_checkout_ts', String(Date.now())); } catch {}
       track('begin_checkout', {
         course_name: 'Curso de visibilidad en IA para médicos',
         payment_method: 'mercado_pago',

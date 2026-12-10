@@ -486,10 +486,18 @@
         document.getElementById('wa-confirm').href =
           `https://wa.me/526644159650?text=${encodeURIComponent(`Hola Joshua, soy ${lead.name}. Acabo de completar mi pago del Curso de visibilidad en IA para médicos.`)}`;
       }
-      // Fire purchase conversion once per session to avoid duplicate counts on refresh.
-      if (!sessionStorage.getItem('activo_course_purchased')) {
-        const params = new URLSearchParams(location.search);
-        const txId = params.get('payment_id') || params.get('collection_id') || `mp_${Date.now()}`;
+      // Fire purchase conversion only when returning from an actual Mercado Pago checkout
+      // (never on direct URL visits, previews, bots, or rejected/pending statuses).
+      const params = new URLSearchParams(location.search);
+      const mpStatus = (params.get('status') || params.get('collection_status') || '').toLowerCase();
+      const isBadStatus = ['rejected', 'cancelled', 'failure', 'pending', 'in_process', 'null'].includes(mpStatus);
+      const hasApprovedParam = mpStatus === 'approved';
+      const fromMercadoPago = /^https:\/\/([^/]+\.)?mercado(pago|libre)\./i.test(document.referrer || '');
+      const checkoutTs = Number(localStorage.getItem('activo_mp_checkout_ts') || 0);
+      const hasRecentCheckout = checkoutTs > 0 && (Date.now() - checkoutTs) < 60 * 60 * 1000;
+
+      if (!isBadStatus && (hasApprovedParam || fromMercadoPago || hasRecentCheckout) && !sessionStorage.getItem('activo_course_purchased')) {
+        const txId = params.get('payment_id') || params.get('collection_id') || `mp_${checkoutTs || Date.now()}`;
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
           event: 'purchase',
@@ -519,6 +527,7 @@
           });
         }
         sessionStorage.setItem('activo_course_purchased', txId);
+        localStorage.removeItem('activo_mp_checkout_ts');
       }
       sessionStorage.removeItem('activo_course_lead');
     } catch {}
