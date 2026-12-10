@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curso de visibilidad en IA para médicos | Activo Medical</title>
+  <meta name="description" content="Curso de visibilidad en IA para médicos. Dos sesiones privadas de 90 minutos para revisar tu visibilidad en Google, ChatGPT y Gemini. $3,800 MXN precio de lanzamiento (regular $5,000 MXN).">
+  <style>
+    @font-face {
+      font-family: 'Activo Sans';
+      src: url('../../fonts/ActivoSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Activo Sans';
+      src: url('../../fonts/ActivoSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ice: #e9f7ff;
+      --ink: #221a63;
+      --indigo: #3a2fb3;
+      --blue: #a9eaff;
+      --muted: #53526e;
+      --line: #221a6329;
+      --gutter: clamp(1.15rem, 5vw, 5rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-bottom: 8.5rem; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.5 'Activo Sans', system-ui, sans-serif;
+    }
+
+    :focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+    .shell { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+
+    .hero { background: var(--ink); color: #fff; }
+    /* The header sits over the hero, so the logo shares the hero's video background. */
+    .masthead { position: absolute; z-index: 3; top: 0; right: 0; left: 0; color: #fff; }
+    .masthead .shell {
+      display: flex;
+      align-items: center;
+      min-height: 5rem;
+      border-bottom: 1px solid #e9f7ff2b;
+    }
+
+    .wordmark { display: inline-flex; }
+    .wordmark:focus-visible { outline-color: var(--blue); }
+    .wordmark img { display: block; width: 8.5rem; height: auto; }
+
+    /* Hero background video, darkened with the brand ink so the text and the form stay readable.
+       Hidden for visitors who prefer reduced motion: the plain ink background remains. */
+    .hero { position: relative; isolation: isolate; overflow: hidden; }
+    .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, #221a63f0 0%, #221a63d1 48%, #221a6394 100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+      gap: clamp(2rem, 5vw, 4.75rem);
+      align-items: center;
+      /* On first view the hero ends at the middle of the sticky facts bar (--dock-overlap: the bar's
+         bottom gap plus half its height, measured by the script). */
+      min-height: max(41rem, calc(100svh - var(--dock-overlap, 4.15rem)));
+      padding-block: calc(5rem + clamp(2.5rem, 5.5vw, 5rem)) clamp(7rem, 10vw, 9rem);
+    }
+
+    .course-format {
+      margin: 0 0 .95rem;
+      color: var(--blue);
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.7rem, 5vw, 4.6rem);
+      font-weight: 700;
+      line-height: .99;
+      letter-spacing: -.052em;
+      word-spacing: .05em;
+    }
+
+    h1 strong { display: block; color: var(--blue); }
+
+    .hero-topics {
+      display: grid;
+      gap: .32rem;
+      max-width: 38rem;
+      margin: 1.35rem 0 0;
+      padding-left: 1.25rem;
+      color: #e1dbff;
+      font-size: clamp(1rem, 1.45vw, 1.13rem);
+      line-height: 1.4;
+    }
+
+    .hero-topics li::marker { color: var(--blue); }
+
+    .hero-syllabus-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      margin-top: 1.35rem;
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-syllabus-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+    .hero-syllabus-link:focus-visible { outline-color: var(--blue); }
+    .hero-syllabus-link svg { width: 1rem; height: 1rem; }
+
+    .booking {
+      padding: clamp(1.2rem, 2.7vw, 1.85rem);
+      border-radius: 1.1rem;
+      background: var(--ice);
+      color: var(--ink);
+    }
+
+    .booking-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .booking h2 { margin: 0; font-size: clamp(1.3rem, 1.8vw, 1.52rem); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+    .booking-mark { display: block; width: clamp(5.25rem, 8vw, 7rem); height: auto; color: #6a61a8; }
+    .field { display: grid; gap: .3rem; margin-bottom: .95rem; }
+    .field label { font-size: .9rem; font-weight: 700; }
+    .field input {
+      width: 100%;
+      min-height: 2.9rem;
+      padding: .54rem .7rem;
+      border: 1px solid #a6b3cb;
+      border-radius: .5rem;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .field input::placeholder { color: #625f77; opacity: 1; }
+
+    .cta {
+      display: inline-flex;
+      width: 100%;
+      min-height: 3rem;
+      justify-content: center;
+      align-items: center;
+      gap: .75rem;
+      padding: .65rem .9rem;
+      border: 0;
+      border-radius: .55rem;
+      background: var(--indigo);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cta:hover { background: var(--ink); }
+    .cta svg, .reserve-cta svg { flex: 0 0 auto; width: 1rem; height: 1rem; }
+    .booking-trap { position: absolute; left: -100vw; width: 1px; height: 1px; opacity: 0; }
+    .form-note { margin: .65rem 0 0; color: var(--muted); font-size: .84rem; line-height: 1.35; }
+
+    .course-dock {
+      position: sticky;
+      z-index: 2;
+      bottom: 0;
+      padding-bottom: max(.65rem, env(safe-area-inset-bottom));
+    }
+
+    .course-facts {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: clamp(1rem, 2vw, 1.45rem);
+      border: 1px solid #221a631a;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 4px 20px #221a631f;
+    }
+
+    .course-facts dl { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; margin: 0; }
+    .course-facts dl div + div { border-left: 1px solid var(--line); padding-left: 1rem; }
+    .course-facts dt { font-size: .86rem; font-weight: 700; color: var(--indigo); }
+    .course-facts dd { margin: .22rem 0 0; line-height: 1.25; }
+    .course-facts dd span { color: var(--muted); font-size: .85rem; }
+
+    .reserve-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 2.8rem;
+      padding: .55rem .95rem;
+      border-radius: .55rem;
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .reserve-cta:hover { background: var(--ink); }
+
+    .health-stat {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.2rem, 4vw, 3.4rem);
+      padding-block: clamp(2.1rem, 5vw, 4rem);
+    }
+
+    .program-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2.45;
+      border-radius: 1rem;
+      object-fit: cover;
+      object-position: 41% center;
+    }
+
+    .health-stat h2, .syllabus h2 {
+      margin: 0 0 .9rem;
+      font-size: clamp(1.75rem, 3.7vw, 2.75rem);
+      line-height: 1.03;
+      letter-spacing: -.04em;
+    }
+
+    .health-stat h2 { font-size: clamp(1.6rem, 2.9vw, 2.35rem); line-height: 1.08; text-wrap: balance; }
+    .health-stat h2 strong { display: block; color: var(--indigo); font-size: 1.45em; line-height: 1; }
+    .health-context { margin: 0; color: var(--muted); }
+    .health-source { margin: .7rem 0 0; font-size: .9rem; }
+    .health-source a { color: var(--indigo); text-underline-offset: .2em; }
+
+    .syllabus-intro { max-width: 40rem; margin: 0 auto clamp(2rem, 4vw, 3rem); text-align: center; }
+    .syllabus-intro h2 { margin-bottom: .7rem; text-wrap: balance; }
+    .syllabus-intro p { margin: 0; color: var(--muted); font-size: clamp(1.02rem, 1.4vw, 1.15rem); text-wrap: balance; }
+
+    .syllabus {
+      padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(3.5rem, 8vw, 6.5rem);
+      scroll-margin-top: 1rem;
+    }
+
+    .sessions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+    .session { padding: clamp(1.1rem, 3vw, 1.65rem); border: 1px solid var(--line); border-radius: 1rem; }
+    .session-label { margin: 0 0 .6rem; font-size: .9rem; font-weight: 700; color: var(--indigo); }
+    .session h3 { margin: 0 0 .55rem; font-size: 1.33rem; line-height: 1.2; }
+    .session > p:not(.session-label) { margin: 0; color: var(--muted); }
+    .session-topics { display: grid; gap: .4rem; margin: 1rem 0 0; padding: 1rem 0 0 1.2rem; border-top: 1px solid var(--line); }
+    .session-topics li::marker { color: var(--indigo); }
+
+    /* Patient questions, full width. While it scrolls past, the section stays on screen and the
+       questions arrive one at a time ("escribiendo…" dots first); after the last one, the answer
+       appears. The script adds .is-scrolly only with motion allowed; otherwise it is a plain section. */
+    .ai-question { background: var(--ice); color: var(--ink); }
+    .ai-stage { padding-block: clamp(3rem, 7vw, 6rem); }
+
+    .ai-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 6rem);
+    }
+
+    .ai-copy h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+
+    .ai-copy h2 strong { color: var(--indigo); }
+    .ai-answer { margin: 1.1rem 0 .7rem; color: var(--muted); font-size: 1.05rem; }
+    .ai-signals { display: grid; gap: .45rem; margin: 0; padding-left: 1.2rem; }
+    .ai-signals li::marker { color: var(--indigo); }
+    .ai-closing { margin: 1.3rem 0 0; font-weight: 700; }
+    .ai-next { margin: 2rem 0 0; }
+    .ai-next a {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 2.9rem;
+      padding: .6rem 1.1rem;
+      border: 1px solid #3a2fb366;
+      border-radius: .55rem;
+      color: var(--indigo);
+      text-decoration: none;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+
+    .ai-next a:hover { border-color: var(--indigo); background: #3a2fb312; }
+    .ai-next svg { flex: 0 0 auto; width: 1rem; height: 1rem; }
+
+    .chat { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+
+    .chat li {
+      position: relative;
+      justify-self: end;
+      max-width: 88%;
+      padding: .85rem 1.15rem;
+      border-radius: 1.2rem 1.2rem .3rem 1.2rem;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 8px 24px #221a631f;
+      font-size: clamp(1.02rem, 1.6vw, 1.25rem);
+      line-height: 1.35;
+      transform-origin: bottom right;
+    }
+
+    .chat li:nth-child(2) { justify-self: start; border-radius: 1.2rem 1.2rem 1.2rem .3rem; transform-origin: bottom left; }
+    .chat li:last-child { background: var(--indigo); color: #fff; }
+
+    .typing {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: none;
+      gap: .3rem;
+      padding: .9rem 1.05rem;
+      border-radius: inherit;
+      background: inherit;
+      box-shadow: inherit;
+    }
+
+    .chat li:nth-child(2) .typing { right: auto; left: 0; }
+
+    .typing i {
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: #8f88c4;
+      animation: typing-dot 1s ease-in-out infinite;
+    }
+
+    .typing i:nth-child(2) { animation-delay: .15s; }
+    .typing i:nth-child(3) { animation-delay: .3s; }
+
+    .ai-question.is-scrolly { height: 330svh; }
+
+    .is-scrolly .ai-stage {
+      position: sticky;
+      top: 0;
+      display: grid;
+      align-items: center;
+      height: 100svh;
+      padding-block: 1.5rem 7.5rem;
+    }
+
+    /* While the questions arrive, the chat sits in the middle of the screen (offsets set by the
+       script); once answered it slides back to its column and the answer fades in beside it. */
+    .is-scrolly .chat { transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+    .is-scrolly:not(.is-answered) .chat { transform: translate(var(--chat-x, 0), var(--chat-y, 0)); }
+    .is-scrolly .chat li { visibility: hidden; }
+    .is-scrolly .chat li.is-typing { visibility: visible; background: none; box-shadow: none; color: transparent; }
+    .is-scrolly .chat li.is-typing .typing { display: flex; visibility: visible; background: #fff; animation: bubble-in .3s ease-out; }
+    .is-scrolly .chat li:last-child.is-typing .typing { background: var(--indigo); }
+    .chat li:last-child .typing i { background: #c9c1f5; }
+    .is-scrolly .chat li.is-shown { visibility: visible; animation: bubble-in .45s cubic-bezier(.16, 1, .3, 1); }
+
+    .is-scrolly .ai-copy { opacity: 0; transform: translateY(1.5rem); transition: opacity .6s ease, transform .8s cubic-bezier(.16, 1, .3, 1); }
+    .is-scrolly.is-answered .ai-copy { opacity: 1; transform: none; }
+
+    @keyframes typing-dot {
+      0%, 60%, 100% { opacity: .35; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-.25rem); }
+    }
+
+    @keyframes bubble-in {
+      from { opacity: 0; transform: translateY(.9rem) scale(.92); }
+    }
+
+    .about { padding-block: clamp(3.5rem, 8vw, 6.5rem); background: var(--ice); }
+    /* Two slides side by side: Activo Medical, then the person who teaches the course. The track
+       slides left or right as a whole; the slide out of view is inert. */
+    .about { overflow: hidden; }
+    /* Clip to the content width so the other slide never shows at the sides while it moves. */
+    .about-window { overflow: hidden; }
+    .about-slides { --slide-gap: calc(var(--gutter) * 2 + 2rem); display: flex; align-items: center; gap: var(--slide-gap); }
+    .about-slides.is-second { transform: translateX(calc(-100% - var(--slide-gap))); }
+    .about-slide { display: grid; flex: 0 0 100%; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+    .about-copy h2:focus { outline: none; }
+    .about-photo-portrait img { object-position: center; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .about-slides { transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
+    }
+
+    .about-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 2.9rem;
+      margin-top: 1.75rem;
+      padding: .6rem 1.1rem;
+      border: 1px solid #3a2fb366;
+      border-radius: .55rem;
+      background: none;
+      color: var(--indigo);
+      font: inherit;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+
+    .about-switch:hover { border-color: var(--indigo); background: #3a2fb312; }
+    .about-switch svg { flex: 0 0 auto; width: 1rem; height: 1rem; }
+    .about-photo { margin: 0; }
+    .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 1.1rem; object-fit: cover; object-position: 80% center; }
+    .about-label { margin: 0 0 .6rem; color: var(--indigo); font-size: .95rem; font-weight: 700; }
+    .about-copy h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 3.7vw, 2.75rem); line-height: 1.03; letter-spacing: -.04em; text-wrap: balance; }
+    .about-copy > p:not(.about-label) { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.1rem); }
+    .about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 1.75rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .about-facts dt { margin-bottom: .45rem; color: var(--indigo); font-size: .9rem; font-weight: 700; }
+    .about-facts dd { margin: 0 0 .3rem; line-height: 1.35; }
+    .about-certs { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: .4rem; }
+    .about-certs dt { flex: 0 0 100%; margin-bottom: .05rem; }
+    .about-certs dd { margin: 0; padding: .2rem .65rem; border-radius: 99rem; background: #fff; color: var(--indigo); font-size: .85rem; font-weight: 700; }
+
+    /* Case studies: the same cards as the homepage, in a horizontal scroller. */
+    .cases { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+    .cases-intro { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+    .cases-intro h2, .faq h2 { margin: 0 0 .7rem; font-size: clamp(1.75rem, 3.7vw, 2.75rem); line-height: 1.03; letter-spacing: -.04em; }
+    .cases-intro p { max-width: 36rem; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.1rem); }
+    .cases-arrows { display: flex; flex: 0 0 auto; gap: .5rem; }
+    .cases-arrows[hidden] { display: none; }
+
+    .cases-arrows button {
+      display: grid;
+      place-items: center;
+      width: 2.9rem;
+      height: 2.9rem;
+      border: 1px solid #3a2fb366;
+      border-radius: 50%;
+      background: none;
+      color: var(--indigo);
+      cursor: pointer;
+    }
+
+    .cases-arrows button:hover:not(:disabled) { border-color: var(--indigo); background: #3a2fb312; }
+    .cases-arrows button:disabled { opacity: .35; cursor: default; }
+    .cases-arrows svg { width: 1.1rem; height: 1.1rem; }
+
+    .cases-track {
+      display: grid;
+      grid-auto-columns: calc((100% - 2rem) / 3);
+      grid-auto-flow: column;
+      gap: 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: .25rem;
+    }
+
+    .cases-track::-webkit-scrollbar { display: none; }
+    @media (prefers-reduced-motion: no-preference) { .cases-track { scroll-behavior: smooth; } }
+    .case-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; scroll-snap-align: start; }
+    .case-media { position: relative; margin: 0; }
+    .case-visual { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--case-focus, center); }
+    .case-credit { position: absolute; right: .6rem; bottom: .5rem; padding: .15rem .45rem; border-radius: .3rem; background: #221a63b3; color: #fff; font-size: .7rem; }
+    .case-copy { display: flex; flex: 1; flex-direction: column; padding: 1.15rem 1.25rem 1.3rem; }
+    .case-location { margin: 0 0 .3rem; color: var(--indigo); font-size: .85rem; font-weight: 700; }
+    .case-copy h3 { margin: 0 0 .65rem; font-size: 1.25rem; line-height: 1.2; }
+    .case-services { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .8rem; padding: 0; list-style: none; }
+    .case-services li { padding: .15rem .55rem; border-radius: 99rem; background: var(--ice); color: var(--indigo); font-size: .78rem; font-weight: 700; }
+    .case-copy > p:not([class]) { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+    .case-metric { display: grid; gap: .1rem; margin: auto 0 0; padding-top: 1rem; }
+    .case-metric strong { color: var(--indigo); font-size: 1.9rem; line-height: 1; letter-spacing: -.03em; }
+    .case-metric span { color: var(--muted); font-size: .82rem; }
+
+    /* FAQ */
+    .faq { padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(7rem, 10vw, 9rem); background: var(--ice); }
+    .faq-inner { max-width: 50rem; }
+    .faq h2 { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); text-align: center; }
+    .faq-list { display: grid; gap: .7rem; }
+    .faq-item { border-radius: .9rem; background: #fff; box-shadow: 0 4px 16px #221a630f; }
+
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.05rem 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; flex: 0 0 auto; color: var(--indigo); font-size: 1.5rem; font-weight: 400; line-height: 1; transition: transform .25s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item p { margin: 0; padding: 0 1.25rem 1.2rem; color: var(--muted); }
+
+    @media (max-width: 52rem) {
+      .cases-track { grid-auto-columns: calc((100% - 1rem) / 2); }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(17rem, .82fr); gap: 1.6rem; }
+      .course-facts { flex-wrap: wrap; }
+    }
+
+    @media (max-width: 40rem) {
+      .masthead .shell { min-height: 4.05rem; }
+      .wordmark img { width: 7.25rem; }
+      .hero-grid { grid-template-columns: 1fr; min-height: 0; padding-block: calc(4.05rem + 2.4rem) 3rem; }
+      .hero::after { background: #221a63db; }
+      .course-format { margin-bottom: .65rem; }
+      h1 { font-size: clamp(2.15rem, 9vw, 3.35rem); }
+      .hero-topics { margin-top: .85rem; font-size: .98rem; }
+      /* Phones: a tighter form without the brand mark. */
+      .booking { padding: 1.1rem 1.1rem 1rem; }
+      .booking-heading { display: block; margin-bottom: .8rem; }
+      .booking-mark { display: none; }
+      .booking h2 { font-size: 1.3rem; }
+      .field { gap: .2rem; margin-bottom: .7rem; }
+      .field label { font-size: .85rem; }
+      .field input { min-height: 2.65rem; padding-block: .45rem; }
+      .cta { min-height: 2.8rem; }
+      .form-note { margin-top: .5rem; font-size: .8rem; }
+      .course-dock { padding-bottom: max(.4rem, env(safe-area-inset-bottom)); }
+      /* Phones: modality and duration on top; price and the booking button below. */
+      .course-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem .9rem; padding: .7rem .85rem .75rem; border-radius: .8rem; }
+      .course-facts dl { display: contents; }
+      .course-facts dl div + div { border: 0; padding: 0; }
+      .course-facts dl div:nth-child(1) { grid-area: 1 / 1; }
+      .course-facts dl div:nth-child(3) { grid-area: 1 / 2; }
+      .course-facts dl div:nth-child(2) { grid-area: 2 / 1; align-self: center; padding-top: .6rem; border-top: 1px solid var(--line); }
+      .course-facts dt { font-size: .74rem; }
+      .course-facts dd { font-size: .85rem; }
+      .course-facts dl div:nth-child(2) dd strong { font-size: 1.05rem; }
+      .course-facts dd span { font-size: .72rem; }
+      .reserve-cta { grid-area: 2 / 2; align-self: center; margin-top: .6rem; min-height: 2.6rem; padding: .45rem .7rem; font-size: .86rem; }
+      .course-facts::after { content: ""; grid-area: 2 / 2; align-self: start; border-top: 1px solid var(--line); }
+      .health-stat, .sessions { grid-template-columns: 1fr; }
+      .ai-inner { grid-template-columns: 1fr; gap: 1.4rem; }
+      .about-slide { grid-template-columns: 1fr; }
+      .cases-intro { display: block; }
+      .cases-arrows { margin-top: 1rem; }
+      .cases-track { grid-auto-columns: 84%; }
+      .faq-item summary { padding: .95rem 1rem; }
+      .faq-item p { padding: 0 1rem 1.05rem; }
+      .about-photo-portrait img { aspect-ratio: 16 / 10; object-position: center 30%; }
+      .about-photo img { aspect-ratio: 16 / 10; }
+      .about-facts { grid-template-columns: 1fr; gap: 1.1rem; }
+      .chat { gap: .7rem; }
+      .chat li { font-size: .98rem; }
+      .ai-copy h2 { font-size: 2rem; }
+      .ai-answer { margin-top: .7rem; font-size: .98rem; }
+      .ai-signals { gap: .25rem; font-size: .95rem; }
+      .ai-closing { margin-top: .8rem; font-size: .95rem; }
+      .is-scrolly .ai-stage { padding-block: 1rem 11.25rem; }
+      .ai-copy { text-align: center; }
+      .ai-signals { justify-items: center; padding-left: 0; list-style-position: inside; }
+      .ai-next { margin-top: 1.1rem; font-size: .95rem; }
+      .program-photo { aspect-ratio: 1.8; }
+    }
+
+    @media (max-width: 22rem) {
+      .hero-grid { gap: 1.2rem; padding-top: 1.5rem; }
+      h1 { font-size: clamp(1.85rem, 9.2vw, 2.05rem); }
+      .hero-topics { gap: .24rem; font-size: .9rem; }
+      .booking { padding: 1rem; }
+      .booking h2 { font-size: 1.25rem; }
+      .field { margin-bottom: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <a class="wordmark" href="https://activomedical.com/" aria-label="Activo Medical, inicio">
+        <img src="../../images/marca/activo-medical-marketing-white.svg" width="584" height="216" alt="Activo Medical Marketing">
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="course-title">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="desarrollo-web-medico.mp4" type="video/mp4">
+      </video>
+      <div class="hero-grid shell">
+        <div>
+          <p class="course-format">Sesiones privadas 1:1</p>
+          <h1 id="course-title">Curso de visibilidad <strong>en IA para médicos</strong></h1>
+          <ul class="hero-topics">
+            <li>Cómo te buscan tus pacientes</li>
+            <li>Qué páginas crear y cuáles priorizar</li>
+            <li>SEO y AEO técnico, paso a paso</li>
+            <li>Plan de contenido para tu especialidad</li>
+          </ul>
+          <a class="hero-syllabus-link" href="#temario">
+            Ver temario completo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <form class="booking" id="booking" aria-labelledby="booking-title">
+          <div class="booking-heading">
+            <h2 id="booking-title">Agenda tu primera sesión</h2>
+            <svg class="booking-mark" viewBox="-3 -3 154 140" width="154" height="140" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M73.7,0 124.6,92.2 73.7,118.9 22.8,92.2ZM73.7,48.1 56.4,79.4 73.7,88.8 91,79.4ZM16.8,104.6 40.6,117.2 31.7,133.9 0.6,133.9ZM146.8,133.9 115.7,133.9 106.8,117.2 130.6,104.6Z"/>
+            </svg>
+          </div>
+
+          <div class="field">
+            <label for="booking-name">Nombre</label>
+            <input id="booking-name" name="nombre" type="text" autocomplete="name" maxlength="100" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="field">
+            <label for="booking-phone">Número de teléfono</label>
+            <input id="booking-phone" name="telefono" type="tel" autocomplete="tel" maxlength="27" placeholder="Ej. +52 664 123 4567" required>
+          </div>
+
+          <button class="cta" type="submit" disabled>
+            Agendar sesión
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 18 18 6M8 6h10v10"/>
+            </svg>
+          </button>
+          <input class="booking-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <noscript><p class="form-note"><a href="https://mpago.la/1YFyqFZ">Reservar con Mercado Pago</a></p></noscript>
+        </form>
+      </div>
+    </section>
+
+    <section class="health-stat shell" aria-labelledby="health-title">
+      <img class="program-photo" src="escritorio-clinico.webp" width="2172" height="724" alt="Profesional de la salud trabajando en su laptop, con una libreta y un estetoscopio sobre el escritorio">
+      <div>
+        <h2 id="health-title"><strong>Más de 40 millones</strong> de personas le preguntan a ChatGPT sobre salud cada&nbsp;día</h2>
+        <p class="health-source"><a href="https://cdn.openai.com/pdf/2cb29276-68cd-4ec6-a5f4-c01c5e7a36e9/OpenAI-AI-as-a-Healthcare-Ally-Jan-2026.pdf#page=2">Fuente · OpenAI, enero de 2026</a></p>
+      </div>
+    </section>
+
+    <section class="ai-question" aria-labelledby="ai-question-title">
+      <div class="ai-stage">
+        <div class="ai-inner shell">
+          <ul class="chat" aria-label="Preguntas que los pacientes le hacen a ChatGPT">
+            <li>¿Qué especialista trata el dolor de espalda?</li>
+            <li>¿Cómo me quito el dolor de muelas?</li>
+            <li>¿Qué ortopedista me recomiendas en Tijuana?</li>
+          </ul>
+          <div class="ai-copy">
+            <h2 id="ai-question-title">Cuando un paciente le pregunta a la IA, <strong>¿te recomienda a ti?</strong></h2>
+            <p class="ai-answer">La IA recomienda a especialistas que puede encontrar y sobre los que hay información clara:</p>
+            <ul class="ai-signals">
+              <li>Un sitio web que explica qué atiendes</li>
+              <li>Redes activas con contenido útil</li>
+              <li>Perfiles completos en directorios médicos</li>
+            </ul>
+            <p class="ai-closing">Las preguntas empiezan antes de la cita.</p>
+            <p class="ai-next">
+              <a href="#temario">
+                Aumenta la visibilidad de tus respuestas en Google y ChatGPT
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="syllabus shell" id="temario" aria-labelledby="syllabus-title">
+      <header class="syllabus-intro">
+        <h2 id="syllabus-title">Temario de las sesiones</h2>
+        <p>En dos sesiones revisamos tu caso y sales con un plan claro, listo para implementarlo en tu sitio.</p>
+      </header>
+      <ol class="sessions" role="list">
+        <li class="session">
+          <p class="session-label">Sesión 1 · 90 minutos</p>
+          <h3>Entiende cómo te buscan tus pacientes</h3>
+          <p>Revisamos cómo buscan tus pacientes, qué palabras usan y qué páginas debe tener tu sitio para responderles.</p>
+          <ul class="session-topics">
+            <li>Cómo busca un paciente antes de elegir especialista</li>
+            <li>Las búsquedas reales de tu especialidad</li>
+            <li>Cómo alinear tus servicios con lo que se busca</li>
+            <li>Qué páginas crear primero y cómo organizarlas</li>
+          </ul>
+        </li>
+        <li class="session">
+          <p class="session-label">Sesión 2 · 90 minutos</p>
+          <h3>Prepara tu sitio para Google y la IA</h3>
+          <p>Pasamos del diagnóstico al plan: la base técnica, tus perfiles y el contenido que te hace visible.</p>
+          <ul class="session-topics">
+            <li>SEO y AEO técnico para tu sitio</li>
+            <li>Google Search Console y Bing Webmaster Tools</li>
+            <li>Perfil de Google y directorios médicos</li>
+            <li>Plan de contenido y cómo medir resultados</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="about" id="nosotros" aria-label="Sobre nosotros">
+      <div class="about-window shell">
+      <div class="about-slides">
+        <div class="about-slide" id="about-agency" aria-labelledby="about-title">
+          <figure class="about-photo">
+            <img src="cirujana.webp" width="2000" height="1213" loading="lazy" decoding="async" alt="Cirujana con gorro, cubrebocas y lentes durante una cirugía">
+          </figure>
+          <div class="about-copy">
+            <p class="about-label">Sobre nosotros</p>
+            <h2 id="about-title" tabindex="-1">Activo Medical, marketing digital para médicos</h2>
+            <p>Somos una agencia de marketing digital especializada en médicos, dentistas y clínicas privadas. Hacemos que los pacientes te encuentren en Google, en Google Maps y en asistentes de IA como ChatGPT. En el curso te compartimos lo mismo que aplicamos todos los días con nuestros clientes.</p>
+            <dl class="about-facts">
+              <div>
+                <dt>Para quién trabajamos</dt>
+                <dd>Médicos especialistas, dentistas y clínicas privadas.</dd>
+              </div>
+              <div>
+                <dt>Qué hacemos</dt>
+                <dd>Páginas web para médicos.</dd>
+                <dd>SEO y AEO para Google y la IA.</dd>
+                <dd>Google Ads y Perfil de Empresa en Google.</dd>
+              </div>
+            </dl>
+            <button class="about-switch" type="button" data-about-go="about-joshua" aria-controls="about-joshua">
+              ¿Quién imparte el curso?
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="about-slide" id="about-joshua" aria-labelledby="joshua-title" inert>
+          <figure class="about-photo about-photo-portrait">
+            <img src="../../images/fotos/joshua-ramirez-especialista-marketing-medico.webp" width="680" height="680" loading="lazy" decoding="async" alt="Retrato de Joshua Ramírez">
+          </figure>
+          <div class="about-copy">
+            <p class="about-label">Quién imparte el curso</p>
+            <h2 id="joshua-title" tabindex="-1">Sobre Joshua Ramírez</h2>
+            <p>Soy Joshua Ramírez, fundador de Activo Medical, y dirijo la estrategia de SEO y AEO de la agencia, con más de 8 años en el sector salud y una base sólida en desarrollo web y análisis de datos de negocio. En las sesiones te enseño lo mismo que aplicamos con nuestros clientes para que Google y la IA encuentren, entiendan y recomienden su consulta.</p>
+            <dl class="about-facts">
+              <div>
+                <dt>Experiencia</dt>
+                <dd>Más de 10 años en marketing digital.</dd>
+                <dd>SEO, AEO y Google Maps para médicos y clínicas.</dd>
+                <dd>Desarrollo web y análisis de datos de negocio.</dd>
+              </div>
+              <div>
+                <dt>Educación</dt>
+                <dd>Maestría en Mercadotecnia.</dd>
+                <dd>Licenciatura en Administración de Empresas.</dd>
+                <dd>Licenciatura en Comercio Internacional.</dd>
+              </div>
+              <div class="about-certs">
+                <dt>Certificaciones de Google</dt>
+                <dd>Google Ads Search</dd>
+                <dd>Google Ads Display</dd>
+                <dd>Google Ads Video</dd>
+                <dd>Google Ads Measurement</dd>
+                <dd>Google Analytics</dd>
+              </div>
+            </dl>
+            <button class="about-switch" type="button" data-about-go="about-agency" aria-controls="about-agency">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+              Sobre Activo Medical
+            </button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="cases" id="casos" aria-labelledby="cases-title">
+      <div class="shell">
+        <header class="cases-intro">
+          <div>
+            <h2 id="cases-title">Casos de éxito</h2>
+            <p>Lo que enseñamos en el curso es lo mismo que aplicamos con nuestros clientes en distintas especialidades y mercados.</p>
+          </div>
+          <div class="cases-arrows" hidden>
+            <button type="button" data-cases-step="-1" aria-controls="cases-track" aria-label="Casos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+            <button type="button" data-cases-step="1" aria-controls="cases-track" aria-label="Más casos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </div>
+        </header>
+        <div class="cases-track" id="cases-track" role="group" aria-label="Casos de éxito" tabindex="0">
+          <article class="case-card" aria-labelledby="case-sofia-title">
+              <figure class="case-media">
+                <img class="case-visual" src="../../images/casos/dra-sofia-rincon-cirujana-plastica-tijuana.webp" alt="La Dra. Sofía Rincón operando en quirófano" width="975" height="1300" style="--case-focus: 45% 35%" loading="lazy" decoding="async">
+                <figcaption class="case-credit">Foto cortesía de la Dra. Sofía Rincón</figcaption>
+              </figure>
+              <div class="case-copy">
+                <p class="case-location">Cirugía plástica · Tijuana</p>
+                <h3 id="case-sofia-title">Dra. Sofía Rincón</h3>
+                <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>AEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+                <p>Su sitio no generaba solicitudes. Lanzamos uno nuevo, bilingüe y pensado para Google y para la IA. En su primer mes programó tres cirugías mayores, y hoy casi la mitad de sus contactos llega desde ChatGPT y otros asistentes de IA.</p>
+                <p class="case-metric"><strong>+323%</strong> <span>visitas desde asistentes de IA · sep → nov 2026</span></p>
+              </div>
+            </article>
+          <article class="case-card" aria-labelledby="case-cisneros-title">
+              <figure class="case-media">
+                <img class="case-visual" src="../../images/casos/dr-francisco-cisneros-ortopedista-tijuana.webp" alt="El Dr. Francisco Cisneros operando en quirófano" width="1200" height="800" style="--case-focus: 40% 40%" loading="lazy" decoding="async">
+                <figcaption class="case-credit">Foto cortesía del Dr. Francisco Cisneros</figcaption>
+              </figure>
+              <div class="case-copy">
+                <p class="case-location">Ortopedia y columna · Tijuana y Guadalajara</p>
+                <h3 id="case-cisneros-title">Dr. Francisco Cisneros</h3>
+                <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+                <p>Para una práctica que ya operaba en Tijuana, rehicimos su sitio, lo posicionamos en búsquedas locales y lanzamos campañas de Google Ads para llegar a pacientes en Tijuana, Guadalajara y Zapopan. Hoy recibe 300% más consultas al día que antes.</p>
+                <p class="case-metric"><strong>+300%</strong> <span>consultas al día</span></p>
+              </div>
+            </article>
+          <article class="case-card" aria-labelledby="case-clarity-title">
+              <figure class="case-media">
+                <img class="case-visual" src="../../images/casos/clarity-eye-clinic-oftalmologo-tijuana.webp" alt="Oftalmólogo de Clarity Eye Clinic revisando a una paciente" width="2400" height="1350" style="--case-focus: 28% 50%" loading="lazy" decoding="async">
+                <figcaption class="case-credit">Foto cortesía de Clarity Eye Clinic</figcaption>
+              </figure>
+              <div class="case-copy">
+                <p class="case-location">Oftalmología · Tijuana</p>
+                <h3 id="case-clarity-title">Clarity Eye Clinic</h3>
+                <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+                <p>Tomamos su sitio y sus campañas de Google Ads en noviembre de 2026. Rehicimos las campañas por servicio (oftalmología, cataratas y cirugía refractiva) y conectamos la medición de WhatsApp y llamadas. En 20 días, sus contactos diarios crecieron 1,079%.</p>
+                <p class="case-metric"><strong>+1,079%</strong> <span>contactos por día en 20 días · nov 2026</span></p>
+              </div>
+            </article>
+          <article class="case-card" aria-labelledby="case-romario-title">
+              <figure class="case-media">
+                <img class="case-visual" src="../../images/casos/dr-romario-perea-traumatologo-tijuana.webp" alt="El Dr. Romario Perea en quirófano" width="2200" height="1467" style="--case-focus: 45% 40%" loading="lazy" decoding="async">
+                <figcaption class="case-credit">Foto cortesía del Dr. Romario Perea</figcaption>
+              </figure>
+              <div class="case-copy">
+                <p class="case-location">Ortopedia y traumatología · Tijuana</p>
+                <h3 id="case-romario-title">Dr. Romario Perea</h3>
+                <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+                <p>Acompañamos al Dr. Perea desde el inicio de su práctica: lanzamos su sitio y sus campañas de Google Ads en junio de 2026. Seis meses después recibe 200% más consultas por semana que al empezar.</p>
+                <p class="case-metric"><strong>+200%</strong> <span>consultas por semana · jun → nov 2026</span></p>
+              </div>
+            </article>
+          <article class="case-card" aria-labelledby="case-columna-title">
+              <figure class="case-media">
+                <img class="case-visual" src="../../images/casos/doctor-de-columna-cirujano-de-columna-tijuana.webp" alt="Especialista de Doctor de Columna en su consultorio" width="1100" height="1100" style="--case-focus: 50% 30%" loading="lazy" decoding="async">
+                <figcaption class="case-credit">Foto cortesía de Doctor de Columna</figcaption>
+              </figure>
+              <div class="case-copy">
+                <p class="case-location">Cirugía de columna · Tijuana</p>
+                <h3 id="case-columna-title">Doctor de Columna</h3>
+                <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+                <p>Rehicimos su sitio dedicado a la cirugía de columna y corregimos enlaces rotos, errores técnicos y vulnerabilidades. En noviembre de 2026, sus clics desde Google crecieron 240%.</p>
+                <p class="case-metric"><strong>+240%</strong> <span>clics desde Google · oct → nov 2026</span></p>
+              </div>
+            </article>
+          <article class="case-card" aria-labelledby="case-bucio-title">
+              <figure class="case-media">
+                <img class="case-visual" src="../../images/casos/dr-francisco-bucio-cirujano-plastico-tijuana.webp" alt="El Dr. Francisco Bucio, cirujano plástico, en el quirófano" width="1000" height="1250" style="--case-focus: 50% 30%" loading="lazy" decoding="async">
+                <figcaption class="case-credit">Foto cortesía del Dr. Francisco Bucio</figcaption>
+              </figure>
+              <div class="case-copy">
+                <p class="case-location">Cirugía plástica · Tijuana</p>
+                <h3 id="case-bucio-title">Dr. Francisco Bucio</h3>
+                <ul class="case-services" aria-label="Servicios"><li>Diseño web</li><li>SEO</li><li>AEO</li><li>Logo e identidad de marca</li></ul>
+                <p>Diseñamos su logo y su identidad de marca, y con ellos un sitio pensado para que Google y la IA lo recomienden a quien busca un cirujano plástico en Tijuana.</p>
+              </div>
+            </article>
+          <article class="case-card" aria-labelledby="case-grandview-title">
+              <figure class="case-media">
+                <img class="case-visual" src="../../images/casos/grandview-health-partners-quiropractico-chicago.webp" alt="Quiropráctico ajustando la espalda de una paciente" width="2000" height="1334" style="--case-focus: 50% 45%" loading="lazy" decoding="async">
+                <figcaption class="case-credit">Imagen ilustrativa</figcaption>
+              </figure>
+              <div class="case-copy">
+                <p class="case-location">Quiropráctica · Chicago, Estados Unidos</p>
+                <h3 id="case-grandview-title">Grandview Health Partners</h3>
+                <ul class="case-services" aria-label="Servicios"><li>Diseño web</li><li>Google Ads</li></ul>
+                <p>Rediseñamos el sitio de la clínica para facilitar las solicitudes de cita y lo acompañamos con campañas de Google Ads para pacientes que buscan atención en inglés y español.</p>
+              </div>
+            </article>
+          <article class="case-card" aria-labelledby="case-doctoresymas-title">
+              <figure class="case-media">
+                <img class="case-visual" src="../../images/casos/doctores-y-mas-quiropractico-chicago.webp" alt="Quiropráctico atendiendo a un paciente en Doctores y Más" width="1920" height="1280" style="--case-focus: 35% 40%" loading="lazy" decoding="async">
+                <figcaption class="case-credit">Imagen ilustrativa</figcaption>
+              </figure>
+              <div class="case-copy">
+                <p class="case-location">Quiropráctica · Chicago, Estados Unidos</p>
+                <h3 id="case-doctoresymas-title">Doctores y Más</h3>
+                <ul class="case-services" aria-label="Servicios"><li>Diseño web</li></ul>
+                <p>Diseñamos el sitio de esta clínica quiropráctica de Chicago que atiende a sus pacientes en español.</p>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="faq-inner shell">
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Qué es el AEO o GEO?</summary>
+            <p>Es la optimización para que tu consultorio aparezca dentro de las respuestas de asistentes como ChatGPT, Gemini o Perplexity, y en las respuestas de IA de Google. Se apoya en lo mismo que el SEO: un sitio que se puede leer, datos claros y evidencia de tu experiencia.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Me garantizan que ChatGPT me va a recomendar?</summary>
+            <p>No, y desconfía de quien lo prometa. Nadie fuera de esas empresas controla qué responden, y las respuestas cambian según la pregunta y el país. Lo que sí te llevas es claridad sobre qué te deja fuera hoy y un plan para corregirlo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Necesito saber de tecnología?</summary>
+            <p>No. Te explicamos todo en lenguaje claro y con ejemplos de tu especialidad. Si tienes a alguien que maneja tu sitio o tus redes, puede acompañarte en las sesiones.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué necesito tener listo?</summary>
+            <p>La dirección de tu sitio web y de tu perfil de Google, si los tienes, y una lista de los tratamientos o servicios que más te interesa atraer. Si todavía no tienes sitio, también podemos trabajar con lo que ya existe de ti en internet.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo agendo las sesiones?</summary>
+            <p>Déjanos tu nombre y teléfono en el formulario y reserva tu lugar con Mercado Pago. Después te contactamos para elegir el día y la hora de la primera sesión. La segunda la agendamos al terminar la primera, con unos días de diferencia para que puedas aplicar los cambios.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Sirve para clínicas o solo para médicos independientes?</summary>
+            <p>Sirve para ambos. En una clínica revisamos la marca de la clínica y también cómo aparecen sus médicos.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo tomarlo si estoy fuera de México?</summary>
+            <p>Sí. Las sesiones son por videollamada y en español, para médicos de México y el resto de Latinoamérica.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="course-dock" aria-label="Datos del curso">
+    <div class="course-facts shell">
+      <dl>
+        <div><dt>Modalidad</dt><dd>En línea, 1:1</dd></div>
+        <div><dt>Inversión</dt><dd><strong>$3,800 MXN</strong> <del style="color:var(--muted);font-weight:400;font-size:.86em">$5,000</del><br><span>Precio de lanzamiento · pago único</span></dd></div>
+        <div><dt>Duración</dt><dd>2 sesiones de 90 minutos</dd></div>
+      </dl>
+      <a class="reserve-cta" href="#booking" aria-label="Ir al formulario para agendar tu primera sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <path d="M8 3v4m8-4v4M3 10h18"/>
+        </svg>
+        Reservar ahora
+      </a>
+    </div>
+  </aside>
+
+  <script>
+    const booking = document.getElementById('booking');
+    const nameField = document.getElementById('booking-name');
+    const phoneField = document.getElementById('booking-phone');
+    const submitButton = booking.querySelector('button[type="submit"]');
+
+    booking.addEventListener('input', ({ target }) => target.setCustomValidity(''));
+    // Smooth focus when clicking any link pointing to #booking (e.g. sticky bar "Reservar ahora")
+    document.querySelectorAll('a[href="#booking"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        booking.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => nameField.focus({ preventScroll: true }), 450);
+      });
+    });
+
+    // The form sends the lead to Formspree, stores a session gate, and opens the gated calendar page.
+    // If Formspree is slow or fails, the visitor still continues to choose a date.
+    const FORMSPREE_FORM = 'https://formspree.io/f/xzdkodev';
+    const SCHEDULE_URL = 'agendar/';
+    booking.addEventListener('submit', async event => {
+      event.preventDefault();
+      const name = nameField.value.trim();
+      const phone = phoneField.value.trim().replace(/[\s().-]/g, '');
+
+      nameField.setCustomValidity(name ? '' : 'Escribe tu nombre.');
+      phoneField.setCustomValidity(/^\+?\d{7,15}$/.test(phone) ? '' : 'Escribe un número de teléfono válido. Puedes incluir la lada con +.');
+      if (!booking.reportValidity()) return;
+
+      submitButton.disabled = true;
+      submitButton.firstChild.textContent = 'Enviando… ';
+      const lead = {
+        Nombre: name,
+        Telefono: phone,
+        Motivo: 'Curso de visibilidad en IA para médicos ($3,800 MXN lanzamiento)',
+        Pagina: location.href,
+        _gotcha: booking.elements._gotcha.value,
+        _subject: `Nuevo registro al curso de IA: ${name.replace(/[\r\n]+/g, ' ')}`,
+      };
+      try {
+        await Promise.race([
+          fetch(FORMSPREE_FORM, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(lead),
+            keepalive: true,
+          }),
+          new Promise(resolve => setTimeout(resolve, 4000)),
+        ]);
+      } catch {
+        // Network error: go on to the calendar anyway.
+      }
+      try {
+        sessionStorage.setItem('activo_course_lead', JSON.stringify({
+          name,
+          phone,
+          course: 'Curso de visibilidad en IA para médicos',
+          ts: Date.now(),
+        }));
+      } catch {}
+      window.location.assign(SCHEDULE_URL);
+    });
+    submitButton.disabled = false;
+
+    // "Sobre nosotros": slide between the Activo Medical slide and the teacher's slide.
+    const aboutTrack = document.querySelector('.about-slides');
+    document.querySelectorAll('[data-about-go]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const from = button.closest('.about-slide');
+        const to = document.getElementById(button.dataset.aboutGo);
+        aboutTrack.classList.toggle('is-second', to.id === 'about-joshua');
+        from.inert = true;
+        to.inert = false;
+        to.querySelector('h2').focus({ preventScroll: true });
+        // On phones the slides differ in height: bring the section's top back into view.
+        const section = to.closest('.about');
+        if (section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+    });
+
+    // Case studies: arrows scroll the track one card at a time.
+    const casesTrack = document.getElementById('cases-track');
+    const casesArrows = document.querySelector('.cases-arrows');
+    if (casesTrack && casesArrows) {
+      const [prevCase, nextCase] = casesArrows.querySelectorAll('button');
+      const syncCaseArrows = () => {
+        const max = casesTrack.scrollWidth - casesTrack.clientWidth;
+        casesArrows.hidden = max < 2;
+        prevCase.disabled = casesTrack.scrollLeft < 2;
+        nextCase.disabled = casesTrack.scrollLeft > max - 2;
+      };
+      casesArrows.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-cases-step]');
+        if (!button) return;
+        const card = casesTrack.querySelector('.case-card');
+        const step = card.offsetWidth + parseFloat(getComputedStyle(casesTrack).columnGap);
+        casesTrack.scrollBy({ left: step * Number(button.dataset.casesStep) });
+      });
+      casesTrack.addEventListener('scroll', syncCaseArrows, { passive: true });
+      new ResizeObserver(syncCaseArrows).observe(casesTrack);
+    }
+
+    // Keep the hero's bottom edge at the middle of the sticky facts bar, whatever height the bar has.
+    const dock = document.querySelector('.course-dock');
+    const facts = document.querySelector('.course-facts');
+    const setDockOverlap = () => {
+      const gap = dock.getBoundingClientRect().bottom - facts.getBoundingClientRect().bottom;
+      document.documentElement.style.setProperty('--dock-overlap', `${gap + facts.offsetHeight / 2}px`);
+    };
+    new ResizeObserver(setDockOverlap).observe(facts);
+
+    // Patient questions, tied to the scroll: as the pinned section scrolls past, each question shows
+    // "escribiendo…" dots and then its text; after the last one the answer appears. Scrolling back
+    // up rewinds it. Only with motion allowed; otherwise everything is visible at once.
+    const aiSection = document.querySelector('.ai-question');
+    if (aiSection && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const bubbles = [...aiSection.querySelectorAll('.chat li')];
+      bubbles.forEach((bubble) => {
+        const dots = document.createElement('span');
+        dots.className = 'typing';
+        dots.setAttribute('aria-hidden', 'true');
+        dots.innerHTML = '<i></i><i></i><i></i>';
+        bubble.append(dots);
+      });
+      aiSection.classList.add('is-scrolly');
+      // Share of the pinned scroll at which each question starts typing, and when it's sent.
+      const TYPING = [.04, .24, .44];
+      const SENT = .12;
+      const ANSWER = .66;
+      // The first question's dots start earlier, before the section is pinned: when its top is 30% of
+      // the screen from the top, the centered chat is already in view.
+      const FIRST_DOTS = .3;
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const box = aiSection.getBoundingClientRect();
+        const travel = box.height - innerHeight;
+        const progress = Math.min(1, Math.max(0, -box.top / travel));
+        bubbles.forEach((bubble, index) => {
+          const shown = progress >= TYPING[index] + SENT;
+          const typing = index === 0 ? box.top <= innerHeight * FIRST_DOTS : progress >= TYPING[index];
+          bubble.classList.toggle('is-shown', shown);
+          bubble.classList.toggle('is-typing', !shown && typing);
+        });
+        aiSection.classList.toggle('is-answered', progress >= ANSWER);
+      };
+      addEventListener('scroll', () => { frame ||= requestAnimationFrame(update); }, { passive: true });
+      // Offsets that put the chat in the middle of the section while the questions arrive.
+      const chatList = aiSection.querySelector('.chat');
+      const aiInner = aiSection.querySelector('.ai-inner');
+      const centerChat = () => {
+        chatList.style.transition = 'none';
+        chatList.style.transform = 'none';
+        const inner = aiInner.getBoundingClientRect();
+        const box = chatList.getBoundingClientRect();
+        aiSection.style.setProperty('--chat-x', `${inner.left + inner.width / 2 - (box.left + box.width / 2)}px`);
+        aiSection.style.setProperty('--chat-y', `${inner.top + inner.height / 2 - (box.top + box.height / 2)}px`);
+        chatList.style.transform = '';
+        chatList.offsetWidth;
+        chatList.style.transition = '';
+      };
+      addEventListener('resize', () => { centerChat(); update(); });
+      centerChat();
+      update();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1995 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursos de Marketing Médico</title>
+  <meta name="description" content="Cursos prácticos y sesiones 1:1 de marketing digital, SEO, AEO e inteligencia artificial para médicos, dentistas y clínicas privadas. Por Activo Medical.">
+  <meta name="theme-color" content="#3a2fb3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../images/marca/favicon-96x96.png">
+  <style>
+    @font-face {
+      font-family: 'Activo Sans';
+      src: url('../fonts/ActivoSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Activo Sans';
+      src: url('../fonts/ActivoSans-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Activo Sans';
+      src: url('../fonts/ActivoSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ice: #e9f7ff;
+      --ink: #221a63;
+      --indigo: #3a2fb3;
+      --indigo-deep: #2e258e;
+      --blue: #a9eaff;
+      --lavender: #efebfc;
+      --muted: #53526e;
+      --line: #221a6329;
+      --line-soft: #e1ddf1;
+      --gutter: clamp(1.15rem, 5vw, 5rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 5.5rem; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.5 'Activo Sans', system-ui, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+    .shell { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      top: -4rem;
+      left: 1rem;
+      z-index: 40;
+      padding: .65rem 1rem;
+      border-radius: .5rem;
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* Masthead overlaid on dark hero, sticky on scroll */
+    .masthead {
+      position: fixed;
+      z-index: 30;
+      top: 0;
+      right: 0;
+      left: 0;
+      color: #fff;
+      border-bottom: 1px solid transparent;
+      transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .masthead.is-scrolled {
+      background: #221a63eb;
+      border-bottom-color: #a9eaff26;
+      box-shadow: 0 8px 24px #120d3d29;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .masthead .shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 5rem;
+      border-bottom: 1px solid #e9f7ff2b;
+      transition: border-color .22s ease;
+    }
+    .masthead.is-scrolled .shell { border-bottom-color: transparent; }
+
+    .wordmark { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; color: inherit; }
+    .wordmark:focus-visible { outline-color: var(--blue); }
+    .wordmark img { display: block; width: 8.5rem; height: auto; }
+    .wordmark-tag {
+      padding: .22rem .6rem;
+      border: 1px solid #a9eaff52;
+      border-radius: 99rem;
+      color: var(--blue);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+
+    .hub-nav { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2rem); }
+    .hub-nav a {
+      color: #e9f7ffde;
+      font-size: .95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .hub-nav a:hover { color: var(--blue); }
+    .hub-nav a:focus-visible { outline-color: var(--blue); }
+    .hub-nav .nav-pill {
+      white-space: nowrap;
+      padding: .48rem .9rem;
+      border: 1px solid #a9eaff59;
+      border-radius: .55rem;
+      color: #fff;
+      font-weight: 700;
+    }
+    .hub-nav .nav-pill:hover { border-color: var(--blue); background: #a9eaff1a; color: #fff; }
+
+    /* Hero */
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: #fff; }
+    .hero-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(95deg, #221a63f5 0%, #221a63de 52%, #221a63ad 100%);
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(19rem, 23.5rem);
+      gap: clamp(2rem, 4vw, 3.75rem);
+      align-items: center;
+      padding-block: calc(5rem + clamp(3rem, 6vw, 5.25rem)) clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    .hero-kicker {
+      margin: 0 0 .95rem;
+      color: var(--blue);
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.15rem, 3.6vw, 3.45rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -.04em;
+      word-spacing: .03em;
+    }
+
+    h1 strong { display: block; color: var(--blue); }
+
+    .hero-lead {
+      max-width: 37rem;
+      margin: 1.35rem 0 0;
+      color: #e1dbff;
+      font-size: clamp(1.03rem, 1.45vw, 1.16rem);
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .85rem 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 3rem;
+      padding: .65rem 1.2rem;
+      border: 0;
+      border-radius: .55rem;
+      background: var(--indigo);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .2s ease;
+    }
+    .btn-primary:hover { background: var(--indigo-deep); }
+    .hero .btn-primary { background: var(--blue); color: var(--ink); }
+    .hero .btn-primary:hover { background: #fff; color: var(--ink); }
+    .hero .btn-primary:focus-visible { outline-color: #fff; }
+    .btn-primary svg, .btn-outline svg, .btn-link svg, .btn-ghost-light svg { flex: 0 0 auto; width: 1rem; height: 1rem; }
+
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      min-height: 3rem;
+      padding: .6rem .25rem;
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-ghost-light:hover { text-decoration: underline; text-underline-offset: .25em; }
+    .btn-ghost-light:focus-visible { outline-color: var(--blue); }
+
+    /* Hero right card: flagship course spotlight */
+    .spotlight {
+      padding: clamp(1.25rem, 2.7vw, 1.8rem);
+      border-radius: 1.1rem;
+      background: var(--ice);
+      color: var(--ink);
+      box-shadow: 0 18px 40px #120d3d47;
+    }
+
+    .spotlight-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: .75rem;
+      margin-bottom: .9rem;
+    }
+
+    .spotlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin: 0 0 .55rem;
+      padding: .22rem .65rem;
+      border-radius: 99rem;
+      background: var(--indigo);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .spotlight-badge::before {
+      content: "";
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: #2bd3c6;
+    }
+
+    .spotlight h2 {
+      margin: 0;
+      font-size: clamp(1.28rem, 1.8vw, 1.52rem);
+      line-height: 1.12;
+      letter-spacing: -.025em;
+      text-wrap: balance;
+    }
+
+    .spotlight-mark { display: block; width: clamp(4.5rem, 7vw, 6rem); height: auto; color: #6a61a8; }
+
+    .spotlight-desc {
+      margin: 0 0 1.05rem;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.45;
+    }
+
+    .spotlight-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem 1rem;
+      margin: 0 0 1.2rem;
+      padding-top: .95rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .spotlight-facts dt { font-size: .78rem; font-weight: 700; color: var(--indigo); }
+    .spotlight-facts dd { margin: .15rem 0 0; font-size: .92rem; font-weight: 600; line-height: 1.25; }
+    .price-regular { margin-left: .3rem; color: var(--muted); font-size: .85em; font-weight: 400; text-decoration: line-through; }
+    .price-note { display: block; margin-top: .12rem; color: var(--muted); font-size: .78rem; font-weight: 600; }
+
+    .spotlight .cta {
+      display: inline-flex;
+      width: 100%;
+      min-height: 3rem;
+      justify-content: center;
+      align-items: center;
+      gap: .65rem;
+      padding: .65rem .95rem;
+      border: 0;
+      border-radius: .55rem;
+      background: var(--indigo);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .2s ease;
+    }
+    .spotlight .cta:hover { background: var(--ink); }
+    .spotlight .cta svg { flex: 0 0 auto; width: 1rem; height: 1rem; }
+
+    .spotlight-foot {
+      margin: .7rem 0 0;
+      color: var(--muted);
+      font-size: .83rem;
+      line-height: 1.35;
+    }
+
+    /* Platforms marquee (matching homepage) */
+    .platforms {
+      padding-block: clamp(1.5rem, 3vw, 2.25rem);
+      border-bottom: 1px solid var(--line-soft);
+      background: #fff;
+      text-align: center;
+    }
+
+    .platforms-label {
+      margin: 0 0 1.05rem;
+      color: var(--muted);
+      font-size: max(15px, .95rem);
+      font-weight: 600;
+    }
+
+    .platform-marquee {
+      --platform-gap: clamp(2.25rem, 4.5vw, 4rem);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .platform-track {
+      display: flex;
+      width: max-content;
+      animation: platform-scroll 50s linear infinite;
+    }
+
+    .platform-marquee:hover .platform-track { animation-play-state: paused; }
+
+    .platform-list {
+      display: flex;
+      flex-shrink: 0;
+      gap: var(--platform-gap);
+      margin: 0;
+      padding: 0 var(--platform-gap) 0 0;
+      list-style: none;
+    }
+
+    .platform-list li {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--ink);
+      font-size: clamp(1.05rem, 1.55vw, 1.32rem);
+      font-weight: 600;
+      letter-spacing: -.015em;
+      white-space: nowrap;
+    }
+
+    .platform-list img {
+      display: block;
+      width: clamp(1.55rem, 2.1vw, 1.95rem);
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    @keyframes platform-scroll {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .platform-marquee { -webkit-mask-image: none; mask-image: none; }
+      .platform-track { width: auto; animation: none; }
+      .platform-list { flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; padding: 0; }
+      .platform-list[aria-hidden="true"] { display: none; }
+    }
+
+    /* Shared section headings */
+    .section-label { margin: 0 0 .55rem; color: var(--indigo); font-size: .92rem; font-weight: 700; }
+    .section-title {
+      margin: 0 0 .7rem;
+      font-size: clamp(1.85rem, 3.7vw, 2.75rem);
+      line-height: 1.04;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      max-width: 40rem;
+    }
+
+    /* Catalog section */
+    .catalog { padding-block: clamp(3.5rem, 7.5vw, 6rem); scroll-margin-top: 1.5rem; }
+
+    .catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      min-height: 2.5rem;
+      padding: .42rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 99rem;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .filter-pill:hover { border-color: var(--indigo); color: var(--indigo); }
+    .filter-pill[aria-pressed="true"] {
+      border-color: var(--indigo);
+      background: var(--indigo);
+      color: #fff;
+    }
+    .filter-count {
+      font-size: .78rem;
+      opacity: .8;
+    }
+
+    /* Featured live course card */
+    .course-featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      border: 1px solid #3a2fb338;
+      border-radius: 1.15rem;
+      background: var(--ice);
+    }
+
+    .course-featured[hidden], .course-card[hidden] { display: none; }
+
+    .course-featured-media { position: relative; margin: 0; min-height: 18rem; }
+    .course-featured-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 42% center;
+    }
+
+    .course-featured-body {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.4rem, 3.2vw, 2.25rem);
+    }
+
+    .course-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .45rem .65rem;
+      margin-bottom: .75rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      padding: .2rem .65rem;
+      border-radius: 99rem;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .badge--live { background: var(--indigo); color: #fff; }
+    .badge--live::before { content: ""; width: .42rem; height: .42rem; border-radius: 50%; background: #2bd3c6; }
+    .badge--soon { background: var(--lavender); color: var(--indigo); }
+    .badge--topic { background: #fff; color: var(--indigo); border: 1px solid #3a2fb329; }
+
+    .course-featured h3 {
+      margin: 0 0 .65rem;
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+
+    .course-featured-summary { margin: 0 0 1rem; color: var(--muted); font-size: 1.02rem; }
+
+    .course-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .4rem 1.25rem;
+      margin: 0 0 1.35rem;
+      padding: 1rem 0 0 1.15rem;
+      border-top: 1px solid var(--line);
+      font-size: .94rem;
+    }
+    .course-points li::marker { color: var(--indigo); }
+
+    .course-featured-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem 1.6rem;
+      margin: auto 0 1.3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+    .course-featured-facts div { display: grid; gap: .1rem; }
+    .course-featured-facts dt { font-size: .78rem; font-weight: 700; color: var(--indigo); }
+    .course-featured-facts dd { margin: 0; font-size: .96rem; font-weight: 600; }
+
+    .course-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem 1rem;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 2.9rem;
+      padding: .55rem 1.05rem;
+      border: 1px solid #3a2fb366;
+      border-radius: .55rem;
+      background: transparent;
+      color: var(--indigo);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .btn-outline:hover { border-color: var(--indigo); background: #3a2fb312; }
+
+    /* Subheading between live and upcoming */
+    .catalog-subhead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+      margin: 2.25rem 0 1.1rem;
+    }
+    .catalog-subhead h3 { margin: 0; font-size: 1.22rem; letter-spacing: -.02em; }
+    .catalog-subhead p { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    /* Course grid (upcoming & future live courses) */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .course-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #fff;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .course-card:hover {
+      border-color: #3a2fb355;
+      box-shadow: 0 12px 28px #221a6312;
+    }
+
+    .course-card-media { position: relative; margin: 0; background: var(--ice); }
+    .course-card-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: var(--course-focus, center);
+    }
+
+    .course-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.25rem 1.35rem 1.4rem;
+    }
+
+    .course-card h4 {
+      margin: 0 0 .5rem;
+      font-size: 1.26rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .course-card p.course-summary {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: .96rem;
+      line-height: 1.48;
+    }
+
+    .course-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin: 0 0 1.15rem;
+      padding: 0;
+      list-style: none;
+    }
+    .course-tags li {
+      padding: .16rem .55rem;
+      border-radius: 99rem;
+      background: var(--ice);
+      color: var(--indigo);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .course-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .course-format-note {
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 600;
+    }
+
+    .course-card-foot .btn-outline { min-height: 2.55rem; padding: .45rem .9rem; font-size: .9rem; }
+
+    .catalog-empty {
+      margin: 1.5rem 0 0;
+      padding: 2rem;
+      border: 1px dashed var(--line);
+      border-radius: 1rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* How courses work */
+    .method { padding-block: clamp(3.5rem, 8vw, 6.25rem); background: var(--ice); scroll-margin-top: 1.5rem; }
+
+    .method-intro { max-width: 44rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+
+    .method-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: clamp(1.5rem, 3.5vw, 2.75rem);
+      align-items: stretch;
+    }
+
+    .method-media {
+      display: grid;
+      grid-template-rows: minmax(14rem, 1.3fr) minmax(10.5rem, 1fr);
+      gap: .85rem;
+    }
+
+    .method-photo {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: var(--ink);
+    }
+    .method-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .method-photo--main img {
+      object-position: center 40%;
+    }
+
+    .method-media-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: .85rem;
+    }
+    .method-photo--sub img {
+      object-position: center;
+    }
+
+    .method-highlight {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: 1.15rem 1.2rem;
+      border-radius: 1rem;
+      background: var(--ink);
+      color: #fff;
+    }
+    .method-highlight strong {
+      display: block;
+      color: var(--blue);
+      font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+    .method-highlight p {
+      margin: 0;
+      color: #e1dbff;
+      font-size: .88rem;
+      line-height: 1.4;
+    }
+
+    .method-steps {
+      display: grid;
+      gap: .95rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .method-step {
+      display: grid;
+      grid-template-columns: 3.1rem minmax(0, 1fr);
+      gap: 1.15rem;
+      align-items: start;
+      padding: clamp(1.25rem, 2.6vw, 1.65rem);
+      border: 1px solid #221a6318;
+      border-radius: 1.05rem;
+      background: #fff;
+      box-shadow: 0 6px 20px #221a6308;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .method-step:hover {
+      border-color: #3a2fb34d;
+      box-shadow: 0 12px 26px #221a6312;
+    }
+
+    .method-index {
+      display: grid;
+      place-items: center;
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: .75rem;
+      background: var(--lavender);
+      color: var(--indigo);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+
+    .method-step-body { min-width: 0; }
+    .method-tag {
+      margin: 0 0 .35rem;
+      color: var(--indigo);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+    .method-step h3 { margin: 0 0 .45rem; font-size: 1.24rem; line-height: 1.2; letter-spacing: -.02em; }
+    .method-step p:last-child { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.5; }
+
+    /* Course vs Agency callout */
+    .compare-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.25rem 2.5rem;
+      margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+      padding: clamp(1.35rem, 3vw, 2rem);
+      border-radius: 1.05rem;
+      background: #fff;
+      border: 1px solid #3a2fb329;
+    }
+    .compare-band h3 { margin: 0 0 .4rem; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.02em; }
+    .compare-band p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .compare-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; }
+
+    /* Case studies (reused from curso-ia-para-medicos) */
+    .cases { padding-block: clamp(3.5rem, 8vw, 6.5rem); scroll-margin-top: 1.5rem; }
+    .cases-intro { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+    .cases-intro h2, .faq h2 { margin: 0 0 .7rem; font-size: clamp(1.75rem, 3.7vw, 2.75rem); line-height: 1.03; letter-spacing: -.04em; }
+    .cases-intro p { max-width: 36rem; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.1rem); }
+    .cases-arrows { display: flex; flex: 0 0 auto; gap: .5rem; }
+    .cases-arrows[hidden] { display: none; }
+
+    .cases-arrows button {
+      display: grid;
+      place-items: center;
+      width: 2.9rem;
+      height: 2.9rem;
+      border: 1px solid #3a2fb366;
+      border-radius: 50%;
+      background: none;
+      color: var(--indigo);
+      cursor: pointer;
+    }
+    .cases-arrows button:hover:not(:disabled) { border-color: var(--indigo); background: #3a2fb312; }
+    .cases-arrows button:disabled { opacity: .35; cursor: default; }
+    .cases-arrows svg { width: 1.1rem; height: 1.1rem; }
+
+    .cases-track {
+      display: grid;
+      grid-auto-columns: calc((100% - 2rem) / 3);
+      grid-auto-flow: column;
+      gap: 1rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: .25rem;
+    }
+    .cases-track::-webkit-scrollbar { display: none; }
+    @media (prefers-reduced-motion: no-preference) { .cases-track { scroll-behavior: smooth; } }
+
+    .case-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; scroll-snap-align: start; background: #fff; }
+    .case-media { position: relative; margin: 0; }
+    .case-visual { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: var(--case-focus, center); }
+    .case-credit { position: absolute; right: .6rem; bottom: .5rem; padding: .15rem .45rem; border-radius: .3rem; background: #221a63b3; color: #fff; font-size: .7rem; }
+    .case-copy { display: flex; flex: 1; flex-direction: column; padding: 1.15rem 1.25rem 1.3rem; }
+    .case-location { margin: 0 0 .3rem; color: var(--indigo); font-size: .85rem; font-weight: 700; }
+    .case-copy h3 { margin: 0 0 .65rem; font-size: 1.25rem; line-height: 1.2; }
+    .case-services { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .8rem; padding: 0; list-style: none; }
+    .case-services li { padding: .15rem .55rem; border-radius: 99rem; background: var(--ice); color: var(--indigo); font-size: .78rem; font-weight: 700; }
+    .case-copy > p:not([class]) { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+    .case-metric { display: grid; gap: .1rem; margin: auto 0 0; padding-top: 1rem; }
+    .case-metric strong { color: var(--indigo); font-size: 1.9rem; line-height: 1; letter-spacing: -.03em; }
+    .case-metric span { color: var(--muted); font-size: .82rem; }
+
+    /* About / Instructor switcher (reused from curso-ia-para-medicos) */
+    .about { padding-block: clamp(3.5rem, 8vw, 6.5rem); background: var(--ice); overflow: hidden; scroll-margin-top: 1.5rem; }
+    .about-window { overflow: hidden; }
+    .about-slides { --slide-gap: calc(var(--gutter) * 2 + 2rem); display: flex; align-items: center; gap: var(--slide-gap); }
+    .about-slides.is-second { transform: translateX(calc(-100% - var(--slide-gap))); }
+    .about-slide { display: grid; flex: 0 0 100%; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+    .about-copy h2:focus { outline: none; }
+    .about-photo-portrait img { object-position: center; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .about-slides { transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
+    }
+
+    .about-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      min-height: 2.9rem;
+      margin-top: 1.75rem;
+      padding: .6rem 1.1rem;
+      border: 1px solid #3a2fb366;
+      border-radius: .55rem;
+      background: none;
+      color: var(--indigo);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .about-switch:hover { border-color: var(--indigo); background: #3a2fb312; }
+    .about-switch svg { flex: 0 0 auto; width: 1rem; height: 1rem; }
+    .about-photo { margin: 0; }
+    .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 1.1rem; object-fit: cover; object-position: 80% center; }
+    .about-label { margin: 0 0 .6rem; color: var(--indigo); font-size: .95rem; font-weight: 700; }
+    .about-copy h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 3.7vw, 2.75rem); line-height: 1.03; letter-spacing: -.04em; text-wrap: balance; }
+    .about-copy > p:not(.about-label) { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.1rem); }
+    .about-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 1.75rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .about-facts dt { margin-bottom: .45rem; color: var(--indigo); font-size: .9rem; font-weight: 700; }
+    .about-facts dd { margin: 0 0 .3rem; line-height: 1.35; }
+    .about-certs { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: .4rem; }
+    .about-certs dt { flex: 0 0 100%; margin-bottom: .05rem; }
+    .about-certs dd { margin: 0; padding: .2rem .65rem; border-radius: 99rem; background: #fff; color: var(--indigo); font-size: .85rem; font-weight: 700; }
+
+    /* Waitlist & topic suggestion block */
+    .waitlist-section { padding-block: clamp(3.5rem, 8vw, 6.25rem); scroll-margin-top: 1.5rem; }
+
+    .waitlist-panel {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(18.5rem, 24.5rem);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      padding: clamp(1.6rem, 4.5vw, 3.25rem);
+      border-radius: 1.35rem;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .panel-motif {
+      position: absolute;
+      z-index: -1;
+      inset: 0 auto 0 0;
+      width: min(55%, 36rem);
+      height: 100%;
+      opacity: .35;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 25% 50%, #000 10%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 25% 50%, #000 10%, transparent 78%);
+    }
+
+    .waitlist-copy .section-label { color: var(--blue); }
+    .waitlist-copy h2 {
+      margin: 0 0 .9rem;
+      font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+      line-height: 1.04;
+      letter-spacing: -.04em;
+      text-wrap: balance;
+    }
+    .waitlist-copy p { margin: 0; color: #e1dbff; font-size: 1.02rem; max-width: 34rem; }
+    .waitlist-perks {
+      display: grid;
+      gap: .45rem;
+      margin: 1.35rem 0 0;
+      padding-left: 1.2rem;
+      color: #e9f7ff;
+      font-size: .96rem;
+    }
+    .waitlist-perks li::marker { color: var(--blue); }
+
+    .waitlist-card {
+      padding: clamp(1.25rem, 2.7vw, 1.8rem);
+      border-radius: 1.05rem;
+      background: var(--ice);
+      color: var(--ink);
+    }
+
+    .waitlist-card h3 {
+      margin: 0 0 1rem;
+      font-size: 1.32rem;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+    }
+
+    .field { display: grid; gap: .3rem; margin-bottom: .9rem; }
+    .field label { font-size: .88rem; font-weight: 700; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 2.85rem;
+      padding: .52rem .75rem;
+      border: 1px solid #a6b3cb;
+      border-radius: .5rem;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .field select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 2.35rem;
+      text-overflow: ellipsis;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23221a63' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center / 1rem 1rem;
+      cursor: pointer;
+    }
+    .field input::placeholder { color: #625f77; opacity: 1; }
+    .booking-trap { position: absolute; left: -100vw; width: 1px; height: 1px; opacity: 0; }
+
+    .waitlist-card .cta {
+      display: inline-flex;
+      width: 100%;
+      min-height: 3rem;
+      justify-content: center;
+      align-items: center;
+      gap: .6rem;
+      padding: .65rem .9rem;
+      border: 0;
+      border-radius: .55rem;
+      background: var(--indigo);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .2s ease;
+    }
+    .waitlist-card .cta:hover { background: var(--ink); }
+    .waitlist-card .cta:disabled { opacity: .7; cursor: wait; }
+    .waitlist-card .cta svg { width: 1rem; height: 1rem; }
+
+    .form-note { margin: .65rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.35; }
+    .waitlist-done h3 { margin: 0 0 .5rem; color: var(--ink); }
+    .waitlist-done p { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+
+    /* FAQ (reused from curso-ia-para-medicos) */
+    .faq { padding-block: clamp(3.5rem, 8vw, 6.25rem); background: var(--ice); scroll-margin-top: 1.5rem; }
+    .faq-inner { max-width: 50rem; }
+    .faq h2 { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); text-align: center; }
+    .faq-list { display: grid; gap: .7rem; }
+    .faq-item { border-radius: .9rem; background: #fff; box-shadow: 0 4px 16px #221a630f; }
+
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.05rem 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; flex: 0 0 auto; color: var(--indigo); font-size: 1.5rem; font-weight: 400; line-height: 1; transition: transform .25s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item p { margin: 0; padding: 0 1.25rem 1.2rem; color: var(--muted); }
+    .faq-item a { color: var(--indigo); font-weight: 600; text-underline-offset: .2em; }
+
+    /* Footer (reused from activo-medical-website) */
+    .site-footer {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding-block: clamp(2.75rem, 5vw, 4.5rem) 1.5rem;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .footer-motif {
+      position: absolute;
+      z-index: -1;
+      inset: 0 auto 0 0;
+      width: min(48%, 44rem);
+      height: 100%;
+      opacity: .5;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 35% 50%, #000 15%, transparent 75%);
+      mask-image: radial-gradient(ellipse 70% 60% at 35% 50%, #000 15%, transparent 75%);
+    }
+
+    .site-footer a:focus-visible { outline-color: #fff; }
+
+    .footer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+      gap: 1.75rem clamp(1.25rem, 4vw, 3.5rem);
+      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    .footer-brand a { display: inline-flex; text-decoration: none; }
+    .footer-brand img { display: block; width: 8.85rem; height: auto; }
+    .footer-brand p { max-width: 26ch; margin: .9rem 0 0; color: #e2dcfc; font-size: .95rem; }
+    .footer-layout h2 { margin: 0 0 .7rem; font-size: 1rem; }
+    .footer-layout ul { margin: 0; padding: 0; list-style: none; }
+    .footer-layout li + li { margin-top: .4rem; }
+    .footer-hours { color: #e2dcfc; font-size: .95rem; }
+    .footer-hours span { color: #b9b1e6; }
+
+    .footer-layout nav a, .footer-bottom a {
+      color: #e2dcfc;
+      font-size: .95rem;
+      text-decoration: none;
+      text-underline-offset: .22em;
+    }
+    .footer-layout nav a:hover, .footer-bottom a:hover { color: #fff; text-decoration: underline; }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .7rem 1rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid #ffffff36;
+      color: #e2dcfc;
+      font-size: .88rem;
+    }
+    .footer-bottom small { font-size: inherit; }
+    .footer-bottom nav { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; }
+
+    /* Responsive */
+    @media (max-width: 58rem) {
+      .hero-grid { grid-template-columns: 1fr; padding-block: calc(5rem + 2.5rem) 3.25rem; }
+      .course-featured { grid-template-columns: 1fr; }
+      .course-featured-media { min-height: 14rem; }
+      .method-layout { grid-template-columns: 1fr; }
+      .method-media { grid-template-rows: auto auto; }
+      .method-photo--main img { aspect-ratio: 16 / 10; }
+      .method-photo--sub img { aspect-ratio: 4 / 3; }
+      .compare-band { grid-template-columns: 1fr; }
+      .compare-actions { justify-content: flex-start; }
+      .waitlist-panel { grid-template-columns: 1fr; }
+      .cases-track { grid-auto-columns: calc((100% - 1rem) / 2); }
+      .footer-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 44rem) {
+      .masthead .shell { min-height: 4.15rem; }
+      .wordmark img { width: 7.25rem; }
+      .hub-nav a:not(.nav-pill) { display: none; }
+      .hub-nav .nav-pill { padding: .4rem .7rem; font-size: .88rem; }
+      .hero::after { background: #221a63e0; }
+      .hero-grid { gap: 1.65rem; padding-block: calc(4.15rem + 1.75rem) 2.75rem; min-height: 100svh; align-content: center; }
+      .hero-kicker { margin-bottom: .65rem; font-size: .9rem; }
+      h1 { font-size: clamp(2.05rem, 7.8vw, 2.75rem); line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; }
+      .hero-lead { margin-top: .95rem; font-size: .98rem; line-height: 1.46; }
+      .hero-actions { gap: .5rem .75rem; margin-top: 1.15rem; }
+      .hero .btn-primary { min-height: 2.65rem; padding: .45rem .8rem; gap: .38rem; font-size: .86rem; }
+      .btn-ghost-light { min-height: 2.65rem; padding: .35rem 0; gap: .32rem; font-size: .86rem; }
+      .spotlight { padding: 1.2rem 1.2rem; }
+      .spotlight-mark { display: none; }
+      .spotlight-head { display: block; margin-bottom: .65rem; }
+      .spotlight-badge { margin-bottom: .45rem; }
+      .spotlight h2 { font-size: 1.24rem; }
+      .spotlight-desc { margin-bottom: .85rem; font-size: .92rem; line-height: 1.42; }
+      .spotlight-facts { gap: .6rem .85rem; margin-bottom: 1rem; padding-top: .8rem; }
+      .spotlight-facts dd { font-size: .9rem; }
+      .spotlight .cta { min-height: 2.85rem; font-size: .96rem; }
+      .spotlight-foot { margin-top: .6rem; font-size: .8rem; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .course-points { grid-template-columns: 1fr; }
+      .method-media-row { grid-template-columns: 1fr; }
+      .method-step { grid-template-columns: 2.6rem minmax(0, 1fr); gap: .9rem; }
+      .method-index { width: 2.6rem; height: 2.6rem; font-size: .95rem; }
+      .about-slide { grid-template-columns: 1fr; }
+      .about-photo img, .about-photo-portrait img { aspect-ratio: 16 / 10; }
+      .about-photo-portrait img { object-position: center 30%; }
+      .about-facts { grid-template-columns: 1fr; gap: 1.1rem; }
+      .cases-intro { display: block; }
+      .cases-arrows { margin-top: 1rem; }
+      .cases-track { grid-auto-columns: 84%; }
+      .faq-item summary { padding: .95rem 1rem; }
+      .faq-item p { padding: 0 1rem 1.05rem; }
+      .footer-layout { grid-template-columns: 1fr; }
+      .footer-motif { width: 100%; height: 60%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="masthead">
+    <div class="shell">
+      <a class="wordmark" href="https://activomedical.com/" aria-label="Activo Medical, inicio">
+        <img src="../images/marca/activo-medical-marketing-white.svg" width="584" height="216" alt="Activo Medical Marketing">
+        <span class="wordmark-tag">Cursos</span>
+      </a>
+      <nav class="hub-nav" aria-label="Navegación de cursos">
+        <a href="#cursos">Cursos</a>
+        <a href="#como-funcionan">Cómo funcionan</a>
+        <a href="#casos">Casos de éxito</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="nav-pill" href="#avisame">Lista de espera</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hub-title">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="hero-cursos-poster.webp" aria-hidden="true" tabindex="-1">
+        <source src="hero-cursos.mp4" type="video/mp4">
+      </video>
+      <div class="hero-grid shell">
+        <div>
+          <p class="hero-kicker">Formación práctica para el sector salud</p>
+          <h1 id="hub-title">Cursos de marketing digital <strong>para médicos y clínicas</strong></h1>
+          <p class="hero-lead">Aprende a posicionar tu consultorio en Google, Google Maps, anuncios y asistentes de IA con lo mismo que aplicamos todos los días con nuestros clientes.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#cursos">
+              Explorar cursos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+            </a>
+            <a class="btn-ghost-light" href="#avisame">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+              Avísame de nuevos cursos
+            </a>
+          </div>
+        </div>
+
+        <aside class="spotlight" aria-labelledby="spotlight-title">
+          <div class="spotlight-head">
+            <div>
+              <p class="spotlight-badge">Disponible ahora</p>
+              <h2 id="spotlight-title">Curso de visibilidad en IA para médicos</h2>
+            </div>
+            <svg class="spotlight-mark" viewBox="-3 -3 154 140" width="154" height="140" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" vector-effect="non-scaling-stroke" d="M73.7,0 124.6,92.2 73.7,118.9 22.8,92.2ZM73.7,48.1 56.4,79.4 73.7,88.8 91,79.4ZM16.8,104.6 40.6,117.2 31.7,133.9 0.6,133.9ZM146.8,133.9 115.7,133.9 106.8,117.2 130.6,104.6Z"/>
+            </svg>
+          </div>
+          <p class="spotlight-desc">Revisamos tu visibilidad en Google, ChatGPT y Gemini, y sales con un plan claro para implementar en tu sitio.</p>
+          <dl class="spotlight-facts">
+            <div><dt>Modalidad</dt><dd>En línea, 1:1</dd></div>
+            <div><dt>Duración</dt><dd>2 sesiones · 90 min</dd></div>
+            <div><dt>Inversión</dt><dd>$3,800 MXN <del class="price-regular">$5,000</del><span class="price-note">Precio de lanzamiento</span></dd></div>
+            <div><dt>Enfoque</dt><dd>SEO y AEO técnico</dd></div>
+          </dl>
+          <a class="cta" href="visibilidad-ia-para-medicos/">
+            Ver temario y agendar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M6 18 18 6M8 6h10v10"/>
+            </svg>
+          </a>
+          <p class="spotlight-foot">Sesiones privadas aplicadas a tu especialidad y tu mercado.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="platforms" aria-labelledby="platforms-title">
+      <div class="shell">
+        <p class="platforms-label" id="platforms-title">Canales que trabajamos</p>
+        <div class="platform-marquee">
+          <div class="platform-track">
+            <ul class="platform-list" role="list">
+              <li><img src="../images/plataformas/google.svg" alt="" width="24" height="24">Google</li>
+              <li><img src="../images/plataformas/google-maps.svg" alt="" width="24" height="24">Google Maps</li>
+              <li><img src="../images/plataformas/openai.svg" alt="" width="24" height="24">ChatGPT</li>
+              <li><img src="../images/plataformas/gemini.svg" alt="" width="24" height="24">Gemini</li>
+              <li><img src="../images/plataformas/instagram.svg" alt="" width="24" height="24">Instagram</li>
+              <li><img src="../images/plataformas/facebook.svg" alt="" width="24" height="24">Facebook</li>
+              <li><img src="../images/plataformas/tiktok.svg" alt="" width="24" height="24">TikTok</li>
+              <li><img src="../images/plataformas/whatsapp.svg" alt="" width="24" height="24">WhatsApp</li>
+            </ul>
+            <ul class="platform-list" role="list" aria-hidden="true">
+              <li><img src="../images/plataformas/google.svg" alt="" width="24" height="24">Google</li>
+              <li><img src="../images/plataformas/google-maps.svg" alt="" width="24" height="24">Google Maps</li>
+              <li><img src="../images/plataformas/openai.svg" alt="" width="24" height="24">ChatGPT</li>
+              <li><img src="../images/plataformas/gemini.svg" alt="" width="24" height="24">Gemini</li>
+              <li><img src="../images/plataformas/instagram.svg" alt="" width="24" height="24">Instagram</li>
+              <li><img src="../images/plataformas/facebook.svg" alt="" width="24" height="24">Facebook</li>
+              <li><img src="../images/plataformas/tiktok.svg" alt="" width="24" height="24">TikTok</li>
+              <li><img src="../images/plataformas/whatsapp.svg" alt="" width="24" height="24">WhatsApp</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog shell" id="cursos" aria-labelledby="catalog-title">
+      <header class="catalog-head">
+        <div>
+          <p class="section-label">Catálogo de formación</p>
+          <h2 class="section-title" id="catalog-title">Elige el tema que tu consulta necesita hoy</h2>
+          <p class="section-lead">Empezamos con el curso de visibilidad en Google e IA y estamos abriendo nuevos programas prácticos sobre cada canal clave para médicos.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar cursos">
+          <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">Todos <span class="filter-count">5</span></button>
+          <button class="filter-pill" type="button" data-filter="disponible" aria-pressed="false">Disponibles <span class="filter-count">1</span></button>
+          <button class="filter-pill" type="button" data-filter="proximamente" aria-pressed="false">Próximamente <span class="filter-count">4</span></button>
+          <button class="filter-pill" type="button" data-filter="seo-ia" aria-pressed="false">SEO e IA</button>
+          <button class="filter-pill" type="button" data-filter="anuncios" aria-pressed="false">Google Ads</button>
+          <button class="filter-pill" type="button" data-filter="web-redes" aria-pressed="false">Web y redes</button>
+        </div>
+      </header>
+
+      <!--
+        GUÍA RÁPIDA PARA AGREGAR O PUBLICAR UN NUEVO CURSO:
+        1. Para abrir un curso existente de "Próximamente":
+           - Cambia data-status="proximamente" a data-status="disponible"
+           - Cambia <span class="badge badge--soon">Próximamente</span> por <span class="badge badge--live">Disponible</span>
+           - Reemplaza el botón [data-waitlist-course] por un enlace <a class="btn-primary" href="slug-del-curso/">Ver curso →</a>
+        2. Para agregar otro curso nuevo:
+           - Duplica cualquier <article class="course-card"> dentro de .courses-grid y ajusta data-status y data-category.
+      -->
+
+      <!-- Curso destacado disponible -->
+      <article class="course-featured" data-course data-status="disponible" data-category="seo-ia" aria-labelledby="course-ia-title">
+        <figure class="course-featured-media">
+          <img src="visibilidad-ia-para-medicos/escritorio-clinico.webp" width="2172" height="724" alt="Profesional de la salud trabajando en su laptop, con una libreta y un estetoscopio sobre el escritorio">
+        </figure>
+        <div class="course-featured-body">
+          <div class="course-meta-row">
+            <span class="badge badge--live">Disponible</span>
+            <span class="badge badge--topic">SEO y AEO</span>
+            <span class="badge badge--topic">Sesiones privadas 1:1</span>
+          </div>
+          <h3 id="course-ia-title">Curso de visibilidad en IA para médicos</h3>
+          <p class="course-featured-summary">Dos sesiones privadas para entender cómo te buscan tus pacientes, diagnosticar cómo te leen Google, ChatGPT y Gemini, y salir con un plan técnico y de contenido para tu especialidad.</p>
+          <ul class="course-points">
+            <li>Cómo te buscan tus pacientes antes de agendar</li>
+            <li>Qué páginas crear y cuáles priorizar</li>
+            <li>SEO y AEO técnico, paso a paso</li>
+            <li>Plan de contenido y medición de resultados</li>
+          </ul>
+          <dl class="course-featured-facts">
+            <div><dt>Modalidad</dt><dd>En línea, 1:1</dd></div>
+            <div><dt>Duración</dt><dd>2 sesiones de 90 min</dd></div>
+            <div><dt>Inversión</dt><dd>$3,800 MXN <del class="price-regular">$5,000</del><span class="price-note">Precio de lanzamiento · pago único</span></dd></div>
+          </dl>
+          <div class="course-actions">
+            <a class="btn-primary" href="visibilidad-ia-para-medicos/">
+              Ver temario completo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn-outline" href="visibilidad-ia-para-medicos/#booking">
+              Inscribirme ahora
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="catalog-subhead" id="proximos-heading">
+        <h3>Próximos cursos en preparación</h3>
+        <p>Regístrate en el que te interese para recibir aviso prioritario y precio de lanzamiento.</p>
+      </div>
+
+      <div class="courses-grid" id="courses-grid">
+        <article class="course-card" data-course data-status="proximamente" data-category="anuncios" aria-labelledby="course-ads-title">
+          <figure class="course-card-media">
+            <img src="../images/servicios/google-ads-para-medicos.webp" style="--course-focus: center 35%" loading="lazy" decoding="async" alt="Especialista revisando métricas de campañas de Google Ads en su computadora">
+          </figure>
+          <div class="course-card-body">
+            <div class="course-meta-row">
+              <span class="badge badge--soon">Próximamente</span>
+              <span class="badge badge--topic">Google Ads</span>
+            </div>
+            <h4 id="course-ads-title">Google Ads para médicos y clínicas</h4>
+            <p class="course-summary">Cómo estructurar campañas de búsqueda por tratamiento, cumplir con las políticas médicas de Google y medir llamadas y mensajes de WhatsApp sin desperdiciar presupuesto.</p>
+            <ul class="course-tags" aria-label="Temas incluidos">
+              <li>Palabras clave por tratamiento</li>
+              <li>Políticas médicas</li>
+              <li>Medición de citas</li>
+            </ul>
+            <div class="course-card-foot">
+              <span class="course-format-note">En línea · Práctico</span>
+              <button class="btn-outline" type="button" data-waitlist-course="Google Ads para médicos y clínicas">Avísame cuando abra</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-course data-status="proximamente" data-category="seo-ia" aria-labelledby="course-maps-title">
+          <figure class="course-card-media">
+            <img src="../images/fotos/paciente-buscando-en-celular-800.webp" style="--course-focus: center 35%" loading="lazy" decoding="async" alt="Paciente buscando un especialista médico en su teléfono celular">
+          </figure>
+          <div class="course-card-body">
+            <div class="course-meta-row">
+              <span class="badge badge--soon">Próximamente</span>
+              <span class="badge badge--topic">SEO local y Maps</span>
+            </div>
+            <h4 id="course-maps-title">Google Maps y SEO local para consultorios</h4>
+            <p class="course-summary">Configura tu Perfil de Empresa en Google, elige las categorías correctas, gestiona reseñas con criterio y mejora tu visibilidad frente a pacientes que buscan cerca de ti.</p>
+            <ul class="course-tags" aria-label="Temas incluidos">
+              <li>Perfil de Empresa en Google</li>
+              <li>Reseñas de pacientes</li>
+              <li>Búsquedas por ciudad</li>
+            </ul>
+            <div class="course-card-foot">
+              <span class="course-format-note">En línea · Práctico</span>
+              <button class="btn-outline" type="button" data-waitlist-course="Google Maps y SEO local para consultorios">Avísame cuando abra</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-course data-status="proximamente" data-category="web-redes" aria-labelledby="course-web-title">
+          <figure class="course-card-media">
+            <img src="../images/servicios/paginas-web-para-medicos-800.webp" style="--course-focus: center 40%" loading="lazy" decoding="async" alt="Vista de una página web médica diseñada para facilitar solicitudes de cita">
+          </figure>
+          <div class="course-card-body">
+            <div class="course-meta-row">
+              <span class="badge badge--soon">Próximamente</span>
+              <span class="badge badge--topic">Sitio web médico</span>
+            </div>
+            <h4 id="course-web-title">Páginas web médicas que convierten visitas en citas</h4>
+            <p class="course-summary">Qué secciones debe tener un sitio médico confiable, cómo organizar tus tratamientos, qué evitar al contratar un rediseño y cómo conectar WhatsApp y medición real.</p>
+            <ul class="course-tags" aria-label="Temas incluidos">
+              <li>Arquitectura por servicio</li>
+              <li>Confianza clínica</li>
+              <li>Conversión a WhatsApp</li>
+            </ul>
+            <div class="course-card-foot">
+              <span class="course-format-note">En línea · Práctico</span>
+              <button class="btn-outline" type="button" data-waitlist-course="Páginas web médicas que convierten visitas en citas">Avísame cuando abra</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="course-card" data-course data-status="proximamente" data-category="web-redes" aria-labelledby="course-social-title">
+          <figure class="course-card-media">
+            <img src="../images/servicios/gestion-de-redes-sociales-para-medicos.webp" style="--course-focus: center 30%" loading="lazy" decoding="async" alt="Contenido de redes sociales diseñado para consultorios y especialistas médicos">
+          </figure>
+          <div class="course-card-body">
+            <div class="course-meta-row">
+              <span class="badge badge--soon">Próximamente</span>
+              <span class="badge badge--topic">Redes y contenido</span>
+            </div>
+            <h4 id="course-social-title">Contenido y redes sociales para médicos</h4>
+            <p class="course-summary">Cómo planear publicaciones y videos cortos a partir de las preguntas reales de consulta, mantener un ritmo sostenible y convertir atención en conversaciones con pacientes.</p>
+            <ul class="course-tags" aria-label="Temas incluidos">
+              <li>Guiones desde consulta</li>
+              <li>Instagram y TikTok</li>
+              <li>Calendario realista</li>
+            </ul>
+            <div class="course-card-foot">
+              <span class="course-format-note">En línea · Práctico</span>
+              <button class="btn-outline" type="button" data-waitlist-course="Contenido y redes sociales para médicos">Avísame cuando abra</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="catalog-empty" id="catalog-empty" hidden>No hay cursos en esta categoría todavía. Escríbenos abajo qué tema te gustaría ver primero.</p>
+    </section>
+
+    <section class="method" id="como-funcionan" aria-labelledby="method-title">
+      <div class="shell">
+        <header class="method-intro">
+          <p class="section-label">Cómo funcionan</p>
+          <h2 class="section-title" id="method-title">Formación hecha para la agenda de un consultorio</h2>
+          <p class="section-lead">Sin teoría de relleno ni plantillas genéricas de otras industrias. Todo está enfocado en cómo busca, compara y agenda un paciente hoy.</p>
+        </header>
+
+        <div class="method-layout">
+          <div class="method-media">
+            <figure class="method-photo method-photo--main">
+              <img src="../images/fotos/medico-usando-tableta-digital.webp" loading="lazy" decoding="async" alt="Médico revisando su estrategia digital en una tableta dentro del consultorio">
+            </figure>
+            <div class="method-media-row">
+              <figure class="method-photo method-photo--sub">
+                <img src="../images/fotos/diseno-web-en-celular-y-bocetos-800.webp" loading="lazy" decoding="async" alt="Revisión práctica de un sitio web médico y plan de acción en celular y bocetos">
+              </figure>
+              <div class="method-highlight">
+                <strong>100% práctico</strong>
+                <p>Trabajamos sobre tu especialidad, tu ciudad y tus canales reales desde la primera sesión.</p>
+              </div>
+            </div>
+          </div>
+
+          <ol class="method-steps" role="list">
+            <li class="method-step">
+              <span class="method-index" aria-hidden="true">01</span>
+              <div class="method-step-body">
+                <p class="method-tag">Aplicado a tu especialidad</p>
+                <h3>Trabajamos con tu caso real</h3>
+                <p>Analizamos cómo buscan los pacientes tu especialidad en tu ciudad, qué tienes publicado hoy y dónde se están perdiendo solicitudes de cita.</p>
+              </div>
+            </li>
+            <li class="method-step">
+              <span class="method-index" aria-hidden="true">02</span>
+              <div class="method-step-body">
+                <p class="method-tag">Lenguaje directo</p>
+                <h3>Sin jerga técnica innecesaria</h3>
+                <p>Explicamos siglas como SEO, AEO o analítica con claridad. Si tienes a alguien que maneja tu sitio o redes, puede acompañarte para implementar más rápido.</p>
+              </div>
+            </li>
+            <li class="method-step">
+              <span class="method-index" aria-hidden="true">03</span>
+              <div class="method-step-body">
+                <p class="method-tag">Prioridades claras</p>
+                <h3>Sales con un plan ejecutable</h3>
+                <p>Cada programa cierra con pasos concretos en orden de impacto, para que sepas qué hacer primero tú, qué delegar a tu equipo y cómo medir avances.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="compare-band">
+          <div>
+            <h3>¿Prefieres aprenderlo o delegar la ejecución completa?</h3>
+            <p>Los cursos son ideales si quieres entender la estrategia y aplicarla tú o con tu equipo. Si prefieres que nuestro equipo diseñe, posicione y opere tus canales por ti, conoce los servicios de la agencia.</p>
+          </div>
+          <div class="compare-actions">
+            <a class="btn-outline" href="https://activomedical.com/#servicios">
+              Ver servicios de agencia
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cases" id="casos" aria-labelledby="cases-title">
+      <div class="shell">
+        <header class="cases-intro">
+          <div>
+            <h2 id="cases-title">Casos de éxito</h2>
+            <p>Lo que enseñamos en nuestros cursos es exactamente lo mismo que aplicamos con nuestros clientes en distintas especialidades y mercados.</p>
+          </div>
+          <div class="cases-arrows" hidden>
+            <button type="button" data-cases-step="-1" aria-controls="cases-track" aria-label="Casos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+            <button type="button" data-cases-step="1" aria-controls="cases-track" aria-label="Más casos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </div>
+        </header>
+        <div class="cases-track" id="cases-track" role="group" aria-label="Casos de éxito" tabindex="0">
+          <article class="case-card" aria-labelledby="case-sofia-title">
+            <figure class="case-media">
+              <img class="case-visual" src="../images/casos/dra-sofia-rincon-cirujana-plastica-tijuana.webp" alt="La Dra. Sofía Rincón operando en quirófano" width="975" height="1300" style="--case-focus: 45% 35%" loading="lazy" decoding="async">
+              <figcaption class="case-credit">Foto cortesía de la Dra. Sofía Rincón</figcaption>
+            </figure>
+            <div class="case-copy">
+              <p class="case-location">Cirugía plástica · Tijuana</p>
+              <h3 id="case-sofia-title">Dra. Sofía Rincón</h3>
+              <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>AEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+              <p>Su sitio no generaba solicitudes. Lanzamos uno nuevo, bilingüe y pensado para Google y para la IA. En su primer mes programó tres cirugías mayores, y hoy casi la mitad de sus contactos llega desde ChatGPT y otros asistentes de IA.</p>
+              <p class="case-metric"><strong>+323%</strong> <span>visitas desde asistentes de IA · sep → nov 2026</span></p>
+            </div>
+          </article>
+          <article class="case-card" aria-labelledby="case-cisneros-title">
+            <figure class="case-media">
+              <img class="case-visual" src="../images/casos/dr-francisco-cisneros-ortopedista-tijuana.webp" alt="El Dr. Francisco Cisneros operando en quirófano" width="1200" height="800" style="--case-focus: 40% 40%" loading="lazy" decoding="async">
+              <figcaption class="case-credit">Foto cortesía del Dr. Francisco Cisneros</figcaption>
+            </figure>
+            <div class="case-copy">
+              <p class="case-location">Ortopedia y columna · Tijuana y Guadalajara</p>
+              <h3 id="case-cisneros-title">Dr. Francisco Cisneros</h3>
+              <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+              <p>Para una práctica que ya operaba en Tijuana, rehicimos su sitio, lo posicionamos en búsquedas locales y lanzamos campañas de Google Ads para llegar a pacientes en Tijuana, Guadalajara y Zapopan. Hoy recibe 300% más consultas al día que antes.</p>
+              <p class="case-metric"><strong>+300%</strong> <span>consultas al día</span></p>
+            </div>
+          </article>
+          <article class="case-card" aria-labelledby="case-clarity-title">
+            <figure class="case-media">
+              <img class="case-visual" src="../images/casos/clarity-eye-clinic-oftalmologo-tijuana.webp" alt="Oftalmólogo de Clarity Eye Clinic revisando a una paciente" width="2400" height="1350" style="--case-focus: 28% 50%" loading="lazy" decoding="async">
+              <figcaption class="case-credit">Foto cortesía de Clarity Eye Clinic</figcaption>
+            </figure>
+            <div class="case-copy">
+              <p class="case-location">Oftalmología · Tijuana</p>
+              <h3 id="case-clarity-title">Clarity Eye Clinic</h3>
+              <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+              <p>Tomamos su sitio y sus campañas de Google Ads en noviembre de 2026. Rehicimos las campañas por servicio (oftalmología, cataratas y cirugía refractiva) y conectamos la medición de WhatsApp y llamadas. En 20 días, sus contactos diarios crecieron 1,079%.</p>
+              <p class="case-metric"><strong>+1,079%</strong> <span>contactos por día en 20 días · nov 2026</span></p>
+            </div>
+          </article>
+          <article class="case-card" aria-labelledby="case-romario-title">
+            <figure class="case-media">
+              <img class="case-visual" src="../images/casos/dr-romario-perea-traumatologo-tijuana.webp" alt="El Dr. Romario Perea en quirófano" width="2200" height="1467" style="--case-focus: 45% 40%" loading="lazy" decoding="async">
+              <figcaption class="case-credit">Foto cortesía del Dr. Romario Perea</figcaption>
+            </figure>
+            <div class="case-copy">
+              <p class="case-location">Ortopedia y traumatología · Tijuana</p>
+              <h3 id="case-romario-title">Dr. Romario Perea</h3>
+              <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+              <p>Acompañamos al Dr. Perea desde el inicio de su práctica: lanzamos su sitio y sus campañas de Google Ads en junio de 2026. Seis meses después recibe 200% más consultas por semana que al empezar.</p>
+              <p class="case-metric"><strong>+200%</strong> <span>consultas por semana · jun → nov 2026</span></p>
+            </div>
+          </article>
+          <article class="case-card" aria-labelledby="case-columna-title">
+            <figure class="case-media">
+              <img class="case-visual" src="../images/casos/doctor-de-columna-cirujano-de-columna-tijuana.webp" alt="Especialista de Doctor de Columna en su consultorio" width="1100" height="1100" style="--case-focus: 50% 30%" loading="lazy" decoding="async">
+              <figcaption class="case-credit">Foto cortesía de Doctor de Columna</figcaption>
+            </figure>
+            <div class="case-copy">
+              <p class="case-location">Cirugía de columna · Tijuana</p>
+              <h3 id="case-columna-title">Doctor de Columna</h3>
+              <ul class="case-services" aria-label="Servicios"><li>SEO</li><li>Diseño web</li><li>Google Ads</li></ul>
+              <p>Rehicimos su sitio dedicado a la cirugía de columna y corregimos enlaces rotos, errores técnicos y vulnerabilidades. En noviembre de 2026, sus clics desde Google crecieron 240%.</p>
+              <p class="case-metric"><strong>+240%</strong> <span>clics desde Google · oct → nov 2026</span></p>
+            </div>
+          </article>
+          <article class="case-card" aria-labelledby="case-bucio-title">
+            <figure class="case-media">
+              <img class="case-visual" src="../images/casos/dr-francisco-bucio-cirujano-plastico-tijuana.webp" alt="El Dr. Francisco Bucio, cirujano plástico, en el quirófano" width="1000" height="1250" style="--case-focus: 50% 30%" loading="lazy" decoding="async">
+              <figcaption class="case-credit">Foto cortesía del Dr. Francisco Bucio</figcaption>
+            </figure>
+            <div class="case-copy">
+              <p class="case-location">Cirugía plástica · Tijuana</p>
+              <h3 id="case-bucio-title">Dr. Francisco Bucio</h3>
+              <ul class="case-services" aria-label="Servicios"><li>Diseño web</li><li>SEO</li><li>AEO</li><li>Logo e identidad de marca</li></ul>
+              <p>Diseñamos su logo y su identidad de marca, y con ellos un sitio pensado para que Google y la IA lo recomienden a quien busca un cirujano plástico en Tijuana.</p>
+            </div>
+          </article>
+          <article class="case-card" aria-labelledby="case-grandview-title">
+            <figure class="case-media">
+              <img class="case-visual" src="../images/casos/grandview-health-partners-quiropractico-chicago.webp" alt="Quiropráctico ajustando la espalda de una paciente" width="2000" height="1334" style="--case-focus: 50% 45%" loading="lazy" decoding="async">
+              <figcaption class="case-credit">Imagen ilustrativa</figcaption>
+            </figure>
+            <div class="case-copy">
+              <p class="case-location">Quiropráctica · Chicago, Estados Unidos</p>
+              <h3 id="case-grandview-title">Grandview Health Partners</h3>
+              <ul class="case-services" aria-label="Servicios"><li>Diseño web</li><li>Google Ads</li></ul>
+              <p>Rediseñamos el sitio de la clínica para facilitar las solicitudes de cita y lo acompañamos con campañas de Google Ads para pacientes que buscan atención en inglés y español.</p>
+            </div>
+          </article>
+          <article class="case-card" aria-labelledby="case-doctoresymas-title">
+            <figure class="case-media">
+              <img class="case-visual" src="../images/casos/doctores-y-mas-quiropractico-chicago.webp" alt="Quiropráctico atendiendo a un paciente en Doctores y Más" width="1920" height="1280" style="--case-focus: 35% 40%" loading="lazy" decoding="async">
+              <figcaption class="case-credit">Imagen ilustrativa</figcaption>
+            </figure>
+            <div class="case-copy">
+              <p class="case-location">Quiropráctica · Chicago, Estados Unidos</p>
+              <h3 id="case-doctoresymas-title">Doctores y Más</h3>
+              <ul class="case-services" aria-label="Servicios"><li>Diseño web</li></ul>
+              <p>Diseñamos el sitio de esta clínica quiropráctica de Chicago que atiende a sus pacientes en español.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="nosotros" aria-label="Sobre nosotros">
+      <div class="about-window shell">
+        <div class="about-slides">
+          <div class="about-slide" id="about-agency" aria-labelledby="about-title">
+            <figure class="about-photo">
+              <img src="visibilidad-ia-para-medicos/cirujana.webp" width="2000" height="1213" loading="lazy" decoding="async" alt="Cirujana con gorro, cubrebocas y lentes durante una cirugía">
+            </figure>
+            <div class="about-copy">
+              <p class="about-label">Sobre nosotros</p>
+              <h2 id="about-title" tabindex="-1">Activo Medical, marketing digital para médicos</h2>
+              <p>Somos una agencia de marketing digital especializada en médicos, dentistas y clínicas privadas. Hacemos que los pacientes te encuentren en Google, en Google Maps y en asistentes de IA como ChatGPT. En nuestros cursos te compartimos lo mismo que aplicamos todos los días con nuestros clientes.</p>
+              <dl class="about-facts">
+                <div>
+                  <dt>Para quién trabajamos</dt>
+                  <dd>Médicos especialistas, dentistas y clínicas privadas.</dd>
+                </div>
+                <div>
+                  <dt>Qué hacemos</dt>
+                  <dd>Páginas web para médicos.</dd>
+                  <dd>SEO y AEO para Google y la IA.</dd>
+                  <dd>Google Ads y Perfil de Empresa en Google.</dd>
+                </div>
+              </dl>
+              <button class="about-switch" type="button" data-about-go="about-joshua" aria-controls="about-joshua">
+                ¿Quién imparte los cursos?
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="about-slide" id="about-joshua" aria-labelledby="joshua-title" inert>
+            <figure class="about-photo about-photo-portrait">
+              <img src="../images/fotos/joshua-ramirez-especialista-marketing-medico.webp" width="680" height="680" loading="lazy" decoding="async" alt="Retrato de Joshua Ramírez">
+            </figure>
+            <div class="about-copy">
+              <p class="about-label">Quién imparte los cursos</p>
+              <h2 id="joshua-title" tabindex="-1">Sobre Joshua Ramírez</h2>
+              <p>Soy Joshua Ramírez, fundador de Activo Medical, y dirijo la estrategia de SEO, AEO y adquisición digital de la agencia, con más de 8 años en el sector salud y una base sólida en desarrollo web y análisis de datos de negocio. En cada programa te enseño lo mismo que aplicamos con nuestros clientes para que más pacientes encuentren y agenden en su consulta.</p>
+              <dl class="about-facts">
+                <div>
+                  <dt>Experiencia</dt>
+                  <dd>Más de 10 años en marketing digital.</dd>
+                  <dd>SEO, AEO y Google Maps para médicos y clínicas.</dd>
+                  <dd>Desarrollo web y análisis de datos de negocio.</dd>
+                </div>
+                <div>
+                  <dt>Educación</dt>
+                  <dd>Maestría en Mercadotecnia.</dd>
+                  <dd>Licenciatura en Administración de Empresas.</dd>
+                  <dd>Licenciatura en Comercio Internacional.</dd>
+                </div>
+                <div class="about-certs">
+                  <dt>Certificaciones de Google</dt>
+                  <dd>Google Ads Search</dd>
+                  <dd>Google Ads Display</dd>
+                  <dd>Google Ads Video</dd>
+                  <dd>Google Ads Measurement</dd>
+                  <dd>Google Analytics</dd>
+                </div>
+              </dl>
+              <button class="about-switch" type="button" data-about-go="about-agency" aria-controls="about-agency">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+                Sobre Activo Medical
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="waitlist-section shell" id="avisame" aria-labelledby="waitlist-title">
+      <div class="waitlist-panel">
+        <svg class="panel-motif" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <symbol id="panel-a-outline" viewBox="22.8 0 101.8 118.92" overflow="visible">
+              <path d="M73.7,0 124.6,92.16 73.7,118.92 22.8,92.16Z"/>
+            </symbol>
+            <pattern id="panel-a-diagonal" width="152" height="132" patternUnits="userSpaceOnUse" patternTransform="rotate(-18) scale(.72)">
+              <g fill="none" stroke-width="2.6" stroke-linejoin="round">
+                <use href="#panel-a-outline" x="-27" width="102" height="119" stroke="#8f7cf0"/>
+                <use href="#panel-a-outline" x="49" width="102" height="119" transform="rotate(180 100 59.5)" stroke="#b5a7ff"/>
+                <use href="#panel-a-outline" x="125" width="102" height="119" stroke="#8f7cf0"/>
+              </g>
+            </pattern>
+          </defs>
+          <rect width="640" height="420" fill="url(#panel-a-diagonal)"/>
+        </svg>
+
+        <div class="waitlist-copy">
+          <p class="section-label">Próximos lanzamientos</p>
+          <h2 id="waitlist-title">¿Te interesa alguno de los próximos cursos?</h2>
+          <p>Déjanos tus datos y dinos qué tema quieres aprender primero. Te avisamos antes que al público general en cuanto abramos fechas o inscripciones.</p>
+          <ul class="waitlist-perks">
+            <li>Aviso directo por WhatsApp cuando abra el curso</li>
+            <li>Acceso anticipado y tarifa de lanzamiento</li>
+            <li>Puedes proponer un tema específico para tu especialidad</li>
+          </ul>
+        </div>
+
+        <div class="waitlist-card">
+          <form id="waitlist-form" novalidate aria-labelledby="waitlist-form-title">
+            <h3 id="waitlist-form-title">Recibir aviso de apertura</h3>
+
+            <div class="field">
+              <label for="waitlist-course">Curso o tema de interés</label>
+              <select id="waitlist-course" name="curso" required>
+                <option value="Google Ads para médicos y clínicas">Google Ads para médicos y clínicas</option>
+                <option value="Google Maps y SEO local para consultorios">Google Maps y SEO local para consultorios</option>
+                <option value="Páginas web médicas que convierten visitas en citas">Páginas web médicas que convierten visitas en citas</option>
+                <option value="Contenido y redes sociales para médicos">Contenido y redes sociales para médicos</option>
+                <option value="Otro tema de marketing médico">Otro tema (lo platicamos por WhatsApp)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="waitlist-name">Nombre</label>
+              <input id="waitlist-name" name="nombre" type="text" autocomplete="name" maxlength="100" placeholder="Ej. Dra. Ana Martínez" required>
+            </div>
+
+            <div class="field">
+              <label for="waitlist-phone">WhatsApp o teléfono</label>
+              <input id="waitlist-phone" name="telefono" type="tel" autocomplete="tel" maxlength="27" placeholder="Ej. +52 664 123 4567" required>
+            </div>
+
+            <button class="cta" type="submit">
+              Avisarme cuando abra
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </button>
+            <input class="booking-trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form-note">Solo te escribiremos sobre los cursos que elijas. Sin correos masivos.</p>
+          </form>
+
+          <div class="waitlist-done" id="waitlist-done" hidden>
+            <h3 tabindex="-1">Listo, <span id="waitlist-done-name"></span>.</h3>
+            <p>Anotamos tu interés en <strong id="waitlist-done-course"></strong>. Te avisamos por WhatsApp en cuanto abramos fechas.</p>
+            <button class="btn-outline" type="button" id="waitlist-reset">Registrar otro tema</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="faq-inner shell">
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Los cursos son en vivo o grabados?</summary>
+            <p>Actualmente el curso disponible (<a href="visibilidad-ia-para-medicos/">Visibilidad en IA para médicos</a>) se imparte en sesiones privadas 1:1 por videollamada, enfocadas en tu consultorio. Los próximos cursos indicarán en su ficha si son 1:1, taller en vivo en grupo reducido o formato a tu ritmo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Necesito saber de marketing o tecnología para tomarlos?</summary>
+            <p>No. Explicamos cada paso en lenguaje claro y con ejemplos de tu especialidad. Si tienes a alguien en tu equipo que lleva tu sitio web o tus redes sociales, puede acompañarte para aprovecharlo todavía más.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Sirven para clínicas o solo para médicos independientes?</summary>
+            <p>Sirven para ambos. En una clínica revisamos tanto la presencia de la clínica como la visibilidad individual de sus especialistas y tratamientos prioritarios.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo tomar los cursos si estoy fuera de México?</summary>
+            <p>Sí. Todos los cursos se imparten en línea y en español, para médicos y clínicas de México, Estados Unidos, Latinoamérica y España.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué diferencia hay entre tomar un curso y contratar a Activo Medical?</summary>
+            <p>En un curso aprendes el criterio y sales con un plan claro para aplicarlo tú o dirigir a tu equipo. Si prefieres delegar el diseño web, el SEO/AEO o las campañas de anuncios por completo, puedes conocer nuestros <a href="https://activomedical.com/#servicios">servicios de agencia</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="footer-motif" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="footer-a-outline" viewBox="22.8 0 101.8 118.92" overflow="visible">
+          <path d="M73.7,0 124.6,92.16 73.7,118.92 22.8,92.16Z"/>
+        </symbol>
+        <pattern id="footer-a-diagonal" width="152" height="132" patternUnits="userSpaceOnUse" patternTransform="rotate(-18) scale(.72)">
+          <g fill="none" stroke-width="2.6" stroke-linejoin="round">
+            <use href="#footer-a-outline" x="-27" width="102" height="119" stroke="#8f7cf0"/>
+            <use href="#footer-a-outline" x="49" width="102" height="119" transform="rotate(180 100 59.5)" stroke="#b5a7ff"/>
+            <use href="#footer-a-outline" x="125" width="102" height="119" stroke="#8f7cf0"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="640" height="420" fill="url(#footer-a-diagonal)"/>
+    </svg>
+    <div class="shell">
+      <div class="footer-layout">
+        <div class="footer-brand">
+          <a href="https://activomedical.com/" aria-label="Activo Medical Marketing, inicio">
+            <img src="../images/marca/activo-medical-marketing-white.svg" alt="" width="142" height="52" loading="lazy">
+          </a>
+          <p>Marketing digital y formación práctica para médicos, dentistas y clínicas.</p>
+        </div>
+        <nav aria-label="Cursos de Activo Medical">
+          <h2>Cursos</h2>
+          <ul>
+            <li><a href="visibilidad-ia-para-medicos/">Visibilidad en IA para médicos</a></li>
+            <li><a href="#cursos">Catálogo completo</a></li>
+            <li><a href="#como-funcionan">Cómo funcionan</a></li>
+            <li><a href="#avisame">Lista de espera</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Servicios de Activo Medical">
+          <h2>Agencia</h2>
+          <ul>
+            <li><a href="https://activomedical.com/seo-aeo-para-medicos/">SEO y AEO</a></li>
+            <li><a href="https://activomedical.com/google-ads-para-medicos/">Google Ads para médicos</a></li>
+            <li><a href="https://activomedical.com/paginas-web-para-medicos/">Páginas web para médicos</a></li>
+            <li><a href="https://activomedical.com/blog/">Blog</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Contacto y ubicaciones">
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="https://activomedical.com/#contacto">Solicitar asesoría</a></li>
+            <li><a href="tel:+526644159650">+52 664 415 9650</a></li>
+            <li><a href="tel:+526647149135">+52 664 714 9135</a></li>
+            <li class="footer-hours">Lun a vie 8:00–18:00<br> Sáb 8:00–15:00 <span>(hora de Tijuana)</span></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2026 Activo Medical Marketing</small>
+        <nav aria-label="Legal">
+          <a href="https://activomedical.com/politica-de-privacidad/">Privacidad</a>
+          <a href="https://activomedical.com/terminos-de-uso/">Términos de uso</a>
+          <a href="https://activomedical.com/">activomedical.com</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Course catalog filter pills
+    const filterButtons = [...document.querySelectorAll('[data-filter]')];
+    const courseItems = [...document.querySelectorAll('[data-course]')];
+    const upcomingHeading = document.getElementById('proximos-heading');
+    const emptyState = document.getElementById('catalog-empty');
+
+    const applyFilter = (filter) => {
+      filterButtons.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter)));
+      let visibleTotal = 0;
+      let visibleUpcoming = 0;
+
+      courseItems.forEach((item) => {
+        const matches =
+          filter === 'all' ||
+          item.dataset.status === filter ||
+          item.dataset.category === filter;
+        item.hidden = !matches;
+        if (matches) {
+          visibleTotal += 1;
+          if (item.dataset.status === 'proximamente') visibleUpcoming += 1;
+        }
+      });
+
+      if (upcomingHeading) upcomingHeading.hidden = visibleUpcoming === 0;
+      if (emptyState) emptyState.hidden = visibleTotal > 0;
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    // "Avísame cuando abra" buttons pre-select the course in the waitlist form and scroll smoothly
+    const waitlistForm = document.getElementById('waitlist-form');
+    const waitlistDone = document.getElementById('waitlist-done');
+    const waitlistCourse = document.getElementById('waitlist-course');
+    const waitlistName = document.getElementById('waitlist-name');
+    const waitlistPhone = document.getElementById('waitlist-phone');
+    const waitlistReset = document.getElementById('waitlist-reset');
+
+    document.querySelectorAll('[data-waitlist-course]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const targetCourse = button.dataset.waitlistCourse;
+        if (waitlistDone && !waitlistDone.hidden) {
+          waitlistDone.hidden = true;
+          waitlistForm.hidden = false;
+        }
+        if (waitlistCourse && [...waitlistCourse.options].some((o) => o.value === targetCourse)) {
+          waitlistCourse.value = targetCourse;
+        }
+        document.getElementById('avisame').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => waitlistName.focus({ preventScroll: true }), 400);
+      });
+    });
+
+    // Waitlist Formspree submission (same endpoint pattern as curso-ia-para-medicos)
+    const FORMSPREE_FORM = 'https://formspree.io/f/xzdkodev';
+    const waitlistSubmit = waitlistForm.querySelector('button[type="submit"]');
+
+    waitlistForm.addEventListener('input', ({ target }) => target.setCustomValidity(''));
+    waitlistForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = waitlistName.value.trim();
+      const phone = waitlistPhone.value.trim().replace(/[\s().-]/g, '');
+      const course = waitlistCourse.value;
+
+      waitlistName.setCustomValidity(name ? '' : 'Escribe tu nombre.');
+      waitlistPhone.setCustomValidity(/^\+?\d{7,15}$/.test(phone) ? '' : 'Escribe un número de teléfono válido. Puedes incluir la lada con +.');
+      if (!waitlistForm.reportValidity()) return;
+
+      waitlistSubmit.disabled = true;
+      const originalLabel = waitlistSubmit.firstChild.textContent;
+      waitlistSubmit.firstChild.textContent = 'Enviando… ';
+
+      const lead = {
+        Nombre: name,
+        Telefono: phone,
+        Motivo: `Lista de espera · ${course}`,
+        Pagina: location.href,
+        _gotcha: waitlistForm.elements._gotcha.value,
+        _subject: `Lista de espera curso (${course}): ${name.replace(/[\r\n]+/g, ' ')}`,
+      };
+
+      try {
+        await Promise.race([
+          fetch(FORMSPREE_FORM, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(lead),
+            keepalive: true,
+          }),
+          new Promise((resolve) => setTimeout(resolve, 4000)),
+        ]);
+      } catch {
+        // Still confirm cleanly if previewed offline.
+      }
+
+      waitlistSubmit.disabled = false;
+      waitlistSubmit.firstChild.textContent = originalLabel;
+      document.getElementById('waitlist-done-name').textContent = name;
+      document.getElementById('waitlist-done-course').textContent = course;
+      waitlistForm.hidden = true;
+      waitlistDone.hidden = false;
+      waitlistDone.querySelector('h3').focus({ preventScroll: true });
+    });
+
+    waitlistReset.addEventListener('click', () => {
+      waitlistForm.reset();
+      waitlistDone.hidden = true;
+      waitlistForm.hidden = false;
+      waitlistCourse.focus();
+    });
+
+    // "Sobre nosotros": slide between the Activo Medical slide and the instructor's slide
+    const aboutTrack = document.querySelector('.about-slides');
+    document.querySelectorAll('[data-about-go]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const from = button.closest('.about-slide');
+        const to = document.getElementById(button.dataset.aboutGo);
+        aboutTrack.classList.toggle('is-second', to.id === 'about-joshua');
+        from.inert = true;
+        to.inert = false;
+        to.querySelector('h2').focus({ preventScroll: true });
+        const section = to.closest('.about');
+        if (section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+    });
+
+    // Case studies: arrows scroll the track one card at a time
+    const casesTrack = document.getElementById('cases-track');
+    const casesArrows = document.querySelector('.cases-arrows');
+    if (casesTrack && casesArrows) {
+      const [prevCase, nextCase] = casesArrows.querySelectorAll('button');
+      const syncCaseArrows = () => {
+        const max = casesTrack.scrollWidth - casesTrack.clientWidth;
+        casesArrows.hidden = max < 2;
+        prevCase.disabled = casesTrack.scrollLeft < 2;
+        nextCase.disabled = casesTrack.scrollLeft > max - 2;
+      };
+      casesArrows.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-cases-step]');
+        if (!button) return;
+        const card = casesTrack.querySelector('.case-card');
+        const step = card.offsetWidth + parseFloat(getComputedStyle(casesTrack).columnGap);
+        casesTrack.scrollBy({ left: step * Number(button.dataset.casesStep) });
+      });
+      casesTrack.addEventListener('scroll', syncCaseArrows, { passive: true });
+      new ResizeObserver(syncCaseArrows).observe(casesTrack);
+    }
+
+    // Sticky masthead backdrop on scroll
+    const masthead = document.querySelector('.masthead');
+    if (masthead) {
+      const syncMasthead = () => masthead.classList.toggle('is-scrolled', window.scrollY > 24);
+      syncMasthead();
+      window.addEventListener('scroll', syncMasthead, { passive: true });
+    }
+  </script>
+</body>
+</html>

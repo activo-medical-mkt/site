@@ -230,13 +230,13 @@
   <link rel="preload" href="../fonts/ActivoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/ActivoSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/ActivoSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/main.css?v=95">
+  <link rel="stylesheet" href="../css/main.css?v=97">
   <!-- Cookie notice: same library and setup as drasofiarincon.com (see js/cookie-consent.js).
        Its stylesheet loads without blocking; the brand overrides in main.css use "html #cc-main" so they still win. -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.css" media="print" onload="this.media='all'">
-  <script src="../js/main.js?v=45" defer></script>
+  <script src="../js/main.js?v=49" defer></script>
   <script src="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@v3.0.1/dist/cookieconsent.umd.js" defer></script>
-  <script src="../js/cookie-consent.js?v=4" defer></script>
+  <script src="../js/cookie-consent.js?v=5" defer></script>
   <!-- /shared:head -->
   <link rel="stylesheet" href="../css/service-hero.css?v=22">
   <script src="../js/service-portfolio.js?v=1" defer></script>
@@ -446,7 +446,15 @@
         </div>
         <!-- /nav:ubicaciones -->
         <a href="#casos">Casos de éxito</a>
-        <a href="../blog/">Blog</a>
+        <div class="nav-group">
+          <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-recursos">Recursos</button>
+          <div class="nav-mega nav-mega--compact" id="nav-recursos">
+            <ul role="list">
+              <li><a class="nav-mega-feature" href="../blog/"><svg class="nav-mega-icon" width="24" height="24" aria-hidden="true"><use href="../images/iconos/menu-sprite.svg?v=2#icon-book-open"/></svg><span><strong>Blog</strong><small>Artículos y guías de marketing digital para médicos.</small></span></a></li>
+              <li><a class="nav-mega-feature" href="../cursos/"><svg class="nav-mega-icon" width="24" height="24" aria-hidden="true"><use href="../images/iconos/menu-sprite.svg?v=2#icon-graduation-cap"/></svg><span><strong>Cursos de marketing médico</strong><small>Formación práctica en SEO, IA y captación de pacientes.</small></span></a></li>
+            </ul>
+          </div>
+        </div>
         <div class="nav-ctas">
           <a class="nav-cta" href="#contacto" aria-haspopup="dialog" aria-controls="wa-panel" data-wa-open="mobile_menu">Contáctanos</a>
           <button class="nav-cta nav-cta--ghost" type="button" aria-haspopup="dialog" data-lead-practice="">Auditoría sin costo</button>

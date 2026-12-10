@@ -172,8 +172,11 @@ html:has(.hero--icons) .masthead:not(.is-stuck, :has(.menu-toggle[aria-expanded=
 .preview-nav a { text-decoration: none; }
 .preview-nav a:hover { color: var(--indigo); }
 
-/* Header dropdowns ("Servicios", "Ubicaciones"). Open on hover (desktop pointer) or on click; inline in the phone menu. */
+/* Header dropdowns ("Servicios", "Ubicaciones", "Recursos"). Open on hover (desktop pointer) or on click; inline in the phone menu. */
 .nav-group { position: relative; }
+.nav-group .nav-group-toggle { position: relative; }
+/* Keeps the panel open while the pointer crosses the gap below the button. */
+.nav-group .nav-group-toggle::before { content: ""; position: absolute; inset: 100% -1.5rem auto; height: 1.6rem; }
 
 .nav-group-toggle {
   display: inline-flex;
@@ -205,10 +208,6 @@ html:has(.hero--icons) .masthead:not(.is-stuck, :has(.menu-toggle[aria-expanded=
 /* "Servicios" mega menu (written by scripts/build-nav.py): a panel as wide as the header row,
    with the services that have a page, the full catalog and the specialty pages. */
 .nav-group--mega { position: static; }
-.nav-group--mega .nav-group-toggle { position: relative; }
-
-/* Keeps the panel open while the pointer crosses the gap below the button. */
-.nav-group--mega .nav-group-toggle::before { content: ""; position: absolute; inset: 100% -1.5rem auto; height: 1.6rem; }
 
 .nav-mega {
   position: absolute;
@@ -231,10 +230,10 @@ html:has(.hero--icons) .masthead:not(.is-stuck, :has(.menu-toggle[aria-expanded=
   font-weight: 500;
 }
 
-.nav-group--mega .nav-group-toggle[aria-expanded="true"] + .nav-mega { display: grid; }
+.nav-group .nav-group-toggle[aria-expanded="true"] + .nav-mega { display: grid; }
 
 @media (hover: hover) and (min-width: 768px) {
-  .nav-group--mega:hover .nav-mega { display: grid; }
+  .nav-group:hover .nav-mega { display: grid; }
 }
 
 .nav-mega ul { margin: 0; padding: 0; list-style: none; }
@@ -343,6 +342,15 @@ html:has(.hero--icons) .masthead:not(.is-stuck, :has(.menu-toggle[aria-expanded=
   .nav-mega-side > :not(.nav-mega-card) { grid-column: 1; }
   .nav-mega-card { grid-column: 2; grid-row: 1 / span 3; align-self: start; margin-top: 0; }
 }
+
+/* "Recursos": compact dropdown anchored under its toggle, sharing the same visual style as the mega menus. */
+.nav-mega.nav-mega--compact {
+  top: calc(100% + .9rem);
+  width: min(360px, calc(100vw - 2rem));
+  grid-template-columns: minmax(0, 1fr);
+  padding: .65rem;
+}
+.nav-mega--compact ul { display: grid; gap: .2rem; }
 
 /* "Ubicaciones": a tab per country on top; below, that country's cities and pages, and the map card at the side.
    México has its city pages; the other countries share one panel (js/main.js writes in that country's two cities). */
@@ -530,6 +538,12 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   transform-origin: 50% 50% -.3em;
   backface-visibility: hidden;
 }
+/* On its own line (the English home, at every width): centered, like on phones. */
+.hero h1 .hero-rotator--own-line {
+  display: grid;
+  margin-inline: auto;
+}
+.hero h1 .hero-rotator--own-line .hero-word { justify-self: center; }
 .hero-word.is-leaving { animation: word-out .6s cubic-bezier(.55, 0, .45, 1) forwards; }
 .hero-word.is-entering { animation: word-in .6s cubic-bezier(.55, 0, .45, 1) forwards; }
 @keyframes word-out { to { opacity: 0; transform: translateY(-.45em) rotateX(80deg); } }
@@ -1365,9 +1379,10 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
 
   /* In the phone menu the mega menu is one column inside the "Servicios" toggle. */
   .preview-nav { width: min(22rem, calc(100vw - 2rem)); }
-  .nav-group--mega .nav-group-toggle::before { display: none; }
+  .nav-group .nav-group-toggle::before { display: none; }
 
-  .nav-mega {
+  .nav-mega,
+  .nav-mega.nav-mega--compact {
     position: static;
     width: auto;
     translate: none;

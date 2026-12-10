@@ -30,6 +30,9 @@
     if (button) button.classList.add('is-visible');
   }
 
+  // English pages (/en/) set <html lang="en">.
+  var EN = document.documentElement.lang.indexOf('en') === 0;
+
   function init() {
     if (typeof CookieConsent === 'undefined') return;
 
@@ -57,7 +60,7 @@
         }
       },
       language: {
-        default: 'es',
+        default: EN ? 'en' : 'es',
         translations: {
           es: {
             consentModal: {
@@ -90,6 +93,38 @@
                 }
               ]
             }
+          },
+          en: {
+            consentModal: {
+              title: 'Your privacy',
+              description: 'We use cookies to make the site work, measure visits and measure the results of our ads. You can turn them off in Settings. See our <a href="/politica-de-privacidad/" hreflang="es">privacy policy</a> (in Spanish).',
+              acceptAllBtn: 'Accept',
+              showPreferencesBtn: 'Settings'
+            },
+            preferencesModal: {
+              title: 'Cookie preferences',
+              acceptAllBtn: 'Accept all',
+              acceptNecessaryBtn: 'Necessary only',
+              savePreferencesBtn: 'Save preferences',
+              closeIconLabel: 'Close',
+              sections: [
+                {
+                  title: 'Necessary cookies',
+                  description: 'They let you browse the site, remember your privacy choice and help the site work properly. They cannot be turned off.',
+                  linkedCategory: 'necessary'
+                },
+                {
+                  title: 'Analytics cookies',
+                  description: 'They help us understand, in aggregate, how the site is used (Google Analytics and Microsoft Clarity) so we can measure and improve it.',
+                  linkedCategory: 'analytics'
+                },
+                {
+                  title: 'Advertising cookies',
+                  description: 'They let us measure the results of our Google and Meta campaigns, such as whether an ad led to an inquiry, and show our ads on Facebook and Instagram to people who already visited the site.',
+                  linkedCategory: 'ads'
+                }
+              ]
+            }
           }
         }
       },
@@ -101,7 +136,7 @@
         var close = document.createElement('button');
         close.type = 'button';
         close.className = 'cc-close-x';
-        close.setAttribute('aria-label', 'Cerrar');
+        close.setAttribute('aria-label', EN ? 'Close' : 'Cerrar');
         close.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
         close.addEventListener('click', function () {
           CookieConsent.acceptCategory(navigator.globalPrivacyControl ? ['analytics'] : ['analytics', 'ads']);
@@ -131,8 +166,8 @@
       var button = document.createElement('button');
       button.id = 'cc-floating-btn';
       button.type = 'button';
-      button.setAttribute('aria-label', 'Preferencias de cookies');
-      button.title = 'Preferencias de cookies';
+      button.setAttribute('aria-label', EN ? 'Cookie preferences' : 'Preferencias de cookies');
+      button.title = EN ? 'Cookie preferences' : 'Preferencias de cookies';
       button.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>';
       button.addEventListener('click', function () { CookieConsent.showPreferences(); });
       document.body.appendChild(button);

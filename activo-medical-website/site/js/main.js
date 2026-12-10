@@ -1,6 +1,9 @@
 // Site root (the folder above js/), so pages in subfolders build the same asset URLs.
 const SITE_ROOT = new URL('../', document.currentScript.src);
 const asset = (path) => new URL(path, SITE_ROOT).href;
+// English pages (/en/) set <html lang="en">. tr() picks the text for the page's language.
+const EN = document.documentElement.lang.startsWith('en');
+const tr = (es, en) => (EN ? en : es);
 
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.preview-nav');
@@ -82,7 +85,7 @@ document.querySelectorAll('.nav-group').forEach((group) => {
     back.type = 'button';
     back.className = 'nav-back';
     back.textContent = toggle.textContent.trim();
-    back.setAttribute('aria-label', `Volver al menú (${back.textContent})`);
+    back.setAttribute('aria-label', tr(`Volver al menú (${back.textContent})`, `Back to menu (${back.textContent})`));
     back.addEventListener('click', () => { setOpen(false); toggle.focus({ preventScroll: true }); });
     mega.prepend(back);
   }
@@ -178,7 +181,42 @@ const status = document.querySelector('.form-status');
 const listbox = document.getElementById('practice-options');
 
 // Suggestions for the practice field. Text after "|" is extra search words, not shown.
-const PRACTICE_GROUPS = [
+const PRACTICE_GROUPS_EN = [
+  ['Private practice', [
+    'Primary care|general practitioner family medicine', 'Internal medicine|internist',
+    'Pediatrics|pediatrician children', 'OB/GYN|obstetrics gynecology pregnancy',
+    'General surgery|surgeon', 'Plastic and cosmetic surgery|plastic surgeon',
+    'Bariatric surgery|weight loss gastric sleeve bypass', 'Orthopedics|orthopedic surgeon sports',
+    'Spine surgery|back neck', 'Sports medicine',
+    'Cardiology|cardiologist heart', 'Vascular surgery|varicose veins',
+    'Neurology|neurologist', 'Neurosurgery|neurosurgeon', 'Ophthalmology|ophthalmologist eye cataract lasik',
+    'ENT|otolaryngology ear nose throat', 'Dermatology|dermatologist skin',
+    'Urology|urologist', 'Gastroenterology|gastroenterologist', 'Colorectal surgery|proctology',
+    'Endocrinology|endocrinologist diabetes thyroid', 'Nephrology|nephrologist kidney',
+    'Pulmonology|pulmonologist lung', 'Oncology|oncologist cancer', 'Hematology|hematologist',
+    'Rheumatology|rheumatologist', 'Allergy and immunology|allergist',
+    'Infectious disease', 'Geriatrics|elderly',
+    'Pain management|anesthesiology', 'Oral and maxillofacial surgery',
+    'Fertility and reproductive medicine|ivf', 'Aesthetic medicine|botox fillers',
+    'Regenerative medicine|stem cells', 'Physical medicine and rehabilitation|physiatry',
+    'Psychiatry|psychiatrist', 'Psychology|psychologist therapy', 'Nutrition|dietitian',
+    'Physical therapy|physiotherapy', 'General dentistry|dentist', 'Orthodontics|orthodontist braces',
+    'Endodontics|endodontist root canal', 'Periodontics|periodontist', 'Dental implants|implantologist',
+    'Pediatric dentistry|kids dentist', 'Prosthodontics|dentures crowns',
+    'Optometry|optometrist glasses', 'Audiology|audiologist hearing', 'Podiatry|podiatrist foot',
+    'Chiropractic|chiropractor',
+  ]],
+  ['Clinics and centers', [
+    'Dental clinic|dentist', 'Plastic surgery clinic', 'Med spa|aesthetic clinic',
+    'Fertility clinic|ivf', 'Eye clinic|ophthalmology', 'Orthopedic clinic',
+    'Bariatric clinic|weight loss', 'Dermatology clinic|skin', 'Physical therapy and rehab clinic',
+    'Nutrition clinic', 'Mental health clinic|psychology psychiatry', 'Primary care clinic',
+    'Cancer center|oncology', 'Hospital', 'Medical tower or center', 'Multispecialty medical group',
+    'Clinical laboratory|lab', 'Imaging center|x-ray mri ultrasound',
+    'Medical tourism facilitator|broker', 'Urgent care',
+  ]],
+];
+const PRACTICE_GROUPS = EN ? PRACTICE_GROUPS_EN : [
   ['Práctica individual', [
     'Medicina general|medico general', 'Medicina familiar', 'Medicina interna|internista',
     'Pediatría|pediatra niños', 'Ginecología y obstetricia|ginecologo obstetra embarazo',
@@ -244,7 +282,7 @@ function setUpPracticePicker(input, listbox, onChange = () => {}, onPick = () =>
   });
   const emptyNote = document.createElement('p');
   emptyNote.className = 'practice-empty';
-  emptyNote.textContent = 'No está en la lista, pero puedes continuar con lo que escribiste.';
+  emptyNote.textContent = tr('No está en la lista, pero puedes continuar con lo que escribiste.', "It's not on the list, but you can keep what you typed.");
   listbox.append(emptyNote);
 
   let visible = [];
@@ -403,7 +441,7 @@ if (form) {
     heroPractice.close();
     const practice = input.value.trim();
     if (!practice) {
-      input.setCustomValidity('Elige o escribe tu especialidad o tipo de clínica.');
+      input.setCustomValidity(tr('Elige o escribe tu especialidad o tipo de clínica.', 'Pick or type your specialty or type of clinic.'));
       input.reportValidity();
       return;
     }
@@ -437,6 +475,11 @@ const PHONE_COUNTRIES = [
   ['uy', 'Uruguay', '+598', 8, '94 231 234'],
   ['ve', 'Venezuela', '+58', 10, '412 123 4567'],
 ].map(([code, name, dial, digits, example]) => ({ code, name, dial, digits, example }));
+if (EN) {
+  const regionName = new Intl.DisplayNames(['en'], { type: 'region' });
+  PHONE_COUNTRIES.forEach((country) => { country.name = regionName.of(country.code.toUpperCase()); });
+  PHONE_COUNTRIES.unshift(...PHONE_COUNTRIES.splice(PHONE_COUNTRIES.findIndex((country) => country.code === 'us'), 1));
+}
 
 const foldText = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -487,7 +530,7 @@ function setUpPhoneField(group) {
     dialText.textContent = country.dial;
     dialInput.value = country.dial;
     input.placeholder = country.example;
-    button.setAttribute('aria-label', `Lada: ${country.name} ${country.dial}`);
+    button.setAttribute('aria-label', `${tr('Lada', 'Country code')}: ${country.name} ${country.dial}`);
     options.forEach((option, index) => option.setAttribute('aria-selected', String(PHONE_COUNTRIES[index] === country)));
   };
 
@@ -566,7 +609,7 @@ function setUpPhoneField(group) {
   return {
     input,
     isValid: () => input.value.replace(/\D/g, '').length >= current.digits,
-    message: () => `Escribe tu número de ${current.digits} dígitos, sin la lada.`,
+    message: () => tr(`Escribe tu número de ${current.digits} dígitos, sin la lada.`, `Enter your ${current.digits}-digit number, without the country code.`),
     reset: () => select(PHONE_COUNTRIES[0]),
     country: () => current,
     setCountry: (country) => select(country),
@@ -634,11 +677,13 @@ const closeChallenge = (returnFocus = true) => {
   if (returnFocus) challenge.focus({ preventScroll: true });
 };
 
+const challengeOf = (option) => option.dataset.value || option.textContent;
 const setChallenge = (value) => {
   leadForm.elements.reto.value = value;
-  challengeValue.textContent = value || 'Selecciona una opción';
+  const chosen = challengeOptions.find((option) => challengeOf(option) === value);
+  challengeValue.textContent = chosen?.textContent || tr('Selecciona una opción', 'Select an option');
   challengeValue.classList.toggle('is-placeholder', !value);
-  challengeOptions.forEach((option) => option.setAttribute('aria-selected', String(option.textContent === value)));
+  challengeOptions.forEach((option) => option.setAttribute('aria-selected', String(challengeOf(option) === value)));
   // "Otro" opens a text box for their own answer.
   const isOther = value === 'Otro';
   otherBox.hidden = !isOther;
@@ -646,7 +691,7 @@ const setChallenge = (value) => {
 };
 
 const pickChallenge = (index) => {
-  setChallenge(challengeOptions[index].textContent);
+  setChallenge(challengeOf(challengeOptions[index]));
   challenge.removeAttribute('aria-invalid');
   leadError.textContent = '';
   closeChallenge(false);
@@ -697,7 +742,7 @@ const titleList = leadDialog.querySelector('.lead-practice-options');
 
 function setLeadPractice(practice) {
   titleButton.textContent = practice;
-  titleButton.setAttribute('aria-label', `${practice}. Cambiar especialidad`);
+  titleButton.setAttribute('aria-label', `${practice}. ${tr('Cambiar especialidad', 'Change specialty')}`);
   leadForm.elements.especialidad.value = practice;
 }
 
@@ -781,9 +826,9 @@ leadDialog.addEventListener('click', (event) => {
 leadDialog.addEventListener('close', () => (leadOpener || form?.querySelector('button'))?.focus({ preventScroll: true }));
 
 const leadChecks = [
-  ['nombre', (value) => value.length >= 2, 'Escribe tu nombre o el de tu clínica.'],
+  ['nombre', (value) => value.length >= 2, tr('Escribe tu nombre o el de tu clínica.', 'Enter your name or your clinic’s name.')],
   ['telefono', () => leadPhone.isValid(), () => leadPhone.message()],
-  ['email', (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), 'Escribe un correo válido, como doctor@clinica.com.'],
+  ['email', (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value), tr('Escribe un correo válido, como doctor@clinica.com.', 'Enter a valid email, like doctor@clinic.com.')],
 ];
 
 leadForm.addEventListener('input', (event) => {
@@ -809,11 +854,11 @@ leadForm.addEventListener('submit', (event) => {
     }
   }
   if (!leadForm.elements.reto.value) {
-    showLeadValidationError(challenge, 'Elige tu principal reto.');
+    showLeadValidationError(challenge, tr('Elige tu principal reto.', 'Pick your main challenge.'));
     return;
   }
   if (leadForm.elements.reto.value === 'Otro' && otherText.value.trim().length < 3) {
-    showLeadValidationError(otherText, 'Cuéntanos brevemente cuál es tu reto.');
+    showLeadValidationError(otherText, tr('Cuéntanos brevemente cuál es tu reto.', 'Tell us briefly what your challenge is.'));
     return;
   }
   sendLead();
@@ -827,7 +872,7 @@ async function sendLead() {
   const value = (name) => String(data[name] || '').trim();
   const reto = value('reto') === 'Otro' ? `Otro: ${value('reto_otro')}` : value('reto');
   button.disabled = true;
-  button.textContent = 'Verificando…';
+  button.textContent = tr('Verificando…', 'Verifying…');
   leadError.textContent = '';
   try {
     await submitVerifiedLead('contact', button, {
@@ -843,7 +888,7 @@ async function sendLead() {
     return;
   } finally {
     button.disabled = false;
-    button.textContent = 'Enviar solicitud';
+    button.textContent = tr('Enviar solicitud', 'Send request');
   }
   track('form_submit_success', { form_id: 'popup_estrategia', form_origin: formOrigin, especialidad: value('especialidad'), reto });
   leadDialog.querySelector('.lead-name').textContent = value('nombre');
@@ -859,7 +904,7 @@ async function sendLead() {
 const IS_LIVE_SITE = /(^|\.)activomedical\.com$/.test(location.hostname);
 // Public site key from the current website's Turnstile widget.
 const TURNSTILE_SITE_KEY = '0x4AAAAAAC1hiFONSvY2jnAM';
-const TURNSTILE_ERROR = 'No pudimos completar la verificación. Intenta de nuevo.';
+const TURNSTILE_ERROR = tr('No pudimos completar la verificación. Intenta de nuevo.', "We couldn't complete the verification. Please try again.");
 let turnstileReady;
 
 function loadTurnstile() {
@@ -922,7 +967,7 @@ async function submitVerifiedLead(channel, button, fields) {
         fail();
       }
     });
-    button.textContent = 'Enviando…';
+    button.textContent = tr('Enviando…', 'Sending…');
     let response;
     try {
       response = await fetch(asset(`api/leads/${channel}`), {
@@ -932,12 +977,12 @@ async function submitVerifiedLead(channel, button, fields) {
         signal: AbortSignal.timeout(30000),
       });
     } catch {
-      throw new Error('Error de conexión. Verifica tu internet e intenta de nuevo.');
+      throw new Error(tr('Error de conexión. Verifica tu internet e intenta de nuevo.', 'Connection error. Check your internet and try again.'));
     }
     if (!response.ok) {
       const { error } = await response.json().catch(() => ({}));
       if (error === 'turnstile' || error === 'verification_unavailable') throw new Error(TURNSTILE_ERROR);
-      throw new Error('No pudimos enviar tu solicitud. Intenta de nuevo.');
+      throw new Error(tr('No pudimos enviar tu solicitud. Intenta de nuevo.', "We couldn't send your request. Please try again."));
     }
   } finally {
     clearTimeout(timeout);
@@ -955,6 +1000,12 @@ function track(event, details = {}) {
 // form_start: first time someone focuses a field in each form.
 [[form, 'hero'], [leadForm, 'popup_estrategia'], [document.querySelector('.contact-preview-form'), 'contacto']]
   .forEach(([target, id]) => target?.addEventListener('focusin', () => track('form_start', { form_id: id }), { once: true }));
+
+// Checkout clicks: the consultoría's "Reservar" buttons go to its Mercado Pago payment link.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-checkout]');
+  if (link) track('begin_checkout', { button_location: link.dataset.checkout, value: 3000, currency: 'MXN' });
+}, true);
 
 // WhatsApp clicks: verified when it's a real click after 2.5 s on the page. Links on the page open the
 // WhatsApp widget instead (see the end of this file), so only the widget's own link opens WhatsApp;
@@ -1135,7 +1186,7 @@ if (searchVideo?.dataset.poster) {
 if (searchVideo && videoToggle) {
   const syncVideoToggle = () => {
     videoToggle.classList.toggle('is-playing', !searchVideo.paused);
-    videoToggle.setAttribute('aria-label', searchVideo.paused ? 'Reproducir video' : 'Pausar video');
+    videoToggle.setAttribute('aria-label', searchVideo.paused ? tr('Reproducir video', 'Play video') : tr('Pausar video', 'Pause video'));
   };
   const playVideo = () => searchVideo.play().catch(syncVideoToggle);
   let videoObserver;
@@ -1241,6 +1292,58 @@ if (caseTrack && caseControls) {
   caseControls.hidden = false;
 }
 
+// Consultoría landing: name and WhatsApp only, sent like the WhatsApp widget (no email needed).
+const consultForm = document.querySelector('.consult-form');
+if (consultForm) {
+  const consultPhone = setUpPhoneField(consultForm.querySelector('.phone-group'));
+  const consultName = consultForm.elements.nombre;
+  const consultButton = consultForm.querySelector('.consult-form-submit');
+  const consultError = consultForm.querySelector('.consult-form-error');
+  const consultDone = consultForm.parentElement.querySelector('.consult-form-done');
+  const buttonText = consultButton.textContent;
+  consultForm.addEventListener('focusin', () => track('form_start', { form_id: 'consultoria' }), { once: true });
+  consultForm.addEventListener('input', () => {
+    consultError.textContent = '';
+    consultName.removeAttribute('aria-invalid');
+    consultPhone.input.removeAttribute('aria-invalid');
+  });
+  consultForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!event.isTrusted || consultForm.elements._gotcha.value || consultButton.disabled) return;
+    const name = consultName.value.trim();
+    const invalid = name.length < 2 ? [consultName, 'Escribe tu nombre.'] : !consultPhone.isValid() ? [consultPhone.input, consultPhone.message()] : null;
+    if (invalid) {
+      invalid[0].setAttribute('aria-invalid', 'true');
+      consultError.textContent = invalid[1];
+      invalid[0].focus();
+      return;
+    }
+    consultButton.disabled = true;
+    consultButton.textContent = 'Verificando…';
+    try {
+      await submitVerifiedLead('whatsapp', consultButton, {
+        firstname: name,
+        phone: `${consultForm.elements.lada.value} ${consultPhone.input.value.trim()}`,
+        country: consultPhone.country().name || '',
+        topic: 'Consultoría AEO 1:1 ($3,000 MXN): agendar sesión',
+        date: new Date().toLocaleString('es-MX', { timeZone: 'America/Tijuana' }),
+      });
+    } catch (error) {
+      consultError.textContent = error.message;
+      track('consult_form_error', { error_type: 'submission' });
+      return;
+    } finally {
+      consultButton.disabled = false;
+      consultButton.textContent = buttonText;
+    }
+    track('form_submit_success', { form_id: 'consultoria' });
+    consultDone.querySelector('.consult-form-name').textContent = name;
+    consultForm.hidden = true;
+    consultDone.hidden = false;
+    consultDone.querySelector('h2').focus();
+  });
+}
+
 const contactForm = document.querySelector('.contact-preview-form');
 if (contactForm) {
   const contactPhone = setUpPhoneField(contactForm.querySelector('.phone-group'));
@@ -1295,6 +1398,12 @@ if (locationsMap && 'IntersectionObserver' in window) {
     locationsMap.classList.toggle('is-on-screen', entries[entries.length - 1].isIntersecting);
   }).observe(locationsMap);
 }
+
+// The map's country names are in Spanish; English pages show these instead.
+const MAP_NAMES_EN = {
+  'España': 'Spain', 'Estados Unidos': 'United States', 'México': 'Mexico', 'Panamá': 'Panama',
+  'Perú': 'Peru', 'República Dominicana': 'Dominican Republic',
+};
 
 async function setUpMap(figure) {
   const viewport = figure.querySelector('.map-viewport');
@@ -1502,7 +1611,7 @@ async function setUpMap(figure) {
       zoomAt(Math.exp(-event.deltaY * 0.0022), point.x, point.y);
       return;
     }
-    hint.textContent = `Usa ${isMac ? '⌘' : 'Ctrl'} + rueda para hacer zoom`;
+    hint.textContent = tr(`Usa ${isMac ? '⌘' : 'Ctrl'} + rueda para hacer zoom`, `Use ${isMac ? '⌘' : 'Ctrl'} + scroll to zoom`);
     hint.hidden = false;
     clearTimeout(hintTimer);
     hintTimer = setTimeout(() => { hint.hidden = true; }, 1400);
@@ -1537,7 +1646,7 @@ async function setUpMap(figure) {
     tip.hidden = !country;
     if (!country) return;
     const box = figure.getBoundingClientRect();
-    tip.textContent = country.dataset.country;
+    tip.textContent = tr(country.dataset.country, MAP_NAMES_EN[country.dataset.country] || country.dataset.country);
     tip.style.left = `${event.clientX - box.left}px`;
     tip.style.top = `${event.clientY - box.top}px`;
   });
@@ -1591,7 +1700,7 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
   const setOpen = (open) => {
     extra.forEach((item) => { item.hidden = !open; });
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Ver menos' : 'Ver más ciudades';
+    toggle.textContent = open ? tr('Ver menos', 'Show less') : tr('Ver más ciudades', 'Show more cities');
   };
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
@@ -1616,7 +1725,8 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
     [/marketing-dentistas-/, 'Marketing para dentistas'],
     [/marketing-cirujanos-plasticos-/, 'Marketing para cirujanos plásticos'],
     [/marketing-ortopedistas-/, 'Marketing para ortopedistas'],
-  ].find(([pattern]) => pattern.test(path))?.[1] || 'Marketing médico';
+    [/medical-tourism-marketing/, tr('Marketing de turismo médico', 'Medical tourism marketing')],
+  ].find(([pattern]) => pattern.test(path))?.[1] || tr('Marketing médico', 'Medical marketing');
   const city = /tijuana/.test(path) ? { name: 'Tijuana', tz: 'America/Tijuana' }
     : /guadalajara/.test(path) ? { name: 'Guadalajara', tz: 'America/Mexico_City' } : null;
   const practice = document.querySelector('[data-lead-practice]:not([data-lead-practice=""])')?.dataset.leadPractice || '';
@@ -1630,30 +1740,30 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
         <img class="wa-avatar" src="${asset('images/marca/favicon-96x96.png')}" alt="" width="40" height="40">
         <div class="wa-who">
           <p class="wa-name" id="wa-title">Activo Medical</p>
-          <p class="wa-status">Te respondemos por WhatsApp</p>
+          <p class="wa-status">${tr('Te respondemos por WhatsApp', 'We reply on WhatsApp')}</p>
         </div>
-        <button class="wa-close" type="button" aria-label="Cerrar">
+        <button class="wa-close" type="button" aria-label="${tr('Cerrar', 'Close')}">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="wa-panel-body">
-        <div class="wa-bubble"><p>¡Hola! Déjanos tu nombre y tu número, y seguimos la conversación por WhatsApp.</p></div>
+        <div class="wa-bubble"><p>${tr('¡Hola! Déjanos tu nombre y tu número, y seguimos la conversación por WhatsApp.', 'Hi! Leave your name and number, and we’ll continue the conversation on WhatsApp.')}</p></div>
       </div>
       <form class="wa-form" novalidate>
         <input class="wa-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="wa-field">
-          <label class="wa-label" for="wa-name">Nombre del doctor o clínica</label>
-          <input class="wa-input" id="wa-name" type="text" autocomplete="name" placeholder="Dr. Martínez / Clínica Salud" maxlength="80" required aria-describedby="wa-name-error">
+          <label class="wa-label" for="wa-name">${tr('Nombre del doctor o clínica', 'Doctor or clinic name')}</label>
+          <input class="wa-input" id="wa-name" type="text" autocomplete="name" placeholder="${tr('Dr. Martínez / Clínica Salud', 'Dr. Miller / Bright Smile Dental')}" maxlength="80" required aria-describedby="wa-name-error">
           <span class="wa-error" id="wa-name-error" aria-live="polite"></span>
         </div>
         <div class="wa-field">
-          <label class="wa-label" for="wa-phone">Teléfono con WhatsApp</label>
+          <label class="wa-label" for="wa-phone">${tr('Teléfono con WhatsApp', 'WhatsApp number')}</label>
           <div class="wa-phone">
             <span class="wa-cc">
-              <img class="wa-cc-flag" src="${asset('images/banderas/mx.webp')}" alt="" width="20" height="14">
-              <span class="wa-cc-dial">+52</span>
+              <img class="wa-cc-flag" src="${asset(`images/banderas/${PHONE_COUNTRIES[0].code}.webp`)}" alt="" width="20" height="14">
+              <span class="wa-cc-dial">${PHONE_COUNTRIES[0].dial}</span>
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 3.5 3 3 3-3"/></svg>
-              <select class="wa-cc-select" aria-label="País del teléfono">
+              <select class="wa-cc-select" aria-label="${tr('País del teléfono', 'Phone country')}">
                 ${PHONE_COUNTRIES.map((c) => `<option value="${c.code}">${c.name} (${c.dial})</option>`).join('')}
               </select>
             </span>
@@ -1661,16 +1771,16 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
           </div>
           <span class="wa-error" id="wa-phone-error" aria-live="polite"></span>
         </div>
-        <button class="wa-submit" type="submit" aria-disabled="true">Continuar en WhatsApp</button>
+        <button class="wa-submit" type="submit" aria-disabled="true">${tr('Continuar en WhatsApp', 'Continue on WhatsApp')}</button>
         <p class="wa-error wa-form-error" role="alert"></p>
-        <p class="wa-privacy">Al enviar aceptas nuestra <a href="${asset('politica-de-privacidad/')}" target="_blank" rel="noopener">política de privacidad</a>.</p>
+        <p class="wa-privacy">${tr('Al enviar aceptas nuestra', 'By sending, you accept our')} <a href="${asset('politica-de-privacidad/')}" target="_blank" rel="noopener">${tr('política de privacidad', 'privacy policy')}</a>.</p>
       </form>
       <div class="wa-done" role="status" tabindex="-1">
-        <p>¡Gracias! Ya recibimos tus datos. Si WhatsApp no se abrió, toca el botón:</p>
-        <a class="wa-submit" href="#" target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a>
+        <p>${tr('¡Gracias! Ya recibimos tus datos. Si WhatsApp no se abrió, toca el botón:', 'Thanks! We got your details. If WhatsApp didn’t open, tap the button:')}</p>
+        <a class="wa-submit" href="#" target="_blank" rel="noopener noreferrer">${tr('Abrir WhatsApp', 'Open WhatsApp')}</a>
       </div>
     </div>
-    <button class="wa-fab" type="button" aria-label="Escríbenos por WhatsApp" aria-expanded="false" aria-controls="wa-panel">
+    <button class="wa-fab" type="button" aria-label="${tr('Escríbenos por WhatsApp', 'Message us on WhatsApp')}" aria-expanded="false" aria-controls="wa-panel">
       <img src="${asset('images/iconos/whatsapp-logo.svg')}" alt="" width="64" height="64">
     </button>`;
   document.body.append(widget);
@@ -1699,7 +1809,7 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
     widget.querySelector('.wa-cc-dial').textContent = country.dial;
     phoneInput.placeholder = country.example;
   };
-  setCountry('mx');
+  setCountry(PHONE_COUNTRIES[0].code);
 
   const cleanName = () => nameInput.value.replace(/\s+/g, ' ').trim();
   // The national number, also when it was typed with the country code in front.
@@ -1721,8 +1831,8 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
     phoneBox.classList.toggle('is-invalid', !p);
     nameInput.setAttribute('aria-invalid', String(!n));
     phoneInput.setAttribute('aria-invalid', String(!p));
-    nameError.textContent = n ? '' : 'Escribe tu nombre.';
-    phoneError.textContent = p ? '' : `Escribe tu número a ${country.digits} dígitos.`;
+    nameError.textContent = n ? '' : tr('Escribe tu nombre.', 'Enter your name.');
+    phoneError.textContent = p ? '' : tr(`Escribe tu número a ${country.digits} dígitos.`, `Enter your ${country.digits}-digit number.`);
     if (!n) nameInput.focus();
     else if (!p) phoneInput.focus();
     return n && p;
@@ -1789,20 +1899,26 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
     openPanel(link.dataset.waOpen || 'page_link', inMenu ? menu : openToggle || link);
   }, true);
 
-  const whatsappUrl = (name, phone) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent([
+  const whatsappUrl = (name, phone) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent((EN ? [
+    `Hi, Activo Medical! I'm interested in ${topic.charAt(0).toLowerCase()}${topic.slice(1)}.`,
+    '',
+    `• Name: ${name}`,
+    `• Phone: ${phone}`,
+    ...(practice ? [`• Specialty: ${practice}`] : []),
+  ] : [
     `¡Hola, Activo Medical! Me interesa ${topic.charAt(0).toLowerCase()}${topic.slice(1)}${city ? ` en ${city.name}` : ''}.`,
     '',
     `• Nombre: ${name}`,
     `• Teléfono: ${phone}`,
     ...(practice ? [`• Especialidad: ${practice}`] : []),
-  ].join('\n'))}`;
+  ]).join('\n'))}`;
 
   const formError = waForm.querySelector('.wa-form-error');
   waForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled || waForm.elements._gotcha.value || !showErrors()) return;
     submit.disabled = true;
-    submit.textContent = 'Verificando…';
+    submit.textContent = tr('Verificando…', 'Verifying…');
     formError.textContent = '';
     const name = cleanName();
     const digits = nationalDigits();
@@ -1817,14 +1933,14 @@ document.querySelectorAll('.locations-cities').forEach((list, index) => {
         topic,
         city: city?.name || '',
         especialidad: practice,
-        date: new Date().toLocaleString('es-MX', { timeZone: city?.tz || 'America/Tijuana' }),
+        date: new Date().toLocaleString(tr('es-MX', 'en-US'), { timeZone: city?.tz || 'America/Tijuana' }),
       });
     } catch (error) {
       formError.textContent = error.message;
       return;
     } finally {
       submit.disabled = false;
-      submit.textContent = 'Continuar en WhatsApp';
+      submit.textContent = tr('Continuar en WhatsApp', 'Continue on WhatsApp');
     }
     track('whatsapp_widget_submit_success', { form_id: 'widget_whatsapp', form_origin: openedFrom });
     doneLink.href = url;

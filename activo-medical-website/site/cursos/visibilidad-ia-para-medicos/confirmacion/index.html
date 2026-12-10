@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Inscripción confirmada · Curso de visibilidad en IA para médicos | Activo Medical</title>
+  <meta name="theme-color" content="#221a63">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../../images/marca/favicon-96x96.png">
+  <style>
+    @font-face {
+      font-family: 'Activo Sans';
+      src: url('../../../fonts/ActivoSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Activo Sans';
+      src: url('../../../fonts/ActivoSans-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Activo Sans';
+      src: url('../../../fonts/ActivoSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ice: #e9f7ff;
+      --ink: #221a63;
+      --ink-deep: #18124a;
+      --indigo: #3a2fb3;
+      --blue: #a9eaff;
+      --lavender: #efebfc;
+      --mint: #12b886;
+      --muted: #5b5973;
+      --line: #e6e4f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.5 'Activo Sans', system-ui, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; }
+
+    .split-shell {
+      display: grid;
+      grid-template-columns: minmax(20rem, 26.5rem) minmax(0, 1fr);
+      min-height: 100svh;
+    }
+
+    /* Left dark brand rail */
+    .rail {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      background: linear-gradient(165deg, var(--ink) 0%, var(--ink-deep) 100%);
+      color: #fff;
+    }
+
+    .rail-motif {
+      position: absolute;
+      z-index: -1;
+      right: -3.5rem;
+      bottom: -3.5rem;
+      width: 17rem;
+      height: auto;
+      color: #a9eaff;
+      opacity: .07;
+      pointer-events: none;
+    }
+
+    .rail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: clamp(2rem, 5vh, 3.25rem);
+    }
+
+    .wordmark { display: inline-flex; text-decoration: none; }
+    .wordmark img { display: block; width: 7.4rem; height: auto; }
+    .wordmark:focus-visible { outline-color: var(--blue); }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      margin: 0 0 1.75rem;
+      padding: 0;
+      list-style: none;
+    }
+    .step-item {
+      display: inline-flex;
+      align-items: center;
+      gap: .42rem;
+      color: #d8d4ff;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+    .step-item + .step-item::before {
+      content: "";
+      width: 1rem;
+      height: 1px;
+      margin-right: .15rem;
+      background: #a9eaff4d;
+    }
+    .step-dot {
+      display: grid;
+      place-items: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      border: 1px solid #a9eaff66;
+      background: #a9eaff1f;
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .rail h2 {
+      margin: 0 0 .6rem;
+      font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+    .rail-copy {
+      margin: 0;
+      color: #d6d1f7;
+      font-size: .93rem;
+      line-height: 1.5;
+    }
+
+    .course-brief {
+      margin-top: clamp(1.5rem, 3.5vh, 2.25rem);
+      padding: 1.15rem 1.2rem;
+      border: 1px solid #ffffff1c;
+      border-radius: .95rem;
+      background: #ffffff0a;
+    }
+
+    .host-row {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      padding-bottom: .95rem;
+      margin-bottom: .95rem;
+      border-bottom: 1px solid #ffffff18;
+    }
+    .host-row img {
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #a9eaff55;
+      flex: 0 0 auto;
+    }
+    .host-row strong { display: block; font-size: .95rem; line-height: 1.25; color: #fff; }
+    .host-row span { display: block; color: #c5c0e8; font-size: .8rem; }
+
+    .brief-facts { display: grid; gap: .65rem; margin: 0; }
+    .brief-facts > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .75rem;
+      font-size: .88rem;
+    }
+    .brief-facts dt { color: #b7b1df; font-weight: 600; }
+    .brief-facts dd { margin: 0; text-align: right; font-weight: 700; color: #fff; }
+
+    .rail-foot {
+      margin: auto 0 0;
+      padding-top: 1.5rem;
+      color: #9e99cc;
+      font-size: .82rem;
+      line-height: 1.45;
+    }
+
+    /* Right white confirmation stage */
+    .stage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem);
+      background: #fff;
+    }
+
+    .stage-inner {
+      width: min(100%, 40rem);
+      margin-inline: auto;
+    }
+
+    .check-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 3.35rem;
+      height: 3.35rem;
+      margin-bottom: 1.25rem;
+      border-radius: 50%;
+      background: #e6f9f2;
+      color: var(--mint);
+    }
+    .check-badge svg { width: 1.7rem; height: 1.7rem; }
+
+    .status-kicker {
+      margin: 0 0 .4rem;
+      color: var(--indigo);
+      font-size: .86rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      margin: 0 0 .7rem;
+      font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+      line-height: 1.06;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 0 0 1.75rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+
+    .steps-card {
+      padding: 1.4rem 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #faf9ff;
+      margin-bottom: 1.65rem;
+    }
+    .steps-card h2 {
+      margin: 0 0 .85rem;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .steps-list {
+      display: grid;
+      gap: .85rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .steps-list li {
+      display: grid;
+      grid-template-columns: 1.65rem minmax(0, 1fr);
+      gap: .75rem;
+      align-items: start;
+      font-size: .94rem;
+      color: var(--muted);
+    }
+    .steps-list li strong { color: var(--ink); }
+    .num-pill {
+      display: grid;
+      place-items: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      background: var(--lavender);
+      color: var(--indigo);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem 1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 2.95rem;
+      padding: .6rem 1.25rem;
+      border: 0;
+      border-radius: .55rem;
+      background: var(--indigo);
+      color: #fff;
+      font: inherit;
+      font-size: .94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color .18s ease;
+    }
+    .btn-primary:hover { background: var(--ink); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 2.95rem;
+      padding: .6rem 1.2rem;
+      border: 1.5px solid #221a6333;
+      border-radius: .55rem;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: .94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color .18s ease, background-color .18s ease;
+    }
+    .btn-outline:hover { border-color: var(--indigo); background: var(--lavender); color: var(--indigo); }
+    .btn-primary svg, .btn-outline svg { width: 1rem; height: 1rem; flex: 0 0 auto; }
+
+    @media (max-width: 64rem) {
+      .split-shell { grid-template-columns: 1fr; }
+      .rail { padding: 1.35rem 1.25rem 1.6rem; }
+      .rail-top { margin-bottom: 1.25rem; }
+      .rail-foot { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="split-shell">
+    <aside class="rail">
+      <svg class="rail-motif" viewBox="-3 -3 154 140" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M73.7,0 124.6,92.2 73.7,118.9 22.8,92.2ZM73.7,48.1 56.4,79.4 73.7,88.8 91,79.4ZM16.8,104.6 40.6,117.2 31.7,133.9 0.6,133.9ZM146.8,133.9 115.7,133.9 106.8,117.2 130.6,104.6Z"/>
+      </svg>
+
+      <div class="rail-top">
+        <a class="wordmark" href="../../" aria-label="Activo Medical, cursos">
+          <img src="../../../images/marca/activo-medical-marketing-white.svg" width="584" height="216" alt="Activo Medical Marketing">
+        </a>
+      </div>
+
+      <ol class="stepper" aria-label="Progreso completado">
+        <li class="step-item"><span class="step-dot" aria-hidden="true">✓</span>Datos</li>
+        <li class="step-item"><span class="step-dot" aria-hidden="true">✓</span>Fecha</li>
+        <li class="step-item"><span class="step-dot" aria-hidden="true">✓</span>Pago</li>
+      </ol>
+
+      <h2>¡Bienvenido(a) al curso!</h2>
+      <p class="rail-copy">Ya tenemos tu registro, tu horario y tu pago confirmado. Antes de vernos revisaremos tu visibilidad actual en Google y la IA.</p>
+
+      <div class="course-brief">
+        <div class="host-row">
+          <img src="../../../images/fotos/joshua-ramirez-especialista-marketing-medico.webp" width="88" height="88" alt="Joshua Ramírez">
+          <div>
+            <strong>Curso de visibilidad en IA para médicos</strong>
+            <span>Sesiones privadas 1:1 · Joshua Ramírez</span>
+          </div>
+        </div>
+        <dl class="brief-facts">
+          <div><dt>Duración</dt><dd>2 sesiones · 90 min</dd></div>
+          <div><dt>Modalidad</dt><dd>Google Meet en vivo</dd></div>
+          <div><dt>Inversión</dt><dd>$3,800 MXN · Pagado</dd></div>
+        </dl>
+      </div>
+
+      <p class="rail-foot">¿Necesitas factura fiscal o tienes alguna duda antes de nuestra sesión? Escríbenos directo por WhatsApp.</p>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-inner">
+        <div class="check-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <p class="status-kicker">INSCRIPCIÓN RECIBIDA</p>
+        <h1>¡Gracias<span id="thank-name"></span>! Tu lugar está confirmado</h1>
+        <p class="lead">Recibimos tu pago correctamente. Ya tienes en tu correo la invitación de calendario con tu enlace de Google Meet y tu comprobante de pago.</p>
+
+        <section class="steps-card" aria-labelledby="next-title">
+          <h2 id="next-title">Qué pasa ahora</h2>
+          <ol class="steps-list">
+            <li>
+              <span class="num-pill" aria-hidden="true">1</span>
+              <span><strong>Guarda tu invitación:</strong> en el correo que te llegó al elegir tu fecha ya está tu enlace de Google Meet y recibirás recordatorios antes de la sesión.</span>
+            </li>
+            <li>
+              <span class="num-pill" aria-hidden="true">2</span>
+              <span><strong>Preparamos tu diagnóstico:</strong> antes de vernos revisamos cómo apareces hoy en Google, Google Maps, ChatGPT y Gemini.</span>
+            </li>
+            <li>
+              <span class="num-pill" aria-hidden="true">3</span>
+              <span><strong>¿Necesitas factura o quieres compartir tu sitio web?</strong> Mándanos un mensaje rápido por WhatsApp para tener todo listo desde hoy.</span>
+            </li>
+          </ol>
+        </section>
+
+        <div class="actions">
+          <a class="btn-primary" id="wa-confirm" href="https://wa.me/526644159650?text=Hola%20Joshua%2C%20acabo%20de%20completar%20mi%20pago%20del%20Curso%20de%20visibilidad%20en%20IA%20para%20m%C3%A9dicos." target="_blank" rel="noopener">
+            Escribir por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+          </a>
+          <a class="btn-outline" href="../../">Ver todos los cursos</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    try {
+      const raw = sessionStorage.getItem('activo_course_lead');
+      const lead = raw ? JSON.parse(raw) : null;
+      if (lead?.name) {
+        document.getElementById('thank-name').textContent = `, ${lead.name}`;
+        document.getElementById('wa-confirm').href =
+          `https://wa.me/526644159650?text=${encodeURIComponent(`Hola Joshua, soy ${lead.name}. Acabo de completar mi pago del Curso de visibilidad en IA para médicos.`)}`;
+      }
+      sessionStorage.removeItem('activo_course_lead');
+    } catch {}
+  </script>
+</body>
+</html>
