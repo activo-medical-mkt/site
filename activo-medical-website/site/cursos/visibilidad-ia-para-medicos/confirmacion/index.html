@@ -7,6 +7,47 @@
   <title>Inscripción confirmada · Curso de visibilidad en IA para médicos | Activo Medical</title>
   <meta name="theme-color" content="#221a63">
   <link rel="icon" type="image/png" sizes="96x96" href="../../../images/marca/favicon-96x96.png">
+  <script>
+    // Immediate tracking load on Thank You page so purchase conversion fires reliably.
+    (function () {
+      if (!/(^|\.)activomedical\.com$/.test(location.hostname)) return;
+      var gpc = !!navigator.globalPrivacyControl;
+      var analytics = true;
+      var ads = !gpc;
+      try {
+        var saved = document.cookie.match(/(?:^|; )cc_cookie=([^;]*)/);
+        if (saved) {
+          var categories = JSON.parse(decodeURIComponent(saved[1])).categories || [];
+          analytics = categories.indexOf('analytics') !== -1;
+          ads = categories.indexOf('ads') !== -1;
+        }
+      } catch (e) {}
+      window.dataLayer = window.dataLayer || [];
+      var gtag = window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', {
+        analytics_storage: analytics ? 'granted' : 'denied',
+        ad_storage: ads ? 'granted' : 'denied',
+        ad_user_data: ads ? 'granted' : 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('set', 'url_passthrough', true);
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      var fbq = window.fbq = function () { fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); };
+      window._fbq = fbq; fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
+      if (!ads) fbq('consent', 'revoke');
+      fbq('init', '2556815078070378');
+      fbq('track', 'PageView');
+      window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      if (!analytics) window.clarity('consent', false);
+      function add(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+      add('https://www.googletagmanager.com/gtm.js?id=GTM-WJL56FB8');
+      add('https://connect.facebook.net/en_US/fbevents.js');
+      add('https://www.clarity.ms/tag/yv6vzatff5?ref=bwt');
+    })();
+  </script>
   <style>
     @font-face {
       font-family: 'Activo Sans';
@@ -420,6 +461,40 @@
         document.getElementById('thank-name').textContent = `, ${lead.name}`;
         document.getElementById('wa-confirm').href =
           `https://wa.me/526644159650?text=${encodeURIComponent(`Hola Joshua, soy ${lead.name}. Acabo de completar mi pago del Curso de visibilidad en IA para médicos.`)}`;
+      }
+      // Fire purchase conversion once per session to avoid duplicate counts on refresh.
+      if (!sessionStorage.getItem('activo_course_purchased')) {
+        const params = new URLSearchParams(location.search);
+        const txId = params.get('payment_id') || params.get('collection_id') || `mp_${Date.now()}`;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'purchase',
+          page_path: location.pathname,
+          transaction_id: txId,
+          value: 3800,
+          currency: 'MXN',
+          payment_method: 'mercado_pago',
+          course_name: 'Curso de visibilidad en IA para médicos',
+          ecommerce: {
+            transaction_id: txId,
+            value: 3800,
+            currency: 'MXN',
+            items: [{
+              item_id: 'curso-visibilidad-ia-medicos',
+              item_name: 'Curso de visibilidad en IA para médicos',
+              price: 3800,
+              quantity: 1,
+            }],
+          },
+        });
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Purchase', {
+            content_name: 'Curso de visibilidad en IA para médicos',
+            value: 3800,
+            currency: 'MXN',
+          });
+        }
+        sessionStorage.setItem('activo_course_purchased', txId);
       }
       sessionStorage.removeItem('activo_course_lead');
     } catch {}

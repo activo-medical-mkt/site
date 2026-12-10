@@ -8,6 +8,47 @@
   <meta name="theme-color" content="#221a63">
   <link rel="icon" type="image/png" sizes="96x96" href="../../../images/marca/favicon-96x96.png">
   <script>
+    // Immediate tracking load on funnel step so schedule/checkout events never get missed.
+    (function () {
+      if (!/(^|\.)activomedical\.com$/.test(location.hostname)) return;
+      var gpc = !!navigator.globalPrivacyControl;
+      var analytics = true;
+      var ads = !gpc;
+      try {
+        var saved = document.cookie.match(/(?:^|; )cc_cookie=([^;]*)/);
+        if (saved) {
+          var categories = JSON.parse(decodeURIComponent(saved[1])).categories || [];
+          analytics = categories.indexOf('analytics') !== -1;
+          ads = categories.indexOf('ads') !== -1;
+        }
+      } catch (e) {}
+      window.dataLayer = window.dataLayer || [];
+      var gtag = window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', {
+        analytics_storage: analytics ? 'granted' : 'denied',
+        ad_storage: ads ? 'granted' : 'denied',
+        ad_user_data: ads ? 'granted' : 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('set', 'url_passthrough', true);
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      var fbq = window.fbq = function () { fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments); };
+      window._fbq = fbq; fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
+      if (!ads) fbq('consent', 'revoke');
+      fbq('init', '2556815078070378');
+      fbq('track', 'PageView');
+      window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      if (!analytics) window.clarity('consent', false);
+      function add(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
+      add('https://www.googletagmanager.com/gtm.js?id=GTM-WJL56FB8');
+      add('https://connect.facebook.net/en_US/fbevents.js');
+      add('https://www.clarity.ms/tag/yv6vzatff5?ref=bwt');
+    })();
+  </script>
+  <script>
     // Gate: only visitors who submitted the hero form (name + phone) can access this page.
     (function () {
       try {
@@ -531,7 +572,7 @@
               <p class="pay-label">ACREDITACIÓN INMEDIATA</p>
               <h2>Tarjeta de crédito o débito</h2>
               <p class="pay-desc">Paga en línea con Mercado Pago. Tu pago se acredita al instante y recibes tu comprobante oficial por correo.</p>
-              <a class="btn-primary" href="https://mpago.la/1YFyqFZ" target="_blank" rel="noopener">
+              <a class="btn-primary" id="mp-pay-link" href="https://mpago.la/1YFyqFZ" target="_blank" rel="noopener">
                 Pagar $3,800 MXN ahora
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
               </a>
@@ -676,6 +717,44 @@
       layout: 'month_view',
     });
 
+    const track = (event, details = {}) => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event, page_path: location.pathname, ...details });
+    };
+
+    const mpPayLink = document.getElementById('mp-pay-link');
+    mpPayLink.addEventListener('click', () => {
+      track('begin_checkout', {
+        course_name: 'Curso de visibilidad en IA para médicos',
+        payment_method: 'mercado_pago',
+        value: 3800,
+        currency: 'MXN',
+      });
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout', {
+          content_name: 'Curso de visibilidad en IA para médicos',
+          value: 3800,
+          currency: 'MXN',
+        });
+      }
+    });
+
+    speiWaLink.addEventListener('click', () => {
+      track('begin_checkout', {
+        course_name: 'Curso de visibilidad en IA para médicos',
+        payment_method: 'spei_whatsapp',
+        value: 3800,
+        currency: 'MXN',
+      });
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'InitiateCheckout', {
+          content_name: 'Curso de visibilidad en IA para médicos · SPEI',
+          value: 3800,
+          currency: 'MXN',
+        });
+      }
+    });
+
     const handleBooked = (e) => {
       let slotLabel = '';
       try {
@@ -688,6 +767,19 @@
           slotLabel = formatted.charAt(0).toUpperCase() + formatted.slice(1);
         }
       } catch {}
+      track('course_schedule_complete', {
+        course_name: 'Curso de visibilidad en IA para médicos',
+        value: 3800,
+        currency: 'MXN',
+        slot: slotLabel || 'scheduled',
+      });
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Schedule', {
+          content_name: 'Curso de visibilidad en IA para médicos',
+          value: 3800,
+          currency: 'MXN',
+        });
+      }
       showPaymentStep(slotLabel);
     };
 
