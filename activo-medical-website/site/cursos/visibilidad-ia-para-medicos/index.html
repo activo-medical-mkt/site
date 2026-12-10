@@ -306,6 +306,14 @@
       padding-block: calc(5rem + clamp(2.5rem, 5.5vw, 5rem)) clamp(7rem, 10vw, 9rem);
     }
 
+    .breadcrumb { margin: 0 0 .95rem; font-size: .86rem; }
+    .breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0; padding: 0; list-style: none; color: #c8c3ec; }
+    .breadcrumb li + li::before { content: "›"; margin-right: .35rem; color: #a9eaff88; }
+    .breadcrumb a { color: #c8c3ec; text-decoration: none; transition: color .18s ease; }
+    .breadcrumb a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+    .breadcrumb a:focus-visible { outline-color: var(--blue); }
+    .breadcrumb [aria-current="page"] { color: #fff; font-weight: 600; }
+
     .course-format {
       margin: 0 0 .95rem;
       color: var(--blue);
@@ -771,6 +779,7 @@
       .wordmark img { width: 7.25rem; }
       .hero-grid { grid-template-columns: 1fr; min-height: 0; padding-block: calc(4.05rem + 2.4rem) 3rem; }
       .hero::after { background: #221a63db; }
+      .breadcrumb { margin-bottom: .55rem; font-size: .8rem; }
       .course-format { margin-bottom: .65rem; }
       h1 { font-size: clamp(2.15rem, 9vw, 3.35rem); }
       .hero-topics { margin-top: .85rem; font-size: .98rem; }
@@ -848,6 +857,13 @@
       </video>
       <div class="hero-grid shell">
         <div>
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <ol role="list">
+              <li><a href="../../">Inicio</a></li>
+              <li><a href="../">Cursos</a></li>
+              <li><span aria-current="page">Visibilidad en IA para médicos</span></li>
+            </ol>
+          </nav>
           <p class="course-format">Sesiones privadas 1:1</p>
           <h1 id="course-title">Curso de visibilidad <strong>en IA para médicos</strong></h1>
           <ul class="hero-topics">

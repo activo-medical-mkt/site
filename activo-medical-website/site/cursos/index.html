@@ -337,6 +337,14 @@
       padding-block: calc(5rem + clamp(3rem, 6vw, 5.25rem)) clamp(3.5rem, 6vw, 5.5rem);
     }
 
+    .breadcrumb { margin: 0 0 .9rem; font-size: .86rem; }
+    .breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: 0; padding: 0; list-style: none; color: #c8c3ec; }
+    .breadcrumb li + li::before { content: "›"; margin-right: .35rem; color: #a9eaff88; }
+    .breadcrumb a { color: #c8c3ec; text-decoration: none; transition: color .18s ease; }
+    .breadcrumb a:hover { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
+    .breadcrumb a:focus-visible { outline-color: var(--blue); }
+    .breadcrumb [aria-current="page"] { color: #fff; font-weight: 600; }
+
     .hero-kicker {
       margin: 0 0 .95rem;
       color: var(--blue);
@@ -1315,7 +1323,8 @@
       .hub-nav a:not(.nav-pill) { display: none; }
       .hub-nav .nav-pill { padding: .4rem .7rem; font-size: .88rem; }
       .hero::after { background: #221a63e0; }
-      .hero-grid { gap: 1.65rem; padding-block: calc(4.15rem + 1.75rem) 2.75rem; min-height: 100svh; align-content: center; }
+      .hero-grid { gap: 1.65rem; padding-block: calc(4.15rem + 1.35rem) 2.75rem; min-height: 100svh; align-content: center; }
+      .breadcrumb { margin-bottom: .5rem; font-size: .8rem; }
       .hero-kicker { margin-bottom: .65rem; font-size: .9rem; }
       h1 { font-size: clamp(2.05rem, 7.8vw, 2.75rem); line-height: 1.03; letter-spacing: -.035em; text-wrap: balance; }
       .hero-lead { margin-top: .95rem; font-size: .98rem; line-height: 1.46; }
@@ -1378,6 +1387,12 @@
       </video>
       <div class="hero-grid shell">
         <div>
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <ol role="list">
+              <li><a href="../">Inicio</a></li>
+              <li><span aria-current="page">Cursos</span></li>
+            </ol>
+          </nav>
           <p class="hero-kicker">Formación práctica para el sector salud</p>
           <h1 id="hub-title">Cursos de marketing digital <strong>para médicos y clínicas</strong></h1>
           <p class="hero-lead">Aprende a posicionar tu consultorio en Google, Google Maps, anuncios y asistentes de IA con lo mismo que aplicamos todos los días con nuestros clientes.</p>
