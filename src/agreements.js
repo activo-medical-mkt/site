@@ -15,6 +15,15 @@
 //   AGREEMENTS_FROM  (var)     sender, default "Activo Medical <agreements@activomedical.com>"
 
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
+import { ACTIVO_SANS_REGULAR_B64, ACTIVO_SANS_BOLD_B64, ACTIVO_LOGO_PATHS } from "./agreement-assets.js";
+
+function fromBase64(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
 
 export const AGREEMENTS = {
   "curo-vista-ba25c268f476": {
@@ -22,12 +31,11 @@ export const AGREEMENTS = {
     page: "/agreements/curo-vista-ba25c268f476/",
     fileName: "Curo-Vista-Working-Agreement-signed.pdf",
     allowed: ["activomedicalmkt@gmail.com", "rossta71@gmail.com"],
-    notify: "hello@activomedical.com",
+    notify: "joshua@activomedical.com",
     client: "Curo Vista",
     activo: {
       signature: "Joshua Ramírez",
       nameTitle: "Joshua Ramírez, Managing Director",
-      date: "2026-12-19",
       lines: ["Activo Medical", "Joshua Ramírez · Managing Director", "joshua@activomedical.com", "+52 664 415 9650"],
     },
   },
@@ -331,24 +339,19 @@ const C = {
   ok: rgb(14 / 255, 122 / 255, 111 / 255),
 };
 
-// Activo logo mark + wordmark (from the site header SVG, viewBox 0 0 584 215.8).
-const LOGO_PATHS = [
-  "M73.7,0 124.6,92.2 73.7,118.9 22.8,92.2ZM73.7,48.1 56.4,79.4 73.7,88.8 91,79.4ZM16.8,104.6 40.6,117.2 31.7,133.9 0.6,133.9ZM146.8,133.9 115.7,133.9 106.8,117.2 130.6,104.6Z",
-  "M201.8,33.2c-30.6,0-52.1,21.2-52.1,51.2s21.6,51.2,52.1,51.2c19.5,0,34.6-8.8,44-22.7L223.7,97.6c-5.4,8.2-12.9,12.4-22.3,12.4-12.2,0-23.9-8.7-23.9-25.5,0-15.1,10.2-25.5,23.9-25.5,9.6,0,16.9,4.3,21.7,12.5L246.9,58.3C238.3,42.5,221.1,33.2,201.8,33.2Zm133.8,1.8H252.6v24.7h28.1v74.1h26.8v-74.1h28.1v-24.7Zm35.3,0H344v98.8H370.9v-98.8Zm111,0H453.9l-23.6,70.8-23.6-70.8H378.3l36,98.8h31.6Zm49.8-1.8c-30.6,0-52.2,21.7-52.2,51.2s21.7,51.2,52.2,51.2,52.2-21.7,52.2-51.2S562.2,33.2,531.6,33.2Zm0,25.7c14.4,0,24.3,10.4,24.3,25.5s-9.9,25.5-24.3,25.5S507.3,99.6,507.3,84.5,517.2,58.9,531.6,58.9Z",
-];
-
-const FALLBACK = { "‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "→": "->", "≤": "<=", "≥": ">=", "✓": "", " ": " ", "…": "..." };
+const FALLBACK = { "‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "→": "->", "≤": "<=", "≥": ">=", "✓": "", " ": " ", "…": "..." };
 
 export async function buildAgreementPdf(html, rec, cfg) {
   const blocks = parseAgreementHtml(html);
   const doc = await PDFDocument.create();
+  doc.registerFontkit(fontkit);
   doc.setTitle(cfg.title + " (signed)");
   doc.setAuthor("Activo Medical");
   doc.setCreationDate(new Date(rec.signedAt));
 
   const F = {
-    reg: await doc.embedFont(StandardFonts.Helvetica),
-    bold: await doc.embedFont(StandardFonts.HelveticaBold),
+    reg: await doc.embedFont(fromBase64(ACTIVO_SANS_REGULAR_B64), { subset: true }),
+    bold: await doc.embedFont(fromBase64(ACTIVO_SANS_BOLD_B64), { subset: true }),
     sig: await doc.embedFont(StandardFonts.TimesRomanItalic),
   };
   const charset = new Set(F.reg.getCharacterSet());
@@ -414,8 +417,8 @@ export async function buildAgreementPdf(html, rec, cfg) {
   newPage();
   const bandH = 150;
   page.drawRectangle({ x: 0, y: H - bandH, width: W, height: bandH, color: C.ink });
-  const ls = 0.115;
-  for (const d of LOGO_PATHS) page.drawSvgPath(d, { x: M, y: H - 30, scale: ls, color: C.white });
+  const ls = 0.14;
+  for (const d of ACTIVO_LOGO_PATHS) page.drawSvgPath(d, { x: M, y: H - 24, scale: ls, color: C.white });
   text("Signed online", W - M - F.bold.widthOfTextAtSize("Signed online", 9), H - 38, 9, F.bold, C.white);
   const sd = longDate(rec.signedAt.slice(0, 10));
   text(sd, W - M - F.reg.widthOfTextAtSize(safe(sd), 9), H - 51, 9, F.reg, C.sub);
@@ -528,7 +531,7 @@ export async function buildAgreementPdf(html, rec, cfg) {
     text(longDate(date), x + 12 + F.reg.widthOfTextAtSize("Date: ", 8.5), sTop - 80, 8.5, F.bold, C.ink);
   };
   sBox(M, C.ice, cfg.client, rec.signature, rec.nameTitle, rec.signatureDate);
-  sBox(M + boxW + 14, C.lav, "Activo Medical", cfg.activo.signature, cfg.activo.nameTitle, cfg.activo.date);
+  sBox(M + boxW + 14, C.lav, "Activo Medical", cfg.activo.signature, cfg.activo.nameTitle, rec.signatureDate);
   y = sTop - sH - 16;
 
   /* ---- Signature record ---- */
@@ -555,7 +558,7 @@ export async function buildAgreementPdf(html, rec, cfg) {
   /* ---- Footer on every page ---- */
   pages.forEach((p, i) => {
     p.drawLine({ start: { x: M, y: 38 }, end: { x: W - M, y: 38 }, thickness: 0.6, color: C.line });
-    p.drawText(safe("hello@activomedical.com · +52 664 415 9650"), { x: M, y: 25, size: 7.5, font: F.reg, color: C.muted });
+    p.drawText(safe("joshua@activomedical.com · +52 664 415 9650"), { x: M, y: 25, size: 7.5, font: F.reg, color: C.muted });
     const r = safe(`${cfg.title} · Signed · Page ${i + 1} of ${pages.length}`);
     p.drawText(r, { x: W - M - F.reg.widthOfTextAtSize(r, 7.5), y: 25, size: 7.5, font: F.reg, color: C.muted });
   });
