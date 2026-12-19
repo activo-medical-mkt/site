@@ -15,3 +15,7 @@
   Cache-Control: public, max-age=86400
 /js/*
   Cache-Control: public, max-age=86400
+# Client agreements are private links: keep them out of search and caches.
+/agreements/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

@@ -1,5 +1,6 @@
 import { handleLead } from "./leads.js";
 import { LOCAL_POSTS, getLocalPost } from "./local-posts.js";
+import { handleAgreement } from "./agreements.js";
 
 const DEFAULT_CMS_API = "https://app.seermantic.com/api/posts";
 const DEFAULT_PROJECT_ID = "65bb6d01";
@@ -783,6 +784,7 @@ export default {
       const path = url.pathname;
       if (path === "/api/leads/contact") return await handleLead(request, env, url, "contact");
       if (path === "/api/leads/whatsapp") return await handleLead(request, env, url, "whatsapp");
+      if (path.startsWith("/api/agreements/")) return await handleAgreement(request, env, url);
       const assets = env.ASSETS;
 
       if (!assets || typeof assets.fetch !== "function") {
