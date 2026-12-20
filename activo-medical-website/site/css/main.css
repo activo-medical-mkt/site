@@ -1918,6 +1918,52 @@ a.nav-places-hub:hover, .nav-places-hub[aria-current="page"] { background: var(-
   text-align: center;
   text-wrap: balance;
 }
+/* "¿Cuál es la tuya?" search under the specialties: a simpler version of the hero field
+   (white pill, round arrow button, typed placeholder that starts when it scrolls into view). */
+.specialty-search {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  max-width: min(100%, 420px);
+  margin: 1rem auto 0;
+  padding: .4rem .4rem .4rem 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 .5rem 1.5rem #221a630f;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.specialty-search:focus-within { border-color: var(--indigo); box-shadow: 0 0 0 3px #3a2fb326; }
+.specialty-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: .3rem 1.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+}
+.specialty-search input::placeholder { color: var(--muted); opacity: 1; }
+.specialty-search.has-typing input:not(:focus)::placeholder { color: transparent; }
+.specialty-search .hero-typing { padding: .3rem 1.25rem; }
+.specialty-search button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .16s ease;
+}
+.specialty-search button:hover { background: var(--indigo-deep); }
+.specialty-search button:active { transform: translateY(1px); }
 
 @media (max-width: 47.99rem) {
   .specialties-motif { display: none; }

@@ -647,13 +647,26 @@ async function renderRelatedArticles(htmlRes, slugs, env) {
     .transform(htmlRes);
 }
 
-/** Home page: link the three newest posts in the HTML (the cards are filled by JS). */
+/** Home page card: same markup as the static cards in index.html. */
+function homeCardHtml(p) {
+  const href = "blog/" + escHtml(p.slug);
+  const cover = p.hero_image || p.hero_thumb;
+  const img = cover ? `<img src="${escHtml(cover)}" alt="" width="1600" height="900" loading="lazy" decoding="async">` : "";
+  const iso = String(p.published_at || "").slice(0, 10);
+  let date = "";
+  try { date = new Date(iso + "T12:00:00Z").toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).replace(".", ""); } catch (_) {}
+  return `<article class="article-card"><a href="${href}">${img}<div class="article-copy">` +
+    (iso ? `<time datetime="${escHtml(iso)}">${escHtml(date)}</time>` : "") +
+    `<h3>${escHtml(p.title)}</h3><p>${escHtml(String(p.excerpt || "").replace(/\s+/g, " ").trim())}</p></div></a></article>`;
+}
+
+/** Home page: "Artículos recientes" shows the three newest posts; the static cards stay if the CMS is unavailable. */
 async function renderHome(htmlRes, env) {
   const posts = (await getAllPosts(env).catch(() => [])).slice(0, 3);
-  if (!posts.length) return htmlRes;
-  const html = postLinksHtml(posts, "Artículos recientes del blog");
+  if (posts.length < 3) return htmlRes;
+  const html = posts.map(homeCardHtml).join("");
   return new HTMLRewriter()
-    .on("#homeRecentPosts", { element(el) { el.append(html, { html: true }); } })
+    .on("#articulos-recientes .articles-grid", { element(el) { el.setInnerContent(html, { html: true }); } })
     .transform(htmlRes);
 }
 

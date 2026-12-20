@@ -400,41 +400,46 @@ function setUpPracticePicker(input, listbox, onChange = () => {}, onPick = () =>
   return { open: () => openList(true), close: closeList };
 }
 
+// Typed placeholder: a layer over the empty field types the placeholder in, letter by letter,
+// then a caret keeps blinking after it (the real placeholder stays for screen readers, made
+// transparent); it hides on focus or once there's text. start(step) decides when typing begins.
+function typePlaceholder(form, input, start) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const text = input.placeholder;
+  const typing = document.createElement('span');
+  typing.className = 'hero-typing';
+  typing.setAttribute('aria-hidden', 'true');
+  const typed = document.createElement('span');
+  const caret = document.createElement('span');
+  caret.className = 'hero-typing-caret';
+  typing.append(typed, caret);
+  form.append(typing);
+  form.classList.add('has-typing');
+  const place = () => {
+    typing.style.left = `${input.offsetLeft}px`;
+    typing.style.top = `${input.offsetTop}px`;
+    typing.style.width = `${input.offsetWidth}px`;
+    typing.style.height = `${input.offsetHeight}px`;
+  };
+  const sync = () => { typing.hidden = document.activeElement === input || input.value !== ''; };
+  place();
+  sync();
+  new ResizeObserver(place).observe(form);
+  ['focus', 'blur', 'input'].forEach((type) => input.addEventListener(type, sync));
+  let shown = 0;
+  const step = () => {
+    typed.textContent = text.slice(0, ++shown);
+    if (shown < text.length) setTimeout(step, 45 + Math.random() * 45);
+    else typing.classList.add('is-done');
+  };
+  start(step);
+}
+
 if (form) {
   const heroPractice = setUpPracticePicker(input, listbox, () => { status.textContent = ''; });
 
-  // Placeholder types itself in, letter by letter, then a caret keeps blinking after it. It's a layer over the empty
-  // field (the real placeholder stays for screen readers, made transparent); it hides on focus or once there's text.
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const text = input.placeholder;
-    const typing = document.createElement('span');
-    typing.className = 'hero-typing';
-    typing.setAttribute('aria-hidden', 'true');
-    const typed = document.createElement('span');
-    const caret = document.createElement('span');
-    caret.className = 'hero-typing-caret';
-    typing.append(typed, caret);
-    form.append(typing);
-    form.classList.add('has-typing');
-    const place = () => {
-      typing.style.left = `${input.offsetLeft}px`;
-      typing.style.top = `${input.offsetTop}px`;
-      typing.style.width = `${input.offsetWidth}px`;
-      typing.style.height = `${input.offsetHeight}px`;
-    };
-    const sync = () => { typing.hidden = document.activeElement === input || input.value !== ''; };
-    place();
-    sync();
-    new ResizeObserver(place).observe(form);
-    ['focus', 'blur', 'input'].forEach((type) => input.addEventListener(type, sync));
-    let shown = 0;
-    const step = () => {
-      typed.textContent = text.slice(0, ++shown);
-      if (shown < text.length) setTimeout(step, 45 + Math.random() * 45);
-      else typing.classList.add('is-done');
-    };
-    setTimeout(step, 1100); // after the form has risen into place
-  }
+  // Placeholder types itself in, letter by letter, then a caret keeps blinking after it.
+  typePlaceholder(form, input, (step) => setTimeout(step, 1100)); // after the form has risen into place
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -449,6 +454,28 @@ if (form) {
     track('strategy_step_1_complete', { form_origin: 'hero' });
   });
 }
+
+// "¿Cuál es la tuya?" under the specialties: same picker and lead dialog as the hero field.
+document.querySelectorAll('.specialty-search').forEach((searchForm) => {
+  const field = searchForm.querySelector('input');
+  const picker = setUpPracticePicker(field, searchForm.querySelector('.practice-options'));
+  typePlaceholder(searchForm, field, (step) => {
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      seen.disconnect();
+      setTimeout(step, 300);
+    }, { threshold: 1 });
+    seen.observe(searchForm);
+  });
+  searchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    picker.close();
+    const practice = field.value.trim();
+    if (!practice) { field.focus(); picker.open(); return; }
+    openLeadDialog(practice, { from: field, origin: 'specialties' });
+    track('strategy_step_1_complete', { form_origin: 'specialties' });
+  });
+});
 
 // Phone field with a country picker (flag + dialing code). Flags: flagcdn.com (public domain),
 // self-hosted in images/banderas/. "digits" is the national number length, used to check the input.
