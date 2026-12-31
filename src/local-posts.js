@@ -197,7 +197,7 @@ const BROKERS_BODY = `
 <li><strong>Alguien que conteste en inglés y rápido</strong>, por WhatsApp, teléfono y formulario. Si los mensajes llegan pero no agendan, revisa <a href="${SITE}/blog/recibes-muchos-mensajes-pero-pocos-agendan">recibes muchos mensajes pero pocos agendan</a>.</li>
 <li><strong>Medición conectada a la agenda</strong>, para saber cuánto te cuesta cada paciente directo y compararlo con la comisión. Ver <a href="${SITE}/blog/errores-de-medicion-en-campanas-de-marketing-medico">por qué tus campañas reportan más pacientes de los que llegan a consulta</a>.</li>
 </ol>
-<p>Explicamos cada punto con más detalle en <a href="${SITE}/blog/atraer-pacientes-estados-unidos-consultorio-tijuana">cómo atraer pacientes de Estados Unidos a tu consultorio en Tijuana</a>.</p>
+<p>Explicamos cada punto con más detalle en <a href="${SITE}/blog/turismo-medico-tijuana-atraer-pacientes">cómo atraer pacientes de Estados Unidos a tu consultorio en Tijuana</a>.</p>
 
 <h2>Cómo dejar de depender del broker, por etapas</h2>
 <p>No hace falta cortar con nadie de un día para otro. Lo sensato es construir tu canal mientras el broker te sigue mandando pacientes, e ir cambiando la proporción.</p>

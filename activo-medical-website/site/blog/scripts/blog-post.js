@@ -228,8 +228,9 @@
             dateModified: post.published_at || undefined,
             author: {
                 '@type': 'Person',
+                '@id': 'https://activomedical.com/#joshua-ramirez',
                 name: authorName,
-                url: 'https://activomedical.com/blog/'
+                url: 'https://activomedical.com/#nosotros'
             },
             image: [
                 {
@@ -245,13 +246,15 @@
             },
             publisher: {
                 '@type': 'Organization',
+                '@id': 'https://activomedical.com/#organization',
                 name: 'Activo Medical Marketing',
                 url: 'https://activomedical.com/',
                 logo: {
                     '@type': 'ImageObject',
+                    '@id': 'https://activomedical.com/#logo',
                     url: 'https://activomedical.com/images/marca/activo-icono-512.png',
-                    width: 130,
-                    height: 38
+                    width: 512,
+                    height: 512
                 }
             }
         };

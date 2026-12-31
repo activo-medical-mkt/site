@@ -33,7 +33,10 @@ console.log('📁 Files copied');
 // 301 for every page folder so Google treats /page and /page/ as one URL.
 // Paths the Worker runs first for get the same fix in src/index.js.
 {
-  const rules = [];
+  const rules = [
+    '/consultoria-aeo-para-medicos /cursos/visibilidad-ia-para-medicos/ 301',
+    '/consultoria-aeo-para-medicos/ /cursos/visibilidad-ia-para-medicos/ 301',
+  ];
   (function findPages(dir, rel) {
     for (const name of fs.readdirSync(dir)) {
       const full = path.join(dir, name);

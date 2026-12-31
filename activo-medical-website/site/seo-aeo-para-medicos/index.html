@@ -109,7 +109,7 @@
           "@type": "Audience",
           "audienceType": "Médicos, dentistas y clínicas privadas"
         },
-        "hasPart": [
+        "isRelatedTo": [
           {
             "@id": "https://activomedical.com/marketing-medico-tijuana/seo-para-medicos/#service"
           },
@@ -119,11 +119,91 @@
         ]
       },
       {
+        "@type": "FAQPage",
+        "@id": "https://activomedical.com/seo-aeo-para-medicos/#faq",
+        "isPartOf": {
+          "@id": "https://activomedical.com/seo-aeo-para-medicos/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es el AEO y en qué se diferencia del SEO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El SEO trabaja para que tu sitio aparezca en los resultados de Google. El AEO (optimización para motores de respuesta) trabaja para que tu consultorio aparezca dentro de las respuestas de ChatGPT, Gemini, Perplexity o las respuestas de IA de Google. Se apoyan en lo mismo: un sitio que se puede leer, información clara y evidencia de tu experiencia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Pueden garantizar que ChatGPT recomiende mi consultorio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, y desconfía de quien lo prometa. Nadie fuera de esas empresas controla qué responden, y las respuestas cambian según la pregunta y el país. Lo que sí hacemos es quitar los motivos por los que hoy no te mencionan y medir el avance con las mismas preguntas cada mes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto tarda en notarse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Los arreglos técnicos suelen verse en Google en semanas, cuando vuelve a rastrear tus páginas. Las posiciones en búsquedas competidas se consolidan normalmente entre el mes 3 y el 6. En los asistentes de IA depende de que tus páginas y las menciones de terceros se actualicen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Necesito un archivo llms.txt o un schema especial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google indica que no hay requisitos especiales para aparecer en sus funciones de IA: aplican los mismos fundamentos de SEO. El schema sí ayuda a que entiendan quién eres, siempre que coincida con lo que el paciente ve en la página."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo sé si ChatGPT ya me menciona?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pregúntale como lo haría un paciente, sin dar tu nombre: “¿qué [especialidad] me recomiendas en [tu ciudad]?”. Repite la pregunta varias veces y en distintos asistentes, porque las respuestas cambian. En el diagnóstico lo hacemos con decenas de preguntas de tu especialidad."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hacen consultoría o auditoría de AEO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. El trabajo empieza con una auditoría de visibilidad en IA: corremos de 30 a 50 preguntas reales de pacientes de tu especialidad en ChatGPT, Gemini, Perplexity y Google, y anotamos si te mencionan, a quién citan y por qué. Con eso armamos el plan de qué corregir primero."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Trabajan con redes de clínicas o grupos médicos con varias sedes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Cada sede necesita su propio perfil en Google Maps y su página con dirección, horarios y médicos, con los mismos datos en todas partes. Medimos las menciones en IA y los contactos por sede para que sepas cuál rinde mejor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Trabajan con médicos fuera de México?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. El trabajo es remoto y en español, para médicos y clínicas de México y el resto de Latinoamérica. Revisamos contigo las reglas de publicidad en salud de tu país antes de publicar."
+            }
+          }
+        ]
+      },
+      {
         "@type": "Organization",
         "@id": "https://activomedical.com/#organization",
         "name": "Activo Medical Marketing",
         "url": "https://activomedical.com/",
-        "logo": "https://activomedical.com/images/marca/activo-icono-512.png",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://activomedical.com/#logo",
+          "url": "https://activomedical.com/images/marca/activo-icono-512.png",
+          "width": 512,
+          "height": 512,
+          "caption": "Activo Medical Marketing"
+        },
         "sameAs": [
           "https://maps.google.com/?cid=14501491508978181233",
           "https://www.facebook.com/ActivoMedical/",
@@ -132,7 +212,11 @@
           "https://www.pinterest.com/activomedical/",
           "https://x.com/ActivoMedical",
           "https://www.threads.com/@activomedical",
-          "https://medium.com/@activomedical"
+          "https://medium.com/@activomedical",
+          "https://clutch.co/profile/activo-medical",
+          "https://www.crunchbase.com/organization/activo-medical",
+          "https://www.goodfirms.co/company/activo-medical",
+          "https://www.pickanagency.com/agencies/activo-medical"
         ]
       }
     ]

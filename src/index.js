@@ -64,6 +64,17 @@ function parsePost(data) {
   return { title, description, image, raw };
 }
 
+/**
+ * Posts merged into a landing page: /blog/<slug> answers 301 to the page, and
+ * the post is left out of the sitemap, blog lists and related articles even
+ * while its CMS copy is still published.
+ */
+const RETIRED_POSTS = {
+  "marketing-para-doctores-tijuana": "/marketing-medico-tijuana/",
+  "seo-medico-tijuana-atraer-pacientes-google": "/marketing-medico-tijuana/seo-para-medicos/",
+  "atraer-pacientes-estados-unidos-consultorio-tijuana": "/blog/turismo-medico-tijuana-atraer-pacientes"
+};
+
 const KV_PREFIX = "post:";
 
 /**
@@ -217,7 +228,7 @@ async function handleSitemap(request, env) {
   LOCAL_POSTS.forEach((p) => index.set(p.slug, p.updated_at || p.published_at || ""));
   const entries = [];
   for (const [slug, updatedAt] of index) {
-    if (!/^[a-z0-9-]+$/i.test(slug)) continue;
+    if (!/^[a-z0-9-]+$/i.test(slug) || RETIRED_POSTS[slug]) continue;
     const updated = String(updatedAt || "").slice(0, 10);
     entries.push(
       "  <url>\n" +
@@ -434,7 +445,7 @@ function articleSchema(post, canonical) {
       "@id": `${SITE_ORIGIN}/#organization`,
       name: "Activo Medical Marketing",
       url: `${SITE_ORIGIN}/`,
-      logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/images/marca/activo-icono-512.png` }
+      logo: { "@type": "ImageObject", "@id": `${SITE_ORIGIN}/#logo`, url: `${SITE_ORIGIN}/images/marca/activo-icono-512.png`, width: 512, height: 512 }
     }
   };
 }
@@ -455,7 +466,8 @@ function authorSchema(name) {
     "@id": AUTHOR_ID,
     name: "Joshua Ramírez",
     jobTitle: "Especialista en Marketing Digital para el Sector Salud",
-    url: `${SITE_ORIGIN}/marketing-medico-tijuana/`,
+    url: `${SITE_ORIGIN}/#nosotros`,
+    image: `${SITE_ORIGIN}/images/fotos/joshua-ramirez-especialista-marketing-medico.webp`,
     worksFor: { "@id": `${SITE_ORIGIN}/#organization` },
     sameAs: ["https://www.linkedin.com/in/joshuaramirez-l/"],
     alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Xochicalco" },
@@ -510,7 +522,7 @@ async function getAllPosts(env) {
   const kv = env.POSTS_CACHE;
   if (!kv) return [...LOCAL_POSTS];
   if (POST_INDEX.posts && Date.now() - POST_INDEX.at < 60000) return POST_INDEX.posts;
-  const names = [...(await readPostIndex(kv)).keys()].filter((slug) => !getLocalPost(slug)).map((slug) => KV_PREFIX + slug);
+  const names = [...(await readPostIndex(kv)).keys()].filter((slug) => !getLocalPost(slug) && !RETIRED_POSTS[slug]).map((slug) => KV_PREFIX + slug);
   const posts = (await Promise.all(names.map((n) => kv.get(n, "json").catch(() => null))))
     .map((d) => (d ? parsePost(d) : null))
     .filter((p) => p && !p.error && p.raw && p.raw.slug)
@@ -599,17 +611,17 @@ async function renderBlogIndex(htmlRes, env) {
  * keeps the same cards as a fallback.
  */
 const PAGE_ARTICLES = {
-  "/marketing-cirujanos-plasticos-tijuana/": ["turismo-medico-tijuana-atraer-pacientes", "como-navegan-pacientes-clinicas-tijuana-marketing-medico", "atraer-pacientes-estados-unidos-consultorio-tijuana"],
-  "/marketing-dentistas-tijuana/": ["turismo-medico-tijuana-atraer-pacientes", "atraer-pacientes-estados-unidos-consultorio-tijuana", "marketing-para-doctores-tijuana"],
+  "/marketing-cirujanos-plasticos-tijuana/": ["turismo-medico-tijuana-atraer-pacientes", "como-navegan-pacientes-clinicas-tijuana-marketing-medico", "brokers-de-turismo-medico-vs-publicidad-propia"],
+  "/marketing-dentistas-tijuana/": ["turismo-medico-tijuana-atraer-pacientes", "brokers-de-turismo-medico-vs-publicidad-propia", "como-navegan-pacientes-clinicas-tijuana-marketing-medico"],
   "/marketing-medico-guadalajara/google-ads-medicos/": ["por-que-mis-anuncios-de-marketing-digital-no-funcionan", "recibes-muchos-mensajes-pero-pocos-agendan", "cuanto-tarda-en-dar-resultados-el-marketing-digital-medico"],
   "/marketing-medico-guadalajara/": ["que-tipo-de-marketing-le-conviene-a-tu-consultorio", "que-es-aeo-inteligencia-artificial-recomiende-consultorio-medico", "cuanto-tarda-en-dar-resultados-el-marketing-digital-medico"],
   "/marketing-medico-guadalajara/paginas-web-para-medicos/": ["marketing-medico-y-manejo-de-datos-sensibles", "conviene-invertir-en-doctoralia-y-top-doctors", "como-navegan-pacientes-clinicas-tijuana-marketing-medico"],
-  "/marketing-medico-guadalajara/seo-para-medicos/": ["que-es-aeo-inteligencia-artificial-recomiende-consultorio-medico", "seo-medico-tijuana-atraer-pacientes-google", "cuanto-tarda-en-dar-resultados-el-marketing-digital-medico"],
-  "/marketing-medico-tijuana/google-ads-medicos/": ["por-que-mis-anuncios-de-marketing-digital-no-funcionan", "recibes-muchos-mensajes-pero-pocos-agendan", "atraer-pacientes-estados-unidos-consultorio-tijuana"],
-  "/marketing-medico-tijuana/": ["marketing-para-doctores-tijuana", "turismo-medico-tijuana-atraer-pacientes", "que-tipo-de-marketing-le-conviene-a-tu-consultorio"],
+  "/marketing-medico-guadalajara/seo-para-medicos/": ["que-es-aeo-inteligencia-artificial-recomiende-consultorio-medico", "como-navegan-pacientes-clinicas-tijuana-marketing-medico", "cuanto-tarda-en-dar-resultados-el-marketing-digital-medico"],
+  "/marketing-medico-tijuana/google-ads-medicos/": ["por-que-mis-anuncios-de-marketing-digital-no-funcionan", "recibes-muchos-mensajes-pero-pocos-agendan", "turismo-medico-tijuana-atraer-pacientes"],
+  "/marketing-medico-tijuana/": ["turismo-medico-tijuana-atraer-pacientes", "que-tipo-de-marketing-le-conviene-a-tu-consultorio", "recibes-muchos-mensajes-pero-pocos-agendan"],
   "/marketing-medico-tijuana/paginas-web-para-medicos/": ["marketing-medico-y-manejo-de-datos-sensibles", "conviene-invertir-en-doctoralia-y-top-doctors", "como-navegan-pacientes-clinicas-tijuana-marketing-medico"],
   "/seo-aeo-para-medicos/": ["que-es-aeo-inteligencia-artificial-recomiende-consultorio-medico", "cuanto-tarda-en-dar-resultados-el-marketing-digital-medico", "conviene-invertir-en-doctoralia-y-top-doctors"],
-  "/marketing-medico-tijuana/seo-para-medicos/": ["seo-medico-tijuana-atraer-pacientes-google", "que-es-aeo-inteligencia-artificial-recomiende-consultorio-medico", "cuanto-tarda-en-dar-resultados-el-marketing-digital-medico"]
+  "/marketing-medico-tijuana/seo-para-medicos/": ["como-navegan-pacientes-clinicas-tijuana-marketing-medico", "que-es-aeo-inteligencia-artificial-recomiende-consultorio-medico", "cuanto-tarda-en-dar-resultados-el-marketing-digital-medico"]
 };
 
 function relatedCatClass(category) {
@@ -691,7 +703,7 @@ async function handleLlmsTxt(request, env) {
  */
 async function listPostsFromKv(env, url) {
   const kv = env.POSTS_CACHE;
-  const names = kv ? [...(await readPostIndex(kv)).keys()].filter((slug) => !getLocalPost(slug)).map((slug) => KV_PREFIX + slug) : [];
+  const names = kv ? [...(await readPostIndex(kv)).keys()].filter((slug) => !getLocalPost(slug) && !RETIRED_POSTS[slug]).map((slug) => KV_PREFIX + slug) : [];
 
   const category = (url.searchParams.get("category") || "").trim().toLowerCase();
   const search = (url.searchParams.get("search") || "").trim().toLowerCase();
@@ -836,6 +848,17 @@ export default {
       // Redirect bare /marketing-medico-tijuana to trailing slash
       if (path === "/marketing-medico-tijuana") {
         return Response.redirect(url.origin + "/marketing-medico-tijuana/", 301);
+      }
+
+      // Redirect retired AEO consultoria URL to the online AEO course
+      if (path === "/consultoria-aeo-para-medicos" || path === "/consultoria-aeo-para-medicos/") {
+        return Response.redirect(`${url.origin}/cursos/visibilidad-ia-para-medicos/${url.search}`, 301);
+      }
+
+      // Retired posts point to the landing page that absorbed them
+      const retiredSlug = path.match(/^\/blog\/([^/]+)\/?$/);
+      if (retiredSlug && RETIRED_POSTS[retiredSlug[1]]) {
+        return Response.redirect(url.origin + RETIRED_POSTS[retiredSlug[1]], 301);
       }
 
       // Blog listing
