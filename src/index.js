@@ -770,6 +770,17 @@ async function handleCmsProxy(request, env, url) {
   });
 }
 
+// The assets binding adds a missing trailing slash with a 307 (temporary).
+// Make it a 301 so Google treats /page and /page/ as one URL for good.
+function permanentSlashRedirect(res, url) {
+  if (res.status !== 307) return res;
+  const location = res.headers.get("location") || "";
+  let target;
+  try { target = new URL(location, url.origin); } catch (_) { return res; }
+  if (target.origin !== url.origin || target.pathname !== url.pathname + "/") return res;
+  return Response.redirect(target.href, 301);
+}
+
 function withUtf8Html(res) {
   const ct = res.headers.get("content-type");
   if (ct && ct.includes("text/html") && !ct.toLowerCase().includes("charset")) {
@@ -835,7 +846,7 @@ export default {
 
       const pageKey = path.endsWith("/") ? path : path + "/";
       if (PAGE_ARTICLES[pageKey]) {
-        const pageRes = await assets.fetch(request);
+        const pageRes = permanentSlashRedirect(await assets.fetch(request), url);
         if (pageRes.ok && (pageRes.headers.get("content-type") || "").includes("text/html")) {
           return renderRelatedArticles(withUtf8Html(pageRes), PAGE_ARTICLES[pageKey], env);
         }
@@ -898,7 +909,7 @@ export default {
       }
 
       // All other requests: serve static assets as-is
-      const res = await assets.fetch(request);
+      const res = permanentSlashRedirect(await assets.fetch(request), url);
       return withUtf8Html(res);
     } catch (error) {
       return new Response("Worker routing error", { status: 500 });

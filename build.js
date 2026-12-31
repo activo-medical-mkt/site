@@ -29,6 +29,25 @@ fs.cpSync(SITE, DEST, { recursive: true });
 fs.copyFileSync(headersFile, path.join(DEST, '_headers'));
 console.log('📁 Files copied');
 
+// Static assets add a missing trailing slash with a 307 (temporary). List a
+// 301 for every page folder so Google treats /page and /page/ as one URL.
+// Paths the Worker runs first for get the same fix in src/index.js.
+{
+  const rules = [];
+  (function findPages(dir, rel) {
+    for (const name of fs.readdirSync(dir)) {
+      const full = path.join(dir, name);
+      if (!fs.statSync(full).isDirectory() || name.startsWith('_')) continue;
+      const route = rel + '/' + name;
+      if (route === '/blog' || route === '/agreements') continue;
+      if (fs.existsSync(path.join(full, 'index.html'))) rules.push(`${route} ${route}/ 301`);
+      findPages(full, route);
+    }
+  })(DEST, '');
+  fs.writeFileSync(path.join(DEST, '_redirects'), rules.join('\n') + '\n');
+  console.log(`↪️  ${rules.length} trailing-slash redirects`);
+}
+
 function walk(dir, results = []) {
   for (const name of fs.readdirSync(dir)) {
     const full = path.join(dir, name);
