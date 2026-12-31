@@ -1,0 +1,284 @@
+/* Styles /sitemap.xml for people who open it in a browser (same approach as the Dra. Sofía site).
+   Browsers are dropping XSLT but still apply CSS to XML, so search engines keep reading the
+   same plain XML. The <xhtml:meta name="viewport"> inside the first <url> lets phones lay it out
+   at screen width. Each <url> also has an <xhtml:a> repeating its <loc>, because CSS alone cannot
+   make text clickable; the Worker adds the same link to the blog entries it appends. */
+@namespace url("http://www.sitemaps.org/schemas/sitemap/0.9");
+@namespace xhtml url("http://www.w3.org/1999/xhtml");
+
+@font-face {
+  font-family: "Activo Sans";
+  src: url("/fonts/ActivoSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Activo Sans";
+  src: url("/fonts/ActivoSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+urlset {
+  display: block;
+  min-height: 100vh;
+  margin: 0;
+  padding: 3rem 1.5rem;
+  background: #e9f7ff;
+  color: #221a63;
+  font-family: "Activo Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  counter-reset: page;
+}
+
+/* Header, rows and footer share one column */
+urlset::before,
+urlset::after,
+url {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 67.5rem;
+  margin: 0 auto;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+/* Header card: logo, then title (first line) and description */
+urlset::before {
+  content: "Mapa del sitio · Activo Medical\A Todas las páginas y artículos del sitio. Google y los demás buscadores leen este mismo archivo. ¿Prefieres una versión por secciones? Está en activomedical.com/mapa-del-sitio/";
+  display: block;
+  padding-top: 6.5rem;
+  padding-bottom: 2rem;
+  background: #221a63 url("/images/marca/activo-medical-marketing-white.svg") no-repeat;
+  background-position: left 2.5rem top 2rem;
+  background-size: auto 3rem;
+  color: #cfcaf2;
+  font-size: 0.92rem;
+  white-space: pre-line;
+  border-radius: 1.1rem 1.1rem 0 0;
+}
+
+/* The header's first line is the title: bigger and white */
+urlset::first-line {
+  color: #ffffff;
+  font-size: 1.6em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.8;
+}
+
+/* Footer card with the page count (the counter has seen every <url> by now) */
+urlset::after {
+  content: counter(page) " páginas · © 2026 Activo Medical · Agencia de marketing médico en Tijuana";
+  display: block;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  background: #fbfaff;
+  border: 1px solid #e1ddf1;
+  border-top-color: #ece9f7;
+  border-radius: 0 0 1rem 1rem;
+  color: #53526e;
+  font-size: 0.82rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(34, 26, 99, 0.05);
+}
+
+/* One row per page: number | URL | updated | frequency | priority */
+url {
+  counter-increment: page;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "num loc date freq prio";
+  align-items: center;
+  column-gap: 1.25rem;
+  row-gap: 0.4rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  background: #ffffff;
+  border-left: 1px solid #e1ddf1;
+  border-right: 1px solid #e1ddf1;
+  border-bottom: 1px solid #ece9f7;
+}
+
+url:nth-of-type(even) {
+  background: #fbfaff;
+}
+
+url:hover {
+  background: #f4f2ff;
+}
+
+url::before {
+  content: counter(page);
+  grid-area: num;
+  color: #8f8cb0;
+  font-size: 0.8rem;
+}
+
+/* <loc> is for search engines; people see and click the xhtml:a that repeats it */
+loc {
+  display: none;
+}
+
+xhtml|a {
+  grid-area: loc;
+  display: block;
+  justify-self: start;
+  color: #221a63;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-radius: 0.25rem;
+}
+
+xhtml|a:hover {
+  color: #3a2fb3;
+  text-decoration: underline;
+}
+
+xhtml|a:focus-visible {
+  outline: 2px solid #3a2fb3;
+  outline-offset: 2px;
+}
+
+lastmod,
+changefreq,
+priority {
+  display: block;
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+lastmod {
+  grid-area: date;
+  color: #53526e;
+}
+
+changefreq {
+  grid-area: freq;
+  color: #53526e;
+  text-transform: capitalize;
+}
+
+priority {
+  grid-area: prio;
+  padding: 0.2em 0.6em;
+  border-radius: 0.4em;
+  background: #ece9ff;
+  color: #3a2fb3;
+  font-weight: 600;
+}
+
+lastmod::before,
+changefreq::before,
+priority::before {
+  display: block;
+  color: #8f8cb0;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+lastmod::before { content: "Actualizada"; }
+changefreq::before { content: "Frecuencia"; }
+priority::before { content: "Prioridad"; color: #6b62c9; }
+
+/* hreflang alternates are for search engines only */
+xhtml|link {
+  display: none;
+}
+
+/* Desktop (1441px+): a little wider */
+@media (min-width: 1441px) {
+  urlset::before,
+  urlset::after,
+  url {
+    max-width: 75rem;
+  }
+}
+
+/* Tablet (641-1024px): URL on its own line, details underneath */
+@media (max-width: 1024px) {
+  urlset {
+    padding: 2rem 1.25rem;
+  }
+
+  urlset::before,
+  urlset::after,
+  url {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+
+  urlset::before {
+    background-position: left 1.75rem top 1.75rem;
+    padding-top: 6rem;
+  }
+
+  url {
+    grid-template-columns: 2rem auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "num loc loc loc"
+      "num date freq prio";
+    justify-items: start;
+  }
+}
+
+/* Mobile (up to 640px): one card per page */
+@media (max-width: 640px) {
+  urlset {
+    padding: 1rem 0.75rem;
+    font-size: 15px;
+  }
+
+  urlset::before,
+  urlset::after,
+  url {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  urlset::before {
+    padding-top: 5.4rem;
+    padding-bottom: 1.4rem;
+    background-position: left 1.15rem top 1.4rem;
+    background-size: auto 2.5rem;
+    border-radius: 0.8rem 0.8rem 0 0;
+  }
+
+  urlset::first-line {
+    font-size: 1.45em;
+  }
+
+  urlset::after {
+    padding-top: 1.4rem;
+    padding-bottom: 1.4rem;
+    border-radius: 0 0 0.8rem 0.8rem;
+  }
+
+  url {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "loc loc loc"
+      "date freq prio";
+    column-gap: 1.1rem;
+    padding-top: 0.95rem;
+    padding-bottom: 0.95rem;
+  }
+
+  url::before {
+    display: none;
+  }
+}
+
+/* Small phones (up to 380px) */
+@media (max-width: 380px) {
+  urlset {
+    padding: 0.75rem 0.5rem;
+    font-size: 14px;
+  }
+}

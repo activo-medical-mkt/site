@@ -1,99 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?xml-stylesheet type="text/css" href="/sitemap.css"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <!-- Browser display only (see sitemap.css): the viewport fits phones, and each xhtml:a repeats its <loc> as a clickable link. -->
+    <xhtml:meta name="viewport" content="width=device-width, initial-scale=1"/>
     <loc>https://activomedical.com/</loc>
+    <xhtml:a href="https://activomedical.com/">https://activomedical.com/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/en/</loc>
+    <xhtml:a href="https://activomedical.com/en/">https://activomedical.com/en/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/en/medical-tourism-marketing/</loc>
+    <xhtml:a href="https://activomedical.com/en/medical-tourism-marketing/">https://activomedical.com/en/medical-tourism-marketing/</xhtml:a>
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/seo-aeo-para-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/seo-aeo-para-medicos/">https://activomedical.com/seo-aeo-para-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/google-ads-para-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/google-ads-para-medicos/">https://activomedical.com/google-ads-para-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/paginas-web-para-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/paginas-web-para-medicos/">https://activomedical.com/paginas-web-para-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-medico-tijuana/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-medico-tijuana/">https://activomedical.com/marketing-medico-tijuana/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-medico-tijuana/seo-para-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-medico-tijuana/seo-para-medicos/">https://activomedical.com/marketing-medico-tijuana/seo-para-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-medico-tijuana/google-ads-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-medico-tijuana/google-ads-medicos/">https://activomedical.com/marketing-medico-tijuana/google-ads-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-medico-tijuana/paginas-web-para-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-medico-tijuana/paginas-web-para-medicos/">https://activomedical.com/marketing-medico-tijuana/paginas-web-para-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-cirujanos-plasticos-tijuana/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-cirujanos-plasticos-tijuana/">https://activomedical.com/marketing-cirujanos-plasticos-tijuana/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-dentistas-tijuana/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-dentistas-tijuana/">https://activomedical.com/marketing-dentistas-tijuana/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-ortopedistas-tijuana/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-ortopedistas-tijuana/">https://activomedical.com/marketing-ortopedistas-tijuana/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-medico-guadalajara/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-medico-guadalajara/">https://activomedical.com/marketing-medico-guadalajara/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-medico-guadalajara/seo-para-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-medico-guadalajara/seo-para-medicos/">https://activomedical.com/marketing-medico-guadalajara/seo-para-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-medico-guadalajara/google-ads-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-medico-guadalajara/google-ads-medicos/">https://activomedical.com/marketing-medico-guadalajara/google-ads-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-medico-guadalajara/paginas-web-para-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-medico-guadalajara/paginas-web-para-medicos/">https://activomedical.com/marketing-medico-guadalajara/paginas-web-para-medicos/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-cirujanos-plasticos-guadalajara/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-cirujanos-plasticos-guadalajara/">https://activomedical.com/marketing-cirujanos-plasticos-guadalajara/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-dentistas-guadalajara/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-dentistas-guadalajara/">https://activomedical.com/marketing-dentistas-guadalajara/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/marketing-ortopedistas-guadalajara/</loc>
+    <xhtml:a href="https://activomedical.com/marketing-ortopedistas-guadalajara/">https://activomedical.com/marketing-ortopedistas-guadalajara/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/blog/</loc>
+    <xhtml:a href="https://activomedical.com/blog/">https://activomedical.com/blog/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/cursos/</loc>
+    <xhtml:a href="https://activomedical.com/cursos/">https://activomedical.com/cursos/</xhtml:a>
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/cursos/visibilidad-ia-para-medicos/</loc>
+    <xhtml:a href="https://activomedical.com/cursos/visibilidad-ia-para-medicos/">https://activomedical.com/cursos/visibilidad-ia-para-medicos/</xhtml:a>
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://activomedical.com/mapa-del-sitio/</loc>
+    <xhtml:a href="https://activomedical.com/mapa-del-sitio/">https://activomedical.com/mapa-del-sitio/</xhtml:a>
     <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

@@ -24,6 +24,20 @@ for (const requiredFile of [
   fs.accessSync(requiredFile, fs.constants.R_OK);
 }
 
+// sitemap.xml repeats each <loc> as an <xhtml:a> so it is clickable in browsers (see
+// sitemap.css). Fail the build if they ever drift apart, so search engines and people
+// always see the same URLs.
+{
+  const sitemap = fs.readFileSync(path.join(SITE, 'sitemap.xml'), 'utf8');
+  for (const [, entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = (entry.match(/<loc>\s*([^<]+?)\s*<\/loc>/) || [])[1];
+    const link = entry.match(/<xhtml:a href="([^"]+)">([^<]+)<\/xhtml:a>/);
+    if (!link || link[1] !== loc || link[2] !== loc) {
+      throw new Error(`sitemap.xml: add <xhtml:a href="${loc}">${loc}</xhtml:a> under <loc>${loc}</loc>`);
+    }
+  }
+}
+
 fs.rmSync(DEST, { recursive: true, force: true });
 fs.cpSync(SITE, DEST, { recursive: true });
 fs.copyFileSync(headersFile, path.join(DEST, '_headers'));
