@@ -53,13 +53,14 @@ const desktopNav = window.matchMedia('(min-width: 768px)');
 const siteMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
 // Blog images live full size in the CMS bucket (R2, up to 2560px). On the live domain, Cloudflare
-// Image Transformations serves them at the width each card needs, as AVIF or WebP. Anywhere else
+// Image Transformations serves them at the width each card needs, as AVIF or WebP. The post hero is
+// up to 1100px wide, so retina screens need the 1600 and 2000 copies to stay sharp. Anywhere else
 // (local, previews) the original stays. If a resized copy ever fails to load, the image falls
 // back to its original src. blog.js and blog-post.js use window.activoCmsSrcset for the cards they build.
 const CMS_MEDIA = /^https:\/\/pub-[a-f0-9]+\.r2\.dev\/cms\/media\//;
 const resizeCmsImages = /(^|\.)activomedical\.com$/.test(location.hostname);
 window.activoCmsSrcset = (url) => (resizeCmsImages && CMS_MEDIA.test(url || '')
-  ? [400, 800, 1200].map((width) => `/cdn-cgi/image/width=${width},quality=75,format=auto,fit=scale-down/${url} ${width}w`).join(', ')
+  ? [400, 800, 1200, 1600, 2000].map((width) => `/cdn-cgi/image/width=${width},quality=80,format=auto,fit=scale-down/${url} ${width}w`).join(', ')
   : '');
 if (resizeCmsImages) {
   document.addEventListener('error', (event) => {
