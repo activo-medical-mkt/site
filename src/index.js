@@ -235,8 +235,6 @@ async function handleSitemap(request, env) {
       `    <loc>${SITE_ORIGIN}/blog/${slug}</loc>\n` +
       `    <xhtml:a href="${SITE_ORIGIN}/blog/${slug}">${SITE_ORIGIN}/blog/${slug}</xhtml:a>\n` +
       (/^\d{4}-\d{2}-\d{2}$/.test(updated) ? `    <lastmod>${updated}</lastmod>\n` : "") +
-      "    <changefreq>monthly</changefreq>\n" +
-      "    <priority>0.7</priority>\n" +
       "  </url>\n"
     );
   }
