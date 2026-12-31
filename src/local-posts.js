@@ -132,7 +132,7 @@ const MEDICION_BODY = `
 </ul>
 
 <hr/>
-<p><em>En <a href="${SITE}/">Activo Medical</a> manejamos <a href="${SITE}/google-ads-para-medicos/">Google Ads para médicos</a> con la medición conectada a la agenda, para consultorios en <a href="${SITE}/marketing-medico-tijuana/google-ads-medicos/">Tijuana</a> y <a href="${SITE}/marketing-medico-guadalajara/google-ads-medicos/">Guadalajara</a>. Si quieres saber si tu reporte cuadra con tu agenda, revisamos tu cuenta contigo. Más guías en el <a href="${SITE}/blog/">blog</a>.</em></p>
+<p><em>En <a href="${SITE}/">Activo Medical</a>, <a href="${SITE}/marketing-medico-tijuana/">agencia de marketing médico en Tijuana</a> y Guadalajara, manejamos <a href="${SITE}/google-ads-para-medicos/">Google Ads para médicos</a> con la medición conectada a la agenda (ver <a href="${SITE}/marketing-medico-tijuana/google-ads-medicos/">Google Ads en Tijuana</a> y <a href="${SITE}/marketing-medico-guadalajara/google-ads-medicos/">en Guadalajara</a>). Si quieres saber si tu reporte cuadra con tu agenda, revisamos tu cuenta contigo. Más guías en el <a href="${SITE}/blog/">blog</a>.</em></p>
 `.trim();
 
 const BROKERS_IMG = SITE + "/images/fotos/intermediario-asesorando-a-pacientes";
@@ -230,7 +230,7 @@ const BROKERS_BODY = `
 </ul>
 
 <hr/>
-<p><em>En <a href="${SITE}/">Activo Medical</a> ayudamos a clínicas de <a href="${SITE}/marketing-medico-tijuana/">Tijuana</a> a llegar directo al paciente de Estados Unidos, con <a href="${SITE}/google-ads-para-medicos/">Google Ads</a>, <a href="${SITE}/seo-aeo-para-medicos/">SEO y AEO</a> y sitios en inglés, para <a href="${SITE}/marketing-cirujanos-plasticos-tijuana/">cirujanos plásticos</a>, <a href="${SITE}/marketing-dentistas-tijuana/">dentistas</a> y otras especialidades. Más guías en el <a href="${SITE}/blog/">blog</a>.</em></p>
+<p><em>En <a href="${SITE}/">Activo Medical</a>, <a href="${SITE}/marketing-medico-tijuana/">agencia de marketing para médicos en Tijuana</a>, ayudamos a clínicas a llegar directo al paciente de Estados Unidos, con <a href="${SITE}/google-ads-para-medicos/">Google Ads</a>, <a href="${SITE}/seo-aeo-para-medicos/">SEO y AEO</a> y sitios en inglés, para <a href="${SITE}/marketing-cirujanos-plasticos-tijuana/">cirujanos plásticos</a>, <a href="${SITE}/marketing-dentistas-tijuana/">dentistas</a> y otras especialidades. Más guías en el <a href="${SITE}/blog/">blog</a>.</em></p>
 `.trim();
 
 export const LOCAL_POSTS = [
